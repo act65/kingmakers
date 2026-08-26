@@ -47,8 +47,9 @@ trade is the paper's central open problem.
 > **Status.** Draft. §§1–5 are settled. §§6–9 contain full proofs, but several are
 > stated for the leading case ($m=3$, one dimension, quadratic utilities) with the
 > general case flagged. §10 is a plan, not results. Claims marked **[C]** are
-> conjectures. Empirical facts marked **[v]** need verification against primary
-> sources before submission (list in §13).
+> conjectures. All empirical claims have been checked against sources (§13); two
+> corrections from that check are folded in — the Snyder–Ting–Ansolabehere caveat
+> (§9.1, §11) and the Gallagher calibration (§9.3).
 
 ---
 
@@ -96,7 +97,7 @@ trade is the paper's central open problem.
 - [10. Experiments to run](#10-experiments-to-run)
 - [11. Related work](#11-related-work)
 - [12. Discussion and limitations](#12-discussion-and-limitations)
-- [13. Facts to verify](#13-facts-to-verify)
+- [13. Sources checked, and what remains open](#13-sources-checked-and-what-remains-open)
 - [References](#references)
 
 ---
@@ -133,24 +134,32 @@ And then: what would fix it (§9)?
 
 ### 1.1 Three episodes
 
-**New Zealand, 2017.** [v] Seats: National 56, Labour 46, New Zealand First 9,
-Greens 8, ACT 1, out of 120; 61 needed. National could govern only with NZ First.
-Labour could govern only with both the Greens *and* NZ First. NZ First held $7.2\%$
-of the party vote and $7.5\%$ of the seats. For 26 days it negotiated with both
-sides, then chose Labour — installing as Prime Minister the leader of the party that
-came *second* by 10 seats. Its seat share was proportional. Its power was not.
+**New Zealand, 2017.** Official results: National $44.45\%$ / 56 seats, Labour
+$36.89\%$ / 46, New Zealand First $7.20\%$ / 9, Green $6.27\%$ / 8, ACT $0.50\%$ / 1;
+120 seats, 61 for a majority. National could govern only with NZ First. Labour could
+govern only with *both* the Greens and NZ First. For 26 days — 23 September to
+19 October — NZ First negotiated with both sides, then chose Labour, installing as
+Prime Minister the leader of the party that came *second* by 10 seats. Its seat
+share ($7.5\%$) was almost exactly its vote share ($7.20\%$): perfectly
+proportional. Its power was not.
 
-**Germany, 1982.** [v] The FDP, holding roughly $10\%$ of the Bundestag, switched
-partners mid-term. Under the constructive vote of no confidence it replaced
-Chancellor Schmidt (SPD) with Kohl (CDU) *without an election*. Over the postwar
-period the FDP was in government for the large majority of years on single-digit
-vote shares and held the foreign ministry for nearly two decades. This is the purest
-form of the phenomenon: the identity of the government changed, the electorate did
-not vote.
+**Germany, 1982.** The FDP won $10.6\%$ in the 1980 federal election. Two years
+later it switched partners mid-term: on 1 October 1982 the Bundestag used the
+constructive vote of no confidence to replace Chancellor Schmidt (SPD) with Kohl
+(CDU) by 256 votes to 235 — the only time in the Federal Republic's history a
+government has changed this way. Hans-Dietrich Genscher, the FDP leader who
+engineered it, was foreign minister from 1974 to 1992 (with a two-week break in
+1982), the longest tenure in either that post or the vice-chancellorship; the FDP
+has been a junior coalition partner for some 46 years in total. This is the purest
+form of the phenomenon: the identity of the government changed, and the electorate
+did not vote.
 
-**Israel, 2021.** [v] Ra'am, with 4 of 120 seats ($3.3\%$), was the completer of the
-"change coalition". It extracted commitments — budgetary and legal — far out of
-proportion to its size, precisely because both blocs needed exactly it.
+**Israel, 2021.** Ra'am won 4 of 120 seats ($3.3\%$) in the March election. With
+neither the Netanyahu bloc nor the "change bloc" able to reach 61, it became the
+completer of the latter, and in June 2021 the first Arab party to join an Israeli
+governing coalition. Its price included official recognition of Bedouin villages in
+the Negev and associated budget commitments — extracted precisely because both blocs
+needed exactly it.
 
 The pattern is invariant across MMP, list PR, and any system where seats are
 proportional and government requires a majority. It is not a defect of MMP's
@@ -1220,8 +1229,11 @@ just above $\tau$ and a deficit just below. This is directly testable on cross-c
 data and is, to our knowledge, not in the literature as a *power*-based prediction.
 
 **(ii) The coat-tail rule.** In New Zealand a party winning one electorate seat is
-exempt from the $5\%$ threshold; in Germany the *Grundmandatsklausel* has played a
-comparable role. [v] This creates a *manufactured* kingmaker: a large party can
+exempt from the $5\%$ threshold; in Germany the *Grundmandatsklausel* waives the
+threshold for a party winning three constituency seats. Both are live: Die Linke
+polled $4.9\%$ in 2021 — below the threshold — but held three direct seats (two in
+Berlin, one in Leipzig) and so entered the Bundestag with 39 members. This creates a
+*manufactured* kingmaker: a large party can
 strategically stand down in one electorate, its supporters elect the small partner's
 candidate, and the small partner then enters parliament with a list share it could
 never have won on its own — and becomes the large party's pivot. This is not a
@@ -1229,6 +1241,15 @@ by-product; it is a coordinated construction of a kingmaker by the party that wi
 then have to pay it. **The coat-tail rule is a statutory kingmaker generator**, and
 abolishing it is the single cheapest repair in §9 (it costs no proportionality at
 all).
+
+Both jurisdictions have tried and failed to remove it, which is itself evidence about
+who benefits. New Zealand's Electoral Commission recommended abolishing the
+one-electorate rule (and lowering the threshold to $4\%$) in its October 2012 MMP
+review; the recommendations were never enacted. Germany's March 2023 electoral reform
+did abolish the *Grundmandatsklausel*, but in its judgment of 30 July 2024 the Federal
+Constitutional Court held the $5\%$ threshold in that form incompatible with the Basic
+Law and ordered the basic-mandate clause to keep applying until the threshold is
+amended. The device is more robust than the analysis says it should be.
 
 **(iii) Two votes.** MMP's split ballot lets a voter support a large party's
 electorate candidate and a small party's list. This *lowers the cost of chasing*: a
@@ -1262,9 +1283,17 @@ free lunch.
 **Break (A3), game-measurability — make the protocol read the weights.**
 - *Proportional-recognition formateur lottery.* Draw the formateur with probability
   $s_p$ rather than always the largest party. Baron–Ferejohn payoffs then depend on
-  the weights, and approach proportionality as the largest weight vanishes (Snyder,
-  Ting & Ansolabehere 2005). Cost: randomness in who governs, which is normatively
-  hard to sell and (Remark 3) not welfare-optimal.
+  the weights rather than only on the winning sets, and Snyder, Ting & Ansolabehere
+  (2005) find expected payoffs proportional to weight. **Caveat, and it matters
+  here:** their stated exception is that "when many high-weight voters exist,
+  low-weight voters may expect disproportionately high payoffs due to proposal
+  power" — which is *exactly* our kingmaker configuration (several large blocs, one
+  small completer). So the lottery is a partial repair at best: it breaks (A3) and
+  removes the quantisation blow-up, but does not obviously remove the rent in the
+  regime we care about. Their empirical finding of strong *formateur effects* is a
+  separate argument for the lottery, since the prevailing norm — the largest party
+  forms first — hands that advantage deterministically to one party. Cost: randomness
+  in who governs, normatively hard to sell, and (Remark 3) not welfare-optimal.
 - *Weighted Nash bargaining with weights $=$ seat shares, over the whole chamber.*
   Power-proportional; effectively the proportional executive.
 
@@ -1360,14 +1389,18 @@ so $G = \tfrac{b}{\sqrt2}\sqrt{1.5} = 0.866\,b$. $\square$
 </details>
 
 **Reading the frontier.** $b=\tfrac16$ eliminates hung parliaments and costs
-$G\approx0.144$, i.e. a Gallagher index of about **14 points**. For calibration,
-proportional systems typically report $1$–$4$ and first-past-the-post systems
-$10$–$15$. **Buying certainty of a majority government costs the disproportionality
-of first-past-the-post.** Partial bonuses are much better value: $b=0.05$
-($G\approx4.3$ points, a mildly disproportional PR system) cuts $\Pr[\text{hung}]$
-from $25\%$ to $12.25\%$ — halving the hung rate for a Gallagher penalty comparable
-to Spain's. The frontier is convex in the useful range, so *small bonuses buy a lot
-and large bonuses buy little.*
+$G\approx0.144$, i.e. a Gallagher index of about **14 points**. For calibration
+against reported values: Sweden 2022 $0.64$, Netherlands 2025 $0.98$, New Zealand
+2023 $2.63$, Austria 2024 $3.21$, Canada 2025 $5.01$, Ireland 2024 $5.77$, Germany
+2025 $6.49$, UK 2024 $23.64$. A Canadian parliamentary committee proposed $5$ or less
+as a design target. So **buying certainty of a majority government moves a system
+from the most proportional class to roughly three times the worst PR system on the
+list** — short of the UK's $23.6$, but far outside anything a PR system tolerates.
+Partial bonuses are much better value: $b=0.05$ costs $G\approx4.3$ — between Austria
+and Canada, still under the committee's target — and cuts $\Pr[\text{hung}]$ from
+$25\%$ to $12.25\%$. The frontier is convex in the useful range, so *small bonuses
+buy a lot and large bonuses buy little*: the first $5$ points of disproportionality
+halve the hung rate, the next $10$ merely finish the job.
 
 This is the paper's most directly actionable number, and the derivation generalises
 (numerically) to any $m$ and any prior; §10 refits it to real vote distributions.
@@ -1560,10 +1593,14 @@ Axelrod (1970) on minimal connected winning coalitions; Laver & Schofield (1990)
 Laver & Shepsle (1996) on portfolio-based government formation, in which the party
 containing the median legislator on a dimension is decisive; van Roozendaal (1992) on
 the centre party. Baron & Ferejohn (1989) is the canonical non-cooperative bargaining
-model; Snyder, Ting & Ansolabehere (2005) extend it to weighted voting and show
-approximate proportionality of payoffs to weights under proportional recognition —
-which is exactly our (A3)-breaking escape route, and the reason we call the formateur
-lottery a real repair. Our Thm. 3 differs from Baron–Ferejohn by making the *policy*
+model; Snyder, Ting & Ansolabehere (2005) extend it to weighted voting and find
+expected payoffs proportional to weight — exactly our (A3)-breaking escape route.
+Their stated exception, however, is that low-weight voters may expect
+disproportionately high payoffs when many high-weight voters exist, which is our
+kingmaker configuration; so their result supports the formateur lottery as an escape
+from Thm. 2 without settling whether it removes the rent of Thm. 3. Their empirical
+formateur effects are an independent argument against the "largest party forms first"
+norm. Our Thm. 3 differs from Baron–Ferejohn by making the *policy*
 dimension the currency and the pivot the monopolist; the Bertrand-competition-for-a-pivot
 structure is closer to the competing-principals literature than to legislative
 bargaining as usually written.
@@ -1655,28 +1692,81 @@ used to tell them apart, not to condemn pivotality as such.
 
 ---
 
-## 13. Facts to verify
+## 13. Sources checked, and what remains open
 
-Before submission, verify against primary sources every item marked [v]:
+Every empirical claim in the draft has been checked; sources are listed under
+References. Summary of the check, including the two claims that were **wrong** and
+have been corrected in the text:
 
-1. NZ 2017 seat counts (National 56, Labour 46, NZF 9, Green 8, ACT 1; 120 total,
-   61 for a majority) and party-vote shares; the 26-day negotiation figure.
-2. NZ 1996 seat counts (National 44, Labour 37, NZF 17, Alliance 13, ACT 8, United 1)
-   and NZF's party-vote share.
-3. Germany 1982: the constructive vote of no confidence, FDP seat share at the time,
-   and the claim about FDP years in government and tenure of the foreign ministry.
-4. The German *Grundmandatsklausel* (three direct seats waiving the 5% threshold) and
-   its use; the 2013 FDP result (below 5%, zero seats).
-5. Israel 2021: Ra'am's 4 seats and its role in the coalition.
-6. NZ's one-electorate coat-tail exemption and the 2012 Electoral Commission MMP
-   review recommendations (reportedly: lower the threshold to 4%, abolish the
-   one-electorate rule; not implemented).
-7. Typical Gallagher index ranges for PR and FPTP systems used in the §9.3 calibration.
-8. Snyder, Ting & Ansolabehere (2005): the exact statement of the proportionality
-   result and the limit under which it holds.
+**Confirmed as written.**
 
-Also to complete: the full solution of Prop. 4 (partial extraction, $b<\Delta$); the
-$m>d+1$ case of Def. 8; and proofs of Conjectures 1–4.
+1. *NZ 2017.* Official results: National $44.45\%$/56, Labour $36.89\%$/46, NZF
+   $7.20\%$/9, Green $6.27\%$/8, ACT $0.50\%$/1; 120 seats, 61 for a majority;
+   election 23 September, Peters' announcement 19 October — 26 days. §1.1 now quotes
+   the official figures rather than the provisional ones (which had Labour at
+   $35.8\%$).
+2. *NZ 1996.* National $33.87\%$/44, Labour $28.19\%$/37, NZF $13.35\%$/17, Alliance
+   $10.10\%$/13, ACT $6.10\%$/8, United $0.88\%$/1. Negotiations ran 12 October to
+   10 December — **59 days**, not the "eight weeks" of an earlier draft. NZF chose
+   National.
+3. *Germany 1982.* FDP $10.6\%$ in 1980; constructive vote of no confidence 1 October
+   1982, Kohl elected 256–235; the only such change of government in the Federal
+   Republic. Genscher foreign minister 1974–1992 (two-week gap in 1982), longest
+   tenure in the post. FDP $\approx46$ years as a junior coalition partner.
+4. *Grundmandatsklausel.* Three direct seats waive the $5\%$ threshold. Die Linke
+   used it in 2021: $4.9\%$, three direct seats (Gysi and Lötzsch in Berlin, Pellmann
+   in Leipzig), 39 MPs. Abolished by the March 2023 reform; restored in effect by the
+   Federal Constitutional Court's judgment of 30 July 2024 pending amendment of the
+   threshold. FDP 2013: $4.8\%$, no seats, first time out of the Bundestag in its
+   history.
+5. *Israel 2021.* Ra'am 4 of 120 seats; first Arab party in an Israeli governing
+   coalition (June 2021); price included recognition of Negev Bedouin villages plus
+   budget commitments. Government collapsed December 2022.
+6. *NZ 2012 MMP review.* Electoral Commission report to the Minister of Justice,
+   29 October 2012: lower the threshold to $4\%$, abolish the one-electorate
+   (coat-tail) rule, review after three elections. Not enacted.
+
+**Corrected.**
+
+7. *Gallagher calibration (§9.3) was wrong.* The draft asserted "PR $1$–$4$, FPTP
+   $10$–$15$". Reported values: Sweden 2022 $0.64$, Netherlands 2025 $0.98$, NZ 2023
+   $2.63$, Austria 2024 $3.21$, Canada 2025 $5.01$, Ireland 2024 $5.77$, Germany 2025
+   $6.49$, UK 2024 $23.64$, USA House 2024 $1.01$. FPTP is not a tight band — Canada
+   is $5$ and the UK is $23.6$ — so "costs the disproportionality of FPTP" was not a
+   meaningful calibration. §9.3 now compares against the listed values directly. The
+   *arithmetic* ($G\approx0.87b$, so $b=\tfrac16\Rightarrow14.4$ points) was correct;
+   only the interpretation needed fixing. The NZ figure incidentally confirms
+   Remark 1: NZ's seat proportionality is excellent, which is the whole point.
+8. *Snyder–Ting–Ansolabehere (2005) was overstated.* The draft cited it as showing
+   payoffs "approach proportionality as the largest weight vanishes", making the
+   formateur lottery look like a clean repair. The abstract's actual exception runs
+   the other way and is directly adverse to us: "*when many high-weight voters exist,
+   low-weight voters may expect disproportionately high payoffs due to proposal
+   power*" — several large blocs plus one small completer is precisely our kingmaker
+   configuration. §9.1 and §11 now state this. **The honest position is that the
+   formateur lottery escapes Thm. 2 (it breaks game-measurability) but is not shown
+   to escape Thm. 3 (the bargaining rent).** Reading the paper in full — rather than
+   the abstract — to find the exact condition on the weight distribution is the single
+   most important literature task remaining, because it determines whether one of our
+   four repairs survives.
+
+**Still open (theory).**
+
+- The full solution of Prop. 4 (partial extraction when $b<\Delta$).
+- The $m>d+1$ case of Def. 8 (minimum-norm barycentric $\phi$; does Prop. 2 survive?).
+- Proofs of Conjectures 1–4, of which Conjecture 4 (optimal bundling) is the one
+  worth real effort.
+- Thms. 3, 7(a), 8 and Prop. 9 are one-dimensional; Thm. 3 should generalise (it is
+  a Bertrand argument) but Prop. 9 will not.
+
+**Still open (literature).**
+
+- Whether Thm. 2 is genuinely new. Felsenthal & Machover (1998) catalogue the
+  paradoxes exhaustively; the *positive-measure impossibility* framing and the
+  quantisation diagnosis are what we believe to be ours, but this needs a proper
+  search of the power-index literature before the claim goes in print.
+- Whether $\mathrm{PD}$ (Def. 14) has been proposed before under another name.
+- Whether anyone has connected metric distortion to the government-formation stage.
 
 ---
 
@@ -1711,5 +1801,17 @@ $m>d+1$ case of Def. 8; and proofs of Conjectures 1–4.
 - Snyder, J. M., Ting, M. M. & Ansolabehere, S. (2005). Legislative Bargaining under Weighted Voting. *American Economic Review*, 95(4), 981–1004.
 - van Roozendaal, P. (1992). The Effect of Dominant and Central Parties on Cabinet Composition and Durability. *Legislative Studies Quarterly*, 17(1), 5–36.
 - Warwick, P. V. & Druckman, J. N. (2006). The Portfolio Allocation Paradox: An Investigation into the Nature of a Very Strong but Puzzling Relationship. *European Journal of Political Research*, 45(4), 635–665.
+**Sources for empirical claims (§1.1, §8.4, §9.3, §13).**
+
+- Electoral Commission of New Zealand. *New Zealand 2017 General Election — Official Results*. https://elections.nz/media-and-news/2017/new-zealand-2017-general-election-official-results
+- Electoral Commission of New Zealand. *1996 General Election — Official Results and Statistics*. https://electionresults.govt.nz/electionresults_1996/
+- Electoral Commission of New Zealand (2012). *Report of the Electoral Commission on the Review of the MMP Voting System*, 29 October 2012. https://elections.nz/assets/2012-report-of-the-Electoral-Commission-on-the-review-of-mmp.pdf
+- Elections NZ. *2012 MMP Review*. https://www.elections.nz/democracy-in-nz/what-is-new-zealands-system-of-government/2012-mmp-review/
+- German History in Documents and Images. *Constructive Vote of No Confidence in the Bundestag (October 1, 1982)*. https://germanhistorydocs.org/en/two-germanies-1961-1989/constructive-vote-of-no-confidence-in-the-bundestag-october-1-1982
+- Wikipedia. *1982 vote of no confidence in the government of Helmut Schmidt*; *1980 West German federal election*; *2013 German federal election*; *Hans-Dietrich Genscher*; *Basic mandate clause*; *2017 New Zealand general election*; *1996 New Zealand general election*; *Gallagher index*; *Thirty-sixth government of Israel*.
+- Die Bundeswahlleiterin. *Grundmandatsklausel (minimum representation clause)*. https://www.bundeswahlleiterin.de/en/service/glossar/g/grundmandatsklausel.html
+- Bundesverfassungsgericht, press release 64/2024 (30 July 2024): *The 2023 Federal Elections Act is largely compatible with the Basic Law — only the 5% electoral threshold is currently unconstitutional*. https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2024/bvg24-064.html
+- The Times of Israel (2 June 2021). *History made as Arab Israeli Ra'am party joins Bennett-Lapid coalition*. https://www.timesofisrael.com/arab-israeli-raam-party-makes-history-by-joining-bennett-lapid-coalition/
+
 - [ballot] Claude & Telfar, A. (2026). Ballot Structure from the Preference-Dependency Graph.
 - [agenda] Telfar, A. *Research Agenda: Governance as Mechanism Design*, directions §1 (power), §3 (flagship), §4 (ballot structure), §6 (scaling).
