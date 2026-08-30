@@ -2,7 +2,11 @@
 \section{Sources checked, and what remains open}\label{sec:sources}
 % ============================================================
 
-Every empirical claim in the draft has been checked; sources are listed in the bibliography. Summary of the check, including the two claims that were \textbf{wrong} and have been corrected in the text.
+Two passes have been made over this draft: every empirical claim checked against sources, and every numbered result checked against an executable model in \texttt{code/kingmaker/}. Between them they found five errors. All are corrected in the text; they are recorded here because each changes what the paper claims.
+
+\begin{quote}\small
+\textbf{Reproducing this.} From \texttt{code/}: \texttt{python -m kingmaker.demo} prints every headline number in the paper, \texttt{python -m kingmaker.make\_figures} regenerates the figures, and \texttt{python -m pytest tests/test\_kingmaker.py} runs 76 checks, one or more per numbered result.
+\end{quote}
 
 \subsection*{Confirmed as written}
 
@@ -22,10 +26,35 @@ Every empirical claim in the draft has been checked; sources are listed in the b
   \item \emph{\citet{snyder2005} was overstated.} The draft cited it as showing payoffs ``approach proportionality as the largest weight vanishes'', making the formateur lottery look like a clean repair. The abstract's actual exception runs the other way and is directly adverse to us: ``\emph{when many high-weight voters exist, low-weight voters may expect disproportionately high payoffs due to proposal power}''---several large blocs plus one small completer is precisely our kingmaker configuration. \Cref{sec:taxonomy,sec:related} now state this. \textbf{The honest position is that the formateur lottery escapes \cref{thm:quantisation} (it breaks game-measurability) but is not shown to escape \cref{thm:arbiter} (the bargaining rent).} Reading the paper in full---rather than the abstract---to find the exact condition on the weight distribution is the single most important literature task remaining, because it determines whether one of our four repairs survives.
 \end{enumerate}
 
+\subsection*{Corrected by the model}
+
+Building the toy models (\texttt{code/kingmaker/}) and testing every numbered claim
+against them caught two errors in the proofs and one unstated assumption. All three
+are now folded into the text; they are recorded here because each changes what the
+paper claims.
+
+\begin{enumerate}\setcounter{enumi}{8}
+  \item \emph{\Cref{lem:tail}'s validity range was wrong.} The draft claimed
+  $\Prob[\kappa_{\max}\ge K]=1/(3K^2)$ from $K=\tfrac43$. It holds only from $K=2$:
+  below that, a party with a bare majority $v_p\in(\tfrac12,1/K]$ is a dictator with
+  $\kappa=1/v_p\ge K$ and contributes an extra $3[\tfrac14-(1-\tfrac1K)^2]$. At
+  $K=1.5$ the stated formula understates the truth roughly fourfold. The right-hand
+  panel of \cref{fig:hung-tail} shows the two curves separating exactly at $2$.
+  \item \emph{\Cref{thm:arbiter}'s hypothesis was spurious and the old Prop.~6.8 was
+  false.} The draft required $b>\Delta$ and asserted a partial-extraction regime
+  below it. Brute-forcing the offer game shows $(z_K,z_K)$ is an equilibrium for
+  \emph{every} $b>0$ and the only one in the continuum limit. See
+  \cref{rem:noDelta}; the proposition has been deleted and the theorem strengthened.
+  \item \emph{\Cref{cor:nonmonotone} needed the cordon stated.} Since
+  $0.46+0.44>\tfrac12$, without an explicit ideological exclusion between the two
+  large blocs the small party is not a monopolist and the corollary is empty.
+  \Cref{def:cordon} now states it, and explains why it must sit outside the simple
+  game rather than inside it.
+\end{enumerate}
+
 \subsection*{Still open (theory)}
 
 \begin{itemize}[nosep]
-  \item The full solution of \cref{prop:partial} (partial extraction when $b<\Delta$).
   \item The $m>d+1$ case of \cref{def:power} (minimum-norm barycentric $\phi$; does \cref{prop:decomposition} survive?).
   \item Proofs of \cref{conj:rentscaling,conj:drift,conj:existence,conj:bundling}, of which \cref{conj:bundling} (optimal bundling) is the one worth real effort.
   \item \Cref{thm:arbiter}, \cref{thm:chasing}(a), \cref{thm:arbitrage} and \cref{prop:unbundling} are one-dimensional; \cref{thm:arbiter} should generalise (it is a Bertrand argument) but \cref{prop:unbundling} will not.

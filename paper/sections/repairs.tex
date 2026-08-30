@@ -57,7 +57,36 @@ Let $\mathsf{A}^\tau$ be the threshold rule (\cref{def:apportionment}). Then:
 (1) Renormalisation multiplies every survivor's share by $1/W>1$, so $\max_p s_p$ weakly increases; a profile that had no majority may acquire one, and a profile that had one keeps it. (2) Direct from \cref{prop:conservation} restricted to survivors. (3) Immediate from \cref{def:substitutes}: removing parties can only weakly decrease $\mu(A)$ for every $A$.
 \end{proof}
 
-So the threshold is \textbf{not} an anti-kingmaker device. It reduces the \emph{frequency} of hung parliaments while increasing the \emph{severity} of kingmaking conditional on one occurring, and it destroys the substitutes that would otherwise discipline the survivor. Whether the net effect on expected rent is positive depends on the shape of the vote distribution near $\tau$---an empirical question (\cref{sec:experiments}). Our prior, from \cref{prop:substitutes}, is that \textbf{moderate thresholds are worse than either extreme}.
+So the threshold is \textbf{not} an anti-kingmaker device. It reduces the
+\emph{frequency} of hung parliaments while destroying the substitutes that would
+otherwise discipline the survivor.
+
+\Cref{fig:threshold} simulates the ledger over $\tau\in[0,10\%]$ with six parties,
+and the verdict is harsher than the argument above. Power disproportionality and
+wasted votes rise monotonically in $\tau$, pivot multiplicity falls monotonically,
+and the hung rate barely moves---from $0.91$ to $0.78$ across the whole range. On
+this prior the threshold buys very little of what it is sold for and pays a great
+deal for it.
+
+One statistic does flatter the threshold, and it is worth naming because it is the
+one a reformer would reach for: $\max_p\kappa_p$ \emph{among the surviving parties}
+is U-shaped in $\tau$, with a minimum near $4\%$. That is an artefact of the
+conditioning. Raising the bar first eliminates the tiny parties whose small $v_p$
+generated the largest ratios, and their voters---now holding $\kappa=0$---drop out of
+the statistic entirely. $\PD$ counts them, which is why \cref{fig:threshold} plots
+$\PD$. An earlier draft conjectured that moderate thresholds are worse than either
+extreme; on these simulations the truth is simpler and worse for thresholds, which
+is that the costs are monotone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/threshold-ledger.png}
+\caption{\Cref{prop:thresholds} simulated: $m=6$, Dirichlet$(1.4)$ vote profiles,
+Banzhaf power, a cordon between the two largest blocs. The gain (left) is small; the
+two costs (middle, right) are monotone. Shaded band: the $4$--$5\%$ thresholds used
+in New Zealand and Germany.}
+\label{fig:threshold}
+\end{figure}
 
 \begin{remark}[Overhang]\label{rem:overhang}
 Real MMP is not exactly proportional: overhang seats (a party winning more electorates than its list entitlement) perturb $s$ away from $v$. This is a small violation of (A1), and by \cref{thm:quantisation}'s logic small perturbations of $s$ do not help---the quantisation is a step function, so perturbing $s$ within a cell changes nothing, and perturbing across a cell boundary changes $\phi$ discontinuously. Overhang can therefore flip a government while being numerically negligible.
@@ -103,6 +132,16 @@ and $G=\sqrt{\tfrac12\sum_p(s_p-v_p)^2}$ gives the stated expression. For two eq
 
 This is the paper's most directly actionable number, and the derivation generalises (numerically) to any $m$ and any prior; \cref{sec:experiments} refits it to real vote distributions.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/bonus-frontier.png}
+\caption{\Cref{prop:bonus}. Left: the closed form against simulation. Right: the
+trade-off a designer actually faces, with reported Gallagher values marked. Halving
+the hung rate costs about as much disproportionality as Canada already tolerates;
+eliminating it outright costs roughly twice Germany's.}
+\label{fig:bonus}
+\end{figure}
+
 % ------------------------------------------------------------
 \subsection{Unbundling, and the bundling dilemma}\label{sec:unbundling}
 % ------------------------------------------------------------
@@ -128,7 +167,16 @@ Note the interpretive point this forces. Under $\Gmed$ the median party has $\ph
   \item \textbf{Combinatorial kingmaking}---a party is decisive because of \emph{arithmetic}, and extracts at its own ideal point via \cref{thm:arbiter}. Regret is large.
 \end{itemize}
 
-\Cref{thm:regret} already separates them: regret is $n\lVert Z(\phi-v)+g\rVert^2$, and a positional pivot has $Z\phi\approx\bar x$, so the norm is small. This is a genuine payoff of defining power by barycentric weight rather than by pivotality---the pivotality indices assign both cases the same number.
+\Cref{thm:regret} already separates them: regret is $n\lVert Z(\phi-v)+g\rVert^2$, and a positional pivot has $Z\phi\approx\bar x$, so the norm is small. This is a genuine payoff of defining power by barycentric weight rather than by pivotality---the pivotality indices assign both cases the same number. \Cref{fig:benign} sweeps a $2\%$ pivot's platform from the centre of the electorate out to the fringe: $\kappa_K$ never moves, and the welfare cost goes from nothing to substantial.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/benign-vs-malign.png}
+\caption{Power per vote is blind to the distinction that matters. A pivot holding
+$2\%$ of the vote has $\kappa_K=16.7$ wherever it stands (left); the regret its power
+causes depends entirely on where that is (right).}
+\label{fig:benign}
+\end{figure}
 
 \textbf{But}: \cref{prop:unbundling} holds in \emph{one} dimension. In $d\ge2$, deciding issues by separate majorities is exactly the setting of the multiple-election paradox \citep{brams1998}, and the loss it incurs is the \emph{separability distortion} $\Dsep(P)$ of the companion paper \citep{ballot}. Which gives:
 

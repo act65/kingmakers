@@ -128,6 +128,17 @@ Divide. As $\epsilon\to0$ the numerator $\to\phi$ and the ratio $\to\phi/\epsilo
 
 So the kingmaker index is not merely a diagnostic---in the canonical family it \emph{is} the distortion. That is the cleanest available answer to ``how suboptimal is this?''.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/regret-and-distortion.png}
+\caption{Left: \cref{thm:regret} is an identity, not a bound---directly computed
+welfare loss against $n\lVert Z(\phi-v)+g\rVert^2$ over random electorates, on the
+diagonal to machine precision. Right: \cref{thm:dist-lower}. Metric distortion in the
+two-blocs-plus-arbiter family tracks $\kappa_K$ and is unbounded; arbiter extraction
+($\phi_K=1$) sits a factor of three above the power-index prediction.}
+\label{fig:regret}
+\end{figure}
+
 \paragraph{Contrast.} By \cref{thm:dist-upper}, a power-proportional protocol has distortion $\le 2$ with faithful platforms. The gap between $2$ and $\infty$ is the whole cost of majoritarian coalition formation on a proportional chamber.
 
 \begin{remark}[Ex ante versus ex post]\label{rem:exante}
