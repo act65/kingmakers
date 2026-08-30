@@ -1,0 +1,87 @@
+% ============================================================
+\section{What is power?}\label{sec:power}
+% ============================================================
+
+This is the crux, and the reason the phenomenon has resisted a clean statement. The sentence ``the small party has disproportionate power'' needs a referent for \emph{power} that is (a)~about policy, (b)~comparable across parties of different sizes, and (c)~normalisable per vote.
+
+% ------------------------------------------------------------
+\subsection{Three candidate definitions}\label{sec:three-defs}
+% ------------------------------------------------------------
+
+\paragraph{(P1) Pivotality.} $\phi_p$ = a power index of $G_s$: Shapley--Shubik (probability of being the pivot in a random order), Banzhaf (probability of being critical under random coalitions), Deegan--Packel, Holler's public good index, Johnston. \emph{Virtue}: canonical, computable from seats alone. \emph{Defect}: entirely combinatorial---it does not know where the parties stand, so it cannot distinguish a centrist pivot from an extremist pivot, and it cannot say what policy comes out. It is also, as \cref{sec:quantisation} shows, the source of the impossibility: it throws away the weights.
+
+\paragraph{(P2) Effectivity / empowerment.} $\alpha$-effectivity: $E(S)$ is the family of sets $B\subseteq\Xcal$ such that $S$ can force $y\in B$ regardless of $\Pcal\setminus S$ \citep{moulin1982}. The empowerment variant \citep[agenda~\S1]{agenda} takes $\mathrm{power}(S)$ to be the channel capacity between $S$'s actions and the outcome. \emph{Virtue}: outcome-referring, coalition-native, connects to the rest of this research programme. \emph{Defect}: set-valued, hard to normalise per vote, and for a majority protocol every winning coalition is $\alpha$-effective for everything, which collapses the distinctions we care about.
+
+\paragraph{(P3) Barycentric weight.} $\phi$ is defined by $\ystar = Z\phi$, $\phi\in\Simp{m-1}$. \emph{Virtue}: it is a vector in the same simplex as $v$, so $\phi$ versus $v$ is an apples-to-apples comparison and $\kappa=\phi/v$ is meaningful; it is policy-referring; it is what enters welfare (\cref{sec:distortion}) exactly. \emph{Defect}: it needs \cref{ass:hull} and affine independence, and it conflates ``was in the room'' with ``got its way''.
+
+We adopt (P3) as the primitive and relate it to (P1) in \cref{sec:relate-index} and to (P2) in \cref{sec:discussion}.
+
+% ------------------------------------------------------------
+\subsection{Power as barycentric weight}\label{sec:barycentric}
+% ------------------------------------------------------------
+
+\begin{definition}[Power]\label{def:power}
+Under \cref{ass:hull} and affine independence of $\{z_p\}$, define the \emph{power vector} $\phi(v)\in\Simp{m-1}$ as the unique solution of
+\[
+  \ystar(v) \;=\; Z\,\phi(v), \qquad \textstyle\sum_p \phi_p = 1,\;\phi_p\ge 0 .
+\]
+\end{definition}
+
+Three immediate readings. $\phi_p=0$ means $p$'s platform contributes nothing to policy---the definition of being in opposition, and note it applies to a party that sits \emph{in} a cabinet but wins nothing. $\phi_p=1$ means $p$ dictates. And $\phi$ is the object the protocol actually determines: everything below is a statement about $\phi$ versus $v$.
+
+\begin{definition}[Power-proportionality]\label{def:powerprop}
+$\Gamma$ is \emph{power-proportional} if $\phi(v) = v$ for all $v$; equivalently $\ystar(v) = Zv$ for all $v$.
+\end{definition}
+
+$\Gprop$ is power-proportional by construction (under $\mathsf{A}=\mathrm{id}$). $\Grd$ is power-proportional \emph{in expectation}. Every majoritarian protocol fails it (\cref{thm:trilemma}).
+
+% ------------------------------------------------------------
+\subsection{Influence per vote, and the decomposition}\label{sec:relate-index}
+% ------------------------------------------------------------
+
+Power-proportionality is a statement about the \emph{level} of $\phi$. The voter-facing question is marginal: \emph{what does one more vote for $p$ buy?}
+
+\begin{definition}[Influence per vote]\label{def:influence}
+The \emph{compensated influence} of party $p$ at $v$ is
+\[
+  I_p(v) \;:=\; \Big\lVert \frac{\partial}{\partial\eta}\Big|_{\eta=0^+} \ystar\big(v + \eta(e_p - \textstyle\sum_{q\ne p}\tfrac{v_q}{1-v_p}e_q)\big) \Big\rVert,
+\]
+the norm of the policy displacement caused by transferring an infinitesimal mass $\eta$ to $p$, drawn proportionally from the other parties.
+\end{definition}
+
+\begin{proposition}[Influence decomposition]\label{prop:influence}
+Suppose the protocol is \emph{locally weighted-proportional at $v$}: there are constants $\kappa_1,\dots,\kappa_m>0$ with
+\[
+  \phi_r(v') = \frac{\kappa_r v'_r}{\sum_t \kappa_t v'_t}\qquad\text{for all } v' \text{ near } v .
+\]
+Then
+\[
+  \boxed{\;I_p(v) \;=\; \kappa_p\,\big\lVert z_p - \ystar(v)\big\rVert\;}
+\]
+--- \emph{power per vote} times \emph{platform distinctiveness}.
+\end{proposition}
+
+\begin{proof}
+Normalise $\sum_t\kappa_t v_t = 1$ at $v$ (possible by rescaling all $\kappa$; $\phi$ is unchanged). Transferring mass $\eta$ to $p$ from the others proportionally gives $v'_p = v_p+\eta$ and $v'_q = v_q(1-\tfrac{\eta}{1-v_p})$. Differentiating the numerator and denominator of $\phi_r$ at $\eta=0$:
+\[
+  \frac{d}{d\eta}\Big(\sum_t \kappa_t v'_t\Big)\Big|_0 = \kappa_p - \frac{1}{1-v_p}\sum_{q\ne p}\kappa_q v_q = \kappa_p - \frac{1-\kappa_p v_p}{1-v_p},
+\]
+using $\sum_t \kappa_t v_t = 1$. Call this $\lambda$; note $\lambda = \frac{\kappa_p - 1}{1-v_p}$ after simplification. Then
+\[
+  \frac{d\phi_r}{d\eta}\Big|_0 = \kappa_r\frac{dv'_r}{d\eta}\Big|_0 - \phi_r\lambda
+  = \begin{cases}\kappa_p - \phi_p\lambda, & r=p,\\[2pt] -\dfrac{\kappa_r v_r}{1-v_p} - \phi_r\lambda, & r\ne p,\end{cases}
+\]
+and since $\kappa_r v_r = \phi_r$,
+\[
+  \frac{d \ystar}{d\eta}\Big|_0 = Z\frac{d\phi}{d\eta}\Big|_0 = \kappa_p z_p - \frac{1}{1-v_p}\sum_{r\ne p}\phi_r z_r - \lambda\, \ystar .
+\]
+Write $\sum_{r\ne p}\phi_r z_r = \ystar - \phi_p z_p$ and substitute $\lambda = \frac{\kappa_p-1}{1-v_p}$:
+\[
+  \frac{d\ystar}{d\eta}\Big|_0 = \kappa_p z_p + \frac{\phi_p z_p - \ystar}{1-v_p} - \frac{\kappa_p-1}{1-v_p}\ystar
+  = \kappa_p z_p\Big(1 + \frac{v_p}{1-v_p}\Big) - \ystar\frac{\kappa_p}{1-v_p}
+  = \frac{\kappa_p}{1-v_p}\,(z_p - \ystar).
+\]
+Taking norms gives $I_p = \frac{\kappa_p}{1-v_p}\lVert z_p - \ystar\rVert$. For $v_p$ small---the kingmaker regime---the factor $(1-v_p)^{-1}\to1$ and the boxed form holds; we absorb it into $\kappa_p$ throughout, writing $\tilde\kappa_p = \kappa_p/(1-v_p)$ where the distinction matters.
+\end{proof}
+
+\Cref{prop:influence} is the reason (P1) alone is not enough. Two parties with identical Banzhaf index have identical $\kappa$ but very different $I$ if one sits at the centre ($z_p \approx \ystar$, influence $\approx 0$) and one at the fringe. It also predicts that \emph{the parties which extract the most visible policy concessions are pivots with distinctive platforms}---religious parties in Israel, not centrist liberals---while centrist pivots extract office instead. That is a testable claim (\cref{sec:experiments}).

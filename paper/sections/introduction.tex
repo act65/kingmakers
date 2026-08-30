@@ -1,0 +1,57 @@
+% ============================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================
+
+Proportional representation is sold on a simple promise: a party with $x\%$ of the vote gets $x\%$ of the seats, so each vote counts the same. Mixed-member proportional (MMP) systems deliver on the letter of that promise. They do not deliver on its spirit, because \emph{seats are not the thing that determines policy}. Policy is determined by a government, a government is a coalition, and the bargaining weights inside a coalition are not the vote shares that produced it.
+
+The gap is not a rounding error. Consider a chamber split $49\%$ / $49\%$ / $2\%$. Seats are perfectly proportional. But no party can govern alone, either large party can govern with the small one, and neither can govern with the other (they are opposed). The $2\%$ party now chooses the government. In any standard measure of pivotality---Shapley--Shubik, Banzhaf, Deegan--Packel---all three parties are \emph{exactly symmetric}: each is one of three players in a majority game where any two win and no one wins alone. Each gets index $1/3$. A vote for the small party is worth sixteen and a half times a vote for a large one.
+
+This is the kingmaker. This paper asks four questions about it, in order:
+
+\begin{enumerate}[nosep]
+  \item \textbf{What is it, exactly?} We need a definition of \emph{power} that is about policy, not about seats or portfolios, and a per-vote normalisation of it (\cref{sec:power,sec:kingmakers}).
+  \item \textbf{Is it avoidable?} Can a system be proportional in seats, produce majority governments, and still give every vote equal weight (\cref{sec:necessity})?
+  \item \textbf{How bad is it?} Measured in welfare regret and metric distortion (\cref{sec:distortion}).
+  \item \textbf{What does it do to voters?} Does the prospect of a kingmaker change how people vote (\cref{sec:strategic})?
+\end{enumerate}
+
+And then: what would fix it (\cref{sec:repairs})?
+
+% ------------------------------------------------------------
+\subsection{Three episodes}\label{sec:episodes}
+% ------------------------------------------------------------
+
+\paragraph{New Zealand, 2017.} Official results: National $44.45\%$ / 56 seats, Labour $36.89\%$ / 46, New Zealand First $7.20\%$ / 9, Green $6.27\%$ / 8, ACT $0.50\%$ / 1; 120 seats, 61 for a majority. National could govern only with NZ First. Labour could govern only with \emph{both} the Greens and NZ First. For 26 days---23 September to 19 October---NZ First negotiated with both sides, then chose Labour, installing as Prime Minister the leader of the party that came \emph{second} by 10 seats. Its seat share ($7.5\%$) was almost exactly its vote share ($7.20\%$): perfectly proportional. Its power was not.
+
+\paragraph{Germany, 1982.} The FDP won $10.6\%$ in the 1980 federal election. Two years later it switched partners mid-term: on 1~October 1982 the Bundestag used the constructive vote of no confidence to replace Chancellor Schmidt (SPD) with Kohl (CDU) by 256 votes to 235---the only time in the Federal Republic's history a government has changed this way. Hans-Dietrich Genscher, the FDP leader who engineered it, was foreign minister from 1974 to 1992 (with a two-week break in 1982), the longest tenure in either that post or the vice-chancellorship; the FDP has been a junior coalition partner for some 46 years in total. This is the purest form of the phenomenon: the identity of the government changed, and the electorate did not vote.
+
+\paragraph{Israel, 2021.} Ra'am won 4 of 120 seats ($3.3\%$) in the March election. With neither the Netanyahu bloc nor the ``change bloc'' able to reach 61, it became the completer of the latter, and in June 2021 the first Arab party to join an Israeli governing coalition. Its price included official recognition of Bedouin villages in the Negev and associated budget commitments---extracted precisely because both blocs needed exactly it.
+
+\medskip
+The pattern is invariant across MMP, list PR, and any system where seats are proportional and government requires a majority. It is not a defect of MMP's mixed-member \emph{mechanics}; it is a property of proportional seats plus majoritarian government. But MMP has two features that make it worse, and we treat them separately in \cref{sec:mmp-specific}: the legal threshold, and the \emph{coat-tail rule} (a party that wins one electorate seat is exempt from the threshold), which manufactures kingmakers by statute.
+
+% ------------------------------------------------------------
+\subsection{What is and is not already known}\label{sec:known}
+% ------------------------------------------------------------
+
+The phenomenon is old and the measurement machinery mostly exists. It is important to be precise about what is new here, because the pieces are scattered across three literatures that do not talk to each other.
+
+\paragraph{Known.} That voting power is not proportional to voting weight is the founding observation of the power-index literature \citep{penrose1946,shapley1954,banzhaf1965}, catalogued exhaustively in \citet{felsenthal1998} as the ``paradoxes of voting power''. That governments in $1$-D policy spaces gravitate to the party containing the median legislator is standard \citep{black1948,laver1990,laver1996,vanroozendaal1992}. That legislative bargaining allocates payoffs non-proportionally is \citet{baron1989}, with the weighted case in \citet{snyder2005}. That voters condition their votes on expected coalitions is documented \citep{kedar2005,bargsted2009,duch2010}. That governments allocate \emph{portfolios} roughly proportionally is Gamson's law \citep{gamson1961,browne1973,warwick2006}.
+
+\paragraph{Not known, or not assembled.} Nobody routinely measures \emph{power} disproportionality the way we measure \emph{seat} disproportionality. There are indices for seats-versus-votes \citep{loosemore1971,gallagher1991} reported for every election in the world. There is no counterpart for power-versus-votes, and once you write it down (\cref{sec:exclusion-rent}) the decomposition into \emph{exclusion} and \emph{rent} is immediate and, we think, useful. Nor has anyone (to our knowledge) tied the pivotality machinery to \emph{metric distortion}---the welfare-loss framework of \citet{anshelevich2018}---which is what makes ``how bad is it?'' answerable. Nor is there a statement of the necessity question in impossibility-theorem form. Nor, finally, has the tension between the kingmaker problem and the \emph{multiple-election paradox} been noticed: the natural fix for one is the cause of the other (\cref{sec:unbundling}).
+
+Gamson's law is the sharpest indicator that the standard measurements miss the phenomenon. Portfolios \emph{are} allocated proportionally, robustly, across decades and countries. Yet everyone agrees the FDP punched above its weight. The resolution is that \textbf{the kingmaker's rent is taken in policy, not in offices}---and policy is what nobody was measuring. \Cref{sec:distortion} makes the policy rent a number.
+
+% ------------------------------------------------------------
+\subsection{Contributions}\label{sec:contributions}
+% ------------------------------------------------------------
+
+\begin{enumerate}
+  \item \textbf{A definition of power for coalition governments} (\cref{sec:power}): the barycentric weight $\phi_p$ of party $p$'s platform in the implemented policy, with the \emph{influence-per-vote} decomposition $I_p = \kappa_p\lVert z_p - \ystar\rVert$---power per vote times platform distinctiveness. This explains why an extreme tiny party and a centrist tiny party with identical Banzhaf indices have very different effects on policy.
+  \item \textbf{The kingmaker index} $\kappa_p = \phi_p/v_p$, with the conservation law $\sum_p v_p\kappa_p = 1$ (\cref{prop:conservation}), and the exact decomposition of power disproportionality into \textbf{exclusion} plus \textbf{rent} (\cref{prop:decomposition}).
+  \item \textbf{The trilemma} (\cref{thm:trilemma}) and the \textbf{quantisation theorem} (\cref{thm:quantisation}): the map $v\mapsto$ simple game is a step function, so any power notion that factors through it is locally constant while $v$ is not; hence $\sup\kappa=\infty$ on a positive-measure set. This holds for every standard index at once.
+  \item \textbf{The arbiter extraction theorem} (\cref{thm:arbiter}): under Bertrand competition between blocs for a pivot, with office rents above policy stakes, the pivot obtains its \emph{ideal point}, so $\phi_K = 1$ regardless of $v_K$. Power indices \emph{understate} kingmaking because they assume within-coalition symmetry.
+  \item \textbf{An exact regret identity} (\cref{thm:regret}) and a \textbf{metric distortion} analysis (\cref{thm:dist-upper,thm:dist-lower}): welfare loss is $n\lVert Z(\phi - v) + g\rVert^2$, and distortion $\to\kappa_K$, hence unbounded, in the canonical family.
+  \item \textbf{Arbitrage equalises influence} (\cref{thm:arbitrage}): the observable signature of kingmaking is not unequal influence but \emph{inflated vote shares} for small distinctive parties---which implies that $\kappa$ measured from votes cast systematically \emph{understates} the distortion.
+  \item \textbf{A repair taxonomy} organised by which axiom each repair drops, with the exact majority-bonus frontier $\Prob[\text{hung}]=(\tfrac12-3b)_+^2$ (\cref{prop:bonus}), and two contrarian findings: lower thresholds can \emph{reduce} rents (\cref{sec:substitutes,sec:thresholds}), and unbundling trades kingmaker rent against separability distortion (\cref{sec:unbundling}).
+\end{enumerate}

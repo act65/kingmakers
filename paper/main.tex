@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage[htt]{hyphenat}
+
+% --- Theorem environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% cleveref names for the environments it does not know by default
+\crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{assumption}{Assumption}{Assumptions}
+\Crefname{assumption}{Assumption}{Assumptions}
+
+% --- Custom commands ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\Pr}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Simp}[1]{\Delta^{#1}}
+\newcommand{\SC}{\operatorname{SC}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Regret}{\operatorname{Regret}}
+\newcommand{\ystar}{y^\star}
+\newcommand{\Gprop}{\Gamma^{\mathrm{prop}}}
+\newcommand{\Gnb}{\Gamma^{\mathrm{NB}}}
+\newcommand{\Gmed}{\Gamma^{\mathrm{med}}}
+\newcommand{\Grd}{\Gamma^{\mathrm{RD}}}
+\newcommand{\Garb}{\Gamma^{\mathrm{arb}}}
+\newcommand{\Dsep}{D_{\mathrm{sep}}}
+\newcommand{\Rking}{R_{\mathrm{king}}}
+
+% --- Title ---
+\title{Kingmakers: Power Disproportionality\\in Proportional Systems}
+\author{Alexander Telfar}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Mixed-member proportional (MMP) systems allocate \emph{seats} in proportion to votes. They do not allocate \emph{power} in proportion to votes. A party holding a few percent of the vote can be the unique completer of a majority, choose which large bloc governs, and price its support at the winner's entire office rent---the \emph{kingmaker}. We formalise this. Power is defined as the barycentric weight a party's platform receives in the implemented policy, $\ystar = Z\phi$; the \emph{kingmaker index} $\kappa_p = \phi_p/v_p$ is power per vote, and $\sum_p v_p\kappa_p = 1$ makes explicit that kingmaking is \emph{expropriation}: one voter's vote is worth more only because another's is worth less. We prove (i)~a \textbf{trilemma}---no protocol is simultaneously seat-proportional, majoritarian, and power-proportional; (ii)~a \textbf{quantisation theorem}---any power notion that factors through the simple majority game (which includes Shapley--Shubik, Banzhaf, Deegan--Packel, Holler and Johnston) has $\sup\kappa = \infty$ on a set of vote profiles of \emph{positive measure}, because the map from vote vectors to simple games is a step function; (iii)~an \textbf{arbiter extraction theorem}---when two blocs bid for a pivot's support and office rents exceed policy stakes, the pivot obtains its ideal point exactly, independent of its size, so bargaining is strictly worse than the power indices predict; (iv)~an \textbf{exact regret identity} under quadratic utilities, $\Regret = n\lVert Z(\phi-v) + g\rVert^2$, giving distortion $1 + \lVert Z(\phi-v)+g\rVert^2/\sigma^2$---welfare loss is the squared, platform-weighted power-misallocation; and (v)~metric distortion $\to \kappa_K$ in the canonical two-blocs-plus-arbiter family, hence unbounded. On strategic voting we find something unexpected: at any interior equilibrium of the marginal-vote game, \emph{influence per vote is equalised by arbitrage}, so kingmaking is \textbf{not} observable ex post as unequal influence---it is observable as \textbf{vote-share inflation} of small, distinctive parties. Finally we grade repairs by which axiom they drop, and derive the exact frontier for a majority bonus, $\Prob[\text{hung}] = (\tfrac12 - 3b)_+^2$ against a Gallagher cost $\approx 0.87b$. Two repairs are contrarian---\emph{lowering} the threshold can reduce rents by making pivots substitutable, and \emph{unbundling} the confidence vote removes rents at the price of the separability distortion studied in the companion ballot-structure paper. That trade is the paper's central open problem.
+\end{abstract}
+
+\bigskip
+\noindent\textbf{Keywords:} MMP, proportional representation, coalition formation, power indices, pivotality, metric distortion, strategic voting, legislative bargaining.
+
+\bigskip
+\begin{quote}\small
+\textbf{Status.} Draft. \Crefrange{sec:intro}{sec:kingmakers} are settled. \Crefrange{sec:necessity}{sec:repairs} contain full proofs, but several are stated for the leading case ($m=3$, one dimension, quadratic utilities) with the general case flagged. \Cref{sec:experiments} is a plan, not results. Conjectures are marked as such. All empirical claims have been checked against sources (\cref{sec:sources}); two corrections from that check are folded in---the \citet{snyder2005} caveat (\cref{sec:repairs,sec:related}) and the Gallagher calibration (\cref{sec:bonus}).
+\end{quote}
+
+\tableofcontents
+
+\input{sections/introduction}
+\input{sections/open-questions}
+\input{sections/setting}
+\input{sections/power}
+\input{sections/kingmakers}
+\input{sections/necessity}
+\input{sections/distortion}
+\input{sections/strategic}
+\input{sections/repairs}
+\input{sections/experiments}
+\input{sections/related}
+\input{sections/discussion}
+\input{sections/sources}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

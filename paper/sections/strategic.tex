@@ -1,0 +1,122 @@
+% ============================================================
+\section{Strategic voting}\label{sec:strategic}
+% ============================================================
+
+Does the prospect of a kingmaker change how people vote? Yes, and the analysis has a twist that reframes the empirics.
+
+% ------------------------------------------------------------
+\subsection{The marginal-vote best response}\label{sec:bestresponse}
+% ------------------------------------------------------------
+
+We work with the marginal (continuum) incentive: a voter asks which party's vote share, if increased infinitesimally at the expense of the others, moves policy most in their favour. Take quadratic utilities and the locally weighted-proportional form of \cref{prop:influence}.
+
+\begin{definition}[Pull]\label{def:pull}
+$\pi_{ip} := \big\langle x_i - \ystar,\; z_p - \ystar\big\rangle$.
+\end{definition}
+
+\begin{proposition}[Best response]\label{prop:bestresponse}
+Transferring mass $\eta$ from $q$ to $p$ changes voter $i$'s utility at rate
+\[
+  \frac{d u_i}{d\eta}\Big|_{0} = 2\big[\kappa_p\,\pi_{ip} \;-\; \kappa_q\,\pi_{iq}\big].
+\]
+Hence the marginal best response is $p^\dagger(i) = \arg\max_{p} \kappa_p\,\pi_{ip}$.
+\end{proposition}
+
+\begin{proof}
+From the proof of \cref{prop:influence}, moving mass $\eta$ from $q$ to $p$ gives $\frac{d\ystar}{d\eta}\big|_0 = \kappa_p(z_p - \ystar) - \kappa_q(z_q-\ystar)$ (the two compensated derivatives, with the normalisation terms cancelling since the transfer is between two named parties). With $u_i = -\lVert y-x_i\rVert^2$, $\frac{du_i}{d\eta} = -2\langle \ystar - x_i, \frac{d\ystar}{d\eta}\rangle = 2\langle x_i - \ystar, \frac{d\ystar}{d\eta}\rangle$. Substituting gives the display.
+\end{proof}
+
+Note immediately that \textbf{sincere voting is not a best response even under power-proportionality}. Since
+\[
+  \lVert x_i - z_p\rVert^2 = \lVert x_i - \ystar\rVert^2 + \lVert z_p - \ystar\rVert^2 - 2\pi_{ip},
+\]
+sincere voting maximises $\pi_{ip} - \tfrac12\lVert z_p - \ystar\rVert^2$, whereas the best response ($\kappa\equiv1$) maximises $\pi_{ip}$ alone. The difference is an \emph{extremism bonus}: marginal voters want to pull, and pulling favours distant parties. This is the known ``policy-balancing'' / directional effect \citep{kedar2005}, and it is not a kingmaker phenomenon. What follows \emph{is}.
+
+% ------------------------------------------------------------
+\subsection{Kingmaker-chasing}\label{sec:chasing}
+% ------------------------------------------------------------
+
+\begin{theorem}[Chasing]\label{thm:chasing}
+\textbf{(a) One dimension.} For any two voters $i,j$ on the same side of $\ystar$ (i.e.\ $\mathrm{sgn}(x_i-\ystar)=\mathrm{sgn}(x_j-\ystar)$), $p^\dagger(i)=p^\dagger(j)$. The common best response on the right flank is
+\[
+  p^\dagger = \arg\max_{p}\; \kappa_p\,(z_p - \ystar),
+\]
+so a kingmaker with $\kappa_k$ large enough captures the \emph{entire} flank regardless of any voter's position.
+
+\textbf{(b) Two or more dimensions.} Fix parties $p,q$ with $\kappa_p>\kappa_q>0$ and $z_p\ne z_q$. The set of voters who would vote $q$ under equal power but vote $p$ under $\kappa$,
+\[
+  \mathcal{S} = \Big\{\,x : \pi_q(x) > \pi_p(x) > \tfrac{\kappa_q}{\kappa_p}\,\pi_q(x) > 0 \Big\},
+\]
+is open and non-empty.
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} In one dimension $\pi_{ip} = (x_i - \ystar)(z_p - \ystar)$, so
+\[
+  \kappa_p \pi_{ip} = (x_i - \ystar)\cdot\big[\kappa_p (z_p - \ystar)\big].
+\]
+The first factor is a positive constant across all voters on the right flank and a negative constant on the left; it does not depend on $p$. Hence the ranking of parties by $\kappa_p\pi_{ip}$ is the ranking by $\kappa_p(z_p-\ystar)$ (right flank) or its negative (left flank), identical for all voters on that flank.
+
+\textbf{(b)} Write $w_p = z_p - \ystar$, $w_q = z_q - \ystar$, $x' = x - \ystar$, so $\pi_p = \langle x', w_p\rangle$. Since $z_p\ne z_q$, $w_p \ne w_q$. Choose $x'$ in the open half-space where $\langle x',w_q\rangle>0$ and the ratio $t(x') := \langle x',w_p\rangle/\langle x',w_q\rangle$ lies in $(\kappa_q/\kappa_p,\,1)$. Such $x'$ exist: $t$ is continuous on that open half-space; if $w_p$ and $w_q$ are linearly independent, $t$ takes every value in $\R$ there (take $x'$ in the plane they span and rotate); if $w_p = \lambda w_q$ with $\lambda\ne 1$, then $t\equiv\lambda$ and the set is non-empty iff $\lambda\in(\kappa_q/\kappa_p,1)$---the degenerate collinear case, which is case (a) in disguise. In the generic (independent) case the preimage $t^{-1}\big((\kappa_q/\kappa_p,1)\big)$ intersected with the open half-space is open and non-empty. On $\mathcal{S}$: $\pi_q>\pi_p$ so $q$ wins under $\kappa\equiv1$; and $\kappa_p\pi_p > \kappa_p\cdot\tfrac{\kappa_q}{\kappa_p}\pi_q = \kappa_q\pi_q$ so $p$ wins under $\kappa$.
+\end{proof}
+
+Part (a) is the stark version: in one dimension the chasing incentive is not a matter of degree across voters---a sufficient power advantage flips a whole flank at once. Part (b) says that in richer spaces the effect is partial but always present.
+
+\begin{corollary}[Measurement bias]\label{cor:bias}
+Kingmaker parties receive votes in excess of their sincere support. Therefore $\kappa_k = \phi_k/v_k$ computed from \emph{votes cast} \textbf{understates} $\phi_k/v^{\mathrm{sinc}}_k$, the power disproportionality relative to genuine support. Empirical work should measure $\kappa$ against survey-elicited sincere preferences, and treat the vote-based figure as a lower bound.
+\end{corollary}
+
+\begin{corollary}[Self-limitation]\label{cor:selflimit}
+Chasing raises $v_k$; but $\phi_k$ is bounded (and, on the interior of a cell, constant), so $\kappa_k = \phi_k/v_k$ \emph{falls}. The incentive is self-extinguishing. In the $m=3$ hung region where $\phi\equiv(\tfrac13,\tfrac13,\tfrac13)$, $\kappa_p = 1/(3v_p)$ and the unique rest point of the chasing dynamic with symmetric platforms is $v=(\tfrac13,\tfrac13,\tfrac13)$.
+\end{corollary}
+
+\begin{conjecture}[Party-system drift]\label{conj:drift}
+Under repeated elections with chasing, MMP electorates drift either toward equal-sized parties (interior fixed point) or out of the hung region entirely (manufactured majority). The hung region's interior is repelling. What sustains persistent small parties empirically is the \emph{ideological cap} on chasing---a voter will not chase a party whose $\pi_{ip}\le0$---plus threshold discreteness.
+\end{conjecture}
+
+% ------------------------------------------------------------
+\subsection{Arbitrage equalises influence}\label{sec:arbitrage}
+% ------------------------------------------------------------
+
+Now the twist. \Cref{cor:selflimit} says chasing pushes on $v$ until the incentive vanishes. What does ``vanishes'' look like?
+
+\begin{theorem}[Equal-influence arbitrage]\label{thm:arbitrage}
+Consider one dimension and an interior equilibrium of the marginal-vote game: a profile $v$ such that every party with $v_p>0$ receives votes from voters who are willing to give them, i.e.\ no voter strictly prefers to move. Then for all parties $p,q$ receiving votes from the same flank,
+\[
+  \kappa_p\,\lvert z_p - \ystar\rvert \;=\; \kappa_q\,\lvert z_q - \ystar\rvert,
+  \qquad\text{that is}\qquad I_p \;=\; I_q .
+\]
+\textbf{Influence per vote is equalised across the parties that voters actually use.}
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:chasing}(a), all voters on a flank rank parties by the same scalar $\kappa_p(z_p - \ystar)$. If two parties $p,q$ on that flank both receive positive vote mass but $\kappa_p(z_p-\ystar) > \kappa_q(z_q-\ystar)$, then every voter currently supporting $q$ strictly gains by moving to $p$, contradicting equilibrium. Hence the quantities are equal; by \cref{prop:influence} that quantity is $I_p$.
+\end{proof}
+
+This substantially changes the empirical claim one should make.
+
+\begin{itemize}
+  \item \textbf{Off equilibrium}, kingmaking looks like unequal influence: some votes buy more policy than others.
+  \item \textbf{In equilibrium}, voters have arbitraged that away. Influence per vote is equal across used parties. What remains unequal is $\kappa$ itself---and it is unequal in a specific, predicted way: by \cref{thm:arbitrage}, $\kappa_p \propto 1/\lvert z_p - \ystar\rvert$. \emph{The most distinctive parties have the lowest power per vote, and the most centrist have the highest.}
+  \item The observable signature is therefore \textbf{not} unequal influence but a \emph{distorted party system}: small distinctive parties are inflated in vote share, relative to sincere support, by exactly the amount that equalises influence.
+\end{itemize}
+
+This also resolves a tension with the normative claim. ``Kingmaking is bad because votes have unequal power'' is, in equilibrium, not literally true of \emph{marginal} power---while remaining entirely true of \emph{total} power ($\phi$ versus $v$), which is what enters welfare via \cref{thm:regret}. \textbf{Marginal equality and total inequality coexist.} The welfare loss is real; the marginal-influence symptom is arbitraged away. Any empirical design that looks only for unequal marginal influence will find nothing.
+
+\begin{conjecture}[Existence]\label{conj:existence}
+The chasing dynamic on $\Simp{m-1}$ has a fixed point satisfying the \cref{thm:arbitrage} indifference conditions on each flank, jointly with $\ystar = Z\phi(v)$. Existence should follow from Brouwer given continuity of $\phi$; the difficulty is that $\phi$ is \emph{not} continuous under game-measurable protocols (\cref{thm:quantisation})---it jumps at cell boundaries. Conjecture: fixed points exist for weight-continuous protocols, and the discontinuous case admits only mixed/measure-valued equilibria concentrated on cell boundaries. This is worth its own paper.
+\end{conjecture}
+
+% ------------------------------------------------------------
+\subsection{MMP-specific manipulations}\label{sec:mmp-specific}
+% ------------------------------------------------------------
+
+Three institutions specific to MMP interact with the above.
+
+\paragraph{(i) The legal threshold.} A party near $\tau$ faces a cliff: below it, its voters get $\phi=0$ and their votes are wasted; above it, they may get $\kappa\gg1$. This generates \emph{insurance voting}---supporters of a large party lending votes to a small prospective partner to keep it alive (the German \emph{Leihstimme}). Formally, the payoff to a marginal vote for $p$ is discontinuous at $v_p=\tau$ with a jump of $\phi_p(\tau^+)$, so the marginal incentive near the threshold is a delta function times the survival probability---arbitrarily large relative to the smooth incentives of \cref{sec:bestresponse}. \textbf{Prediction:} vote-share distributions under MMP should show excess mass just above $\tau$ and a deficit just below. This is directly testable on cross-country data and is, to our knowledge, not in the literature as a \emph{power}-based prediction.
+
+\paragraph{(ii) The coat-tail rule.} In New Zealand a party winning one electorate seat is exempt from the $5\%$ threshold; in Germany the \emph{Grundmandatsklausel} waives the threshold for a party winning three constituency seats. Both are live: Die Linke polled $4.9\%$ in 2021---below the threshold---but held three direct seats (two in Berlin, one in Leipzig) and so entered the Bundestag with 39 members. This creates a \emph{manufactured} kingmaker: a large party can strategically stand down in one electorate, its supporters elect the small partner's candidate, and the small partner then enters parliament with a list share it could never have won on its own---and becomes the large party's pivot. This is not a by-product; it is a coordinated construction of a kingmaker by the party that will then have to pay it. \textbf{The coat-tail rule is a statutory kingmaker generator}, and abolishing it is the single cheapest repair in \cref{sec:repairs} (it costs no proportionality at all).
+
+Both jurisdictions have tried and failed to remove it, which is itself evidence about who benefits. New Zealand's Electoral Commission recommended abolishing the one-electorate rule (and lowering the threshold to $4\%$) in its October 2012 MMP review; the recommendations were never enacted. Germany's March 2023 electoral reform did abolish the \emph{Grundmandatsklausel}, but in its judgment of 30 July 2024 the Federal Constitutional Court held the $5\%$ threshold in that form incompatible with the Basic Law and ordered the basic-mandate clause to keep applying until the threshold is amended. The device is more robust than the analysis says it should be.
+
+\paragraph{(iii) Two votes.} MMP's split ballot lets a voter support a large party's electorate candidate and a small party's list. This \emph{lowers the cost of chasing}: a voter can chase the kingmaker with the consequential (list) vote while still expressing sincere support with the electorate vote. \textbf{Prediction:} ticket-splitting rates should correlate with the expected pivotality of small parties. Testable.

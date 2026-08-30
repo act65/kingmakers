@@ -1,0 +1,181 @@
+% ============================================================
+\section{Repairs}\label{sec:repairs}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsection{A taxonomy by dropped axiom}\label{sec:taxonomy}
+% ------------------------------------------------------------
+
+Every repair drops one of the three legs of \cref{thm:trilemma}, or breaks game-measurability (A3) in \cref{thm:quantisation}. Organising them this way makes the trade explicit and shows there is no free lunch.
+
+\paragraph{Drop (A1), seat proportionality.}
+\begin{itemize}[nosep]
+  \item \emph{Majority bonus.} Give the plurality winner $b$ extra seats. Exact frontier in \cref{sec:bonus}.
+  \item \emph{Higher threshold.} Ambiguous; \cref{sec:thresholds}.
+  \item \emph{Mixed FPTP tier with a smaller list correction.} Continuous interpolation toward majoritarianism.
+\end{itemize}
+
+\paragraph{Drop majority government (leg 2).}
+\begin{itemize}[nosep]
+  \item \emph{Proportional executive.} $\ystar = Zv$: power-proportional by construction, distortion $\le2$ (\cref{thm:dist-upper}). Cost: no single accountable government, no clear alternation, and it presumes policy is a divisible average---which many policies are not. The Swiss Federal Council is the nearest real institution.
+  \item \emph{Minority government with issue-by-issue support.} \Cref{sec:unbundling}.
+\end{itemize}
+
+\paragraph{Break (A3), game-measurability---make the protocol read the weights.}
+\begin{itemize}
+  \item \emph{Proportional-recognition formateur lottery.} Draw the formateur with probability $s_p$ rather than always the largest party. Baron--Ferejohn payoffs then depend on the weights rather than only on the winning sets, and \citet{snyder2005} find expected payoffs proportional to weight. \textbf{Caveat, and it matters here:} their stated exception is that ``when many high-weight voters exist, low-weight voters may expect disproportionately high payoffs due to proposal power''---which is \emph{exactly} our kingmaker configuration (several large blocs, one small completer). So the lottery is a partial repair at best: it breaks (A3) and removes the quantisation blow-up, but does not obviously remove the rent in the regime we care about. Their empirical finding of strong \emph{formateur effects} is a separate argument for the lottery, since the prevailing norm---the largest party forms first---hands that advantage deterministically to one party. Cost: randomness in who governs, normatively hard to sell, and (\cref{rem:exante}) not welfare-optimal.
+  \item \emph{Weighted Nash bargaining with weights $=$ seat shares, over the whole chamber.} Power-proportional; effectively the proportional executive.
+\end{itemize}
+
+\paragraph{Reduce the rent without changing power.}
+\begin{itemize}[nosep]
+  \item \emph{Increase pivot multiplicity} (\cref{sec:substitutes}): make sure no bloc depends on a unique completer. This is the one repair that attacks \cref{thm:arbiter} rather than \cref{thm:quantisation}, and it is the only one that costs nothing in proportionality.
+  \item \emph{Reduce office rents $b$} (\cref{thm:arbiter}): shorter terms, weaker executives, less patronage. Blunt, and with many side effects.
+  \item \emph{Abolish the coat-tail rule} (\cref{sec:mmp-specific}). Free.
+\end{itemize}
+
+\paragraph{Change the object bargained over.}
+\begin{itemize}[nosep]
+  \item \emph{Unbundle the confidence vote} (\cref{sec:unbundling}).
+  \item \emph{Coalition ballots} (\cref{sec:coalition-ballots}).
+\end{itemize}
+
+% ------------------------------------------------------------
+\subsection{Thresholds}\label{sec:thresholds}
+% ------------------------------------------------------------
+
+\begin{proposition}[Thresholds: the two-sided ledger]\label{prop:thresholds}
+Let $\mathsf{A}^\tau$ be the threshold rule (\cref{def:apportionment}). Then:
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item \textbf{(Shrinks the hung region.)} If $\max_p v_p \le \tfrac12$ but some party is eliminated, all survivors' shares are scaled up by the common factor $1/\sum_{q:v_q\ge\tau}v_q > 1$; hence $\{v : \mathsf{A}^\tau(v)\in H\}\subseteq\{v: v\in H\}$, with strict inclusion whenever some party is eliminated and the largest survivor is within the scaling factor of $\tfrac12$. Raising $\tau$ weakly shrinks the set of hung profiles.
+  \item \textbf{(Raises $\kappa$ for survivors.)} Since $\kappa$ is measured per \emph{vote cast}, eliminated parties' voters get $\kappa=0$, and by conservation (\cref{prop:conservation}) the surviving parties' $\kappa$ rise. Precisely, if $W=\sum_{q\ge\tau}v_q$ is the surviving mass, then $\sum_{p\ge\tau}v_p\kappa_p = 1$ still, so the \emph{survivor-weighted} mean of $\kappa$ is $1/W>1$.
+  \item \textbf{(Reduces pivot multiplicity.)} Eliminating small parties removes substitutes (\cref{def:substitutes}), which by \cref{prop:substitutes} \emph{raises} the rent extracted by whichever pivot survives.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Renormalisation multiplies every survivor's share by $1/W>1$, so $\max_p s_p$ weakly increases; a profile that had no majority may acquire one, and a profile that had one keeps it. (2) Direct from \cref{prop:conservation} restricted to survivors. (3) Immediate from \cref{def:substitutes}: removing parties can only weakly decrease $\mu(A)$ for every $A$.
+\end{proof}
+
+So the threshold is \textbf{not} an anti-kingmaker device. It reduces the \emph{frequency} of hung parliaments while increasing the \emph{severity} of kingmaking conditional on one occurring, and it destroys the substitutes that would otherwise discipline the survivor. Whether the net effect on expected rent is positive depends on the shape of the vote distribution near $\tau$---an empirical question (\cref{sec:experiments}). Our prior, from \cref{prop:substitutes}, is that \textbf{moderate thresholds are worse than either extreme}.
+
+\begin{remark}[Overhang]\label{rem:overhang}
+Real MMP is not exactly proportional: overhang seats (a party winning more electorates than its list entitlement) perturb $s$ away from $v$. This is a small violation of (A1), and by \cref{thm:quantisation}'s logic small perturbations of $s$ do not help---the quantisation is a step function, so perturbing $s$ within a cell changes nothing, and perturbing across a cell boundary changes $\phi$ discontinuously. Overhang can therefore flip a government while being numerically negligible.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection{The majority-bonus frontier}\label{sec:bonus}
+% ------------------------------------------------------------
+
+The bonus rule directly manufactures a majority and so eliminates kingmaking outright when large enough. The question is what it costs.
+
+\begin{proposition}[Exact frontier, $m=3$]\label{prop:bonus}
+Under the bonus-$b$ rule and a uniform prior on $\Simp{2}$,
+\[
+  \Prob[\text{hung}] \;=\; \Big(\tfrac12 - 3b\Big)_+^2 ,
+\]
+so $b\ge\tfrac16$ eliminates hung parliaments entirely. The Gallagher disproportionality index incurred is
+\[
+  G(b) \;=\; \frac{b}{\sqrt2}\sqrt{1 + \frac{\sum_{p\ne1}v_p^2}{(1-v_1)^2}} \;\approx\; 0.87\,b
+\]
+for two comparable runners-up. Hence $\Prob[\text{hung}] \approx \big(\tfrac12 - 3.45\,G\big)_+^2$.
+\end{proposition}
+
+\begin{proof}
+\emph{Frontier.} Under the bonus rule the plurality winner has $s_1 = v_1+b$, so a majority exists iff $v_1 + b>\tfrac12$, i.e.\ $\max_p v_p > c := \tfrac12 - b$. For uniform $v$ on $\Simp{2}$ and $c\in(\tfrac13,\tfrac12]$, inclusion--exclusion over the (now possibly overlapping) events $\{v_p\ge c\}$:
+\[
+  \Prob[\max_p v_p \ge c] = 3\Prob[v_1\ge c] - 3\Prob[v_1\ge c, v_2\ge c] = 3(1-c)^2 - 3(1-2c)^2,
+\]
+using $\Prob[v_1\ge c]=(1-c)^2$ (\cref{lem:hungvol} with $m=3$) and, for the pairwise event, the set $\{v_1\ge c, v_2\ge c\}$ being a scaled simplex of factor $(1-2c)$. (No triple overlap for $c>\tfrac13$.) Substituting $c = \tfrac12 - b$ so $1-c=\tfrac12+b$ and $1-2c=2b$:
+\[
+  \Prob[\text{hung}] = 1 - 3\big(\tfrac12+b\big)^2 + 3(2b)^2 = 1 - 3\big(\tfrac14 + b + b^2\big) + 12b^2 = \tfrac14 - 3b + 9b^2 = \big(\tfrac12 - 3b\big)^2 .
+\]
+Valid for $b\le\tfrac16$ (i.e.\ $c\ge\tfrac13$); for $b>\tfrac16$ the probability is $0$ since $\max_p v_p\ge\tfrac13$ always. Checks: $b=0\Rightarrow\tfrac14$ (\cref{lem:hungvol}); $b=\tfrac16\Rightarrow0$.
+
+\emph{Cost.} With $s_1 = v_1+b$ and $s_p = v_p(1-\tfrac{b}{1-v_1})$ for $p\ne1$ (so seats sum to $1$),
+\[
+  \sum_p (s_p - v_p)^2 = b^2 + \frac{b^2}{(1-v_1)^2}\sum_{p\ne1}v_p^2 ,
+\]
+and $G=\sqrt{\tfrac12\sum_p(s_p-v_p)^2}$ gives the stated expression. For two equal runners-up, $\sum_{p\ne1}v_p^2 = 2\big(\tfrac{1-v_1}{2}\big)^2 = \tfrac{(1-v_1)^2}{2}$, so $G = \tfrac{b}{\sqrt2}\sqrt{1.5} = 0.866\,b$.
+\end{proof}
+
+\paragraph{Reading the frontier.} $b=\tfrac16$ eliminates hung parliaments and costs $G\approx0.144$, i.e.\ a Gallagher index of about \textbf{14 points}. For calibration against reported values: Sweden 2022 $0.64$, Netherlands 2025 $0.98$, New Zealand 2023 $2.63$, Austria 2024 $3.21$, Canada 2025 $5.01$, Ireland 2024 $5.77$, Germany 2025 $6.49$, UK 2024 $23.64$. A Canadian parliamentary committee proposed $5$ or less as a design target. So \textbf{buying certainty of a majority government moves a system from the most proportional class to roughly three times the worst PR system on the list}---short of the UK's $23.6$, but far outside anything a PR system tolerates. Partial bonuses are much better value: $b=0.05$ costs $G\approx4.3$---between Austria and Canada, still under the committee's target---and cuts $\Prob[\text{hung}]$ from $25\%$ to $12.25\%$. The frontier is convex in the useful range, so \emph{small bonuses buy a lot and large bonuses buy little}: the first $5$ points of disproportionality halve the hung rate, the next $10$ merely finish the job.
+
+This is the paper's most directly actionable number, and the derivation generalises (numerically) to any $m$ and any prior; \cref{sec:experiments} refits it to real vote distributions.
+
+% ------------------------------------------------------------
+\subsection{Unbundling, and the bundling dilemma}\label{sec:unbundling}
+% ------------------------------------------------------------
+
+\Cref{thm:arbiter}'s mechanism needs one ingredient we have not questioned: the pivot's support is a \emph{single indivisible good}. Confidence in the government is one vote, covering all policy. That is what lets the pivot price its support against the whole policy programme.
+
+\begin{proposition}[Unbundling is benign in one dimension]\label{prop:unbundling}
+Suppose policy is decided issue-by-issue by majority vote in the chamber, with legislators voting their party's platform coordinate, preferences single-peaked, voters voting for their nearest party, and seats proportional. Then in one dimension the outcome is $z_{p^\star}$, the platform of the party whose voter-bloc contains the median voter; no kingmaker rent arises; and
+\[
+  \SC(\ystar) \;\le\; \SC(y^{\mathrm{opt}}) + n\gamma,
+  \qquad \dist \le 1 + \frac{n\gamma}{\SC(y^{\mathrm{opt}})}.
+\]
+\end{proposition}
+
+\begin{proof}
+With legislators voting platform coordinates, the majority outcome on a single dimension is the weighted median of $\{z_p\}$ with weights $s_p=v_p$ (the median voter theorem applied to the chamber). Voters vote for the nearest party, so in one dimension the voter blocs are intervals ordered consistently with the platforms; hence the weighted median platform is the platform of the bloc containing the $50$th percentile voter, i.e.\ $p^\star$ with $x_{\mathrm{med}}$ in $p^\star$'s bloc. Then $\lvert z_{p^\star} - x_{\mathrm{med}}\rvert$ is at most the within-bloc spread, so $\SC(z_{p^\star}) \le \SC(x_{\mathrm{med}}) + n\lvert z_{p^\star}-x_{\mathrm{med}}\rvert \le \SC(y^{\mathrm{opt}}) + n\gamma$ by \cref{def:faithful} and the fact that the median minimises $\SC$ in one dimension. No bargaining occurs, so no rent: $\phi = e_{p^\star}$ is determined by \emph{position}, not by pivotality, and it does not vary with $v_{p^\star}$ within the region where $p^\star$ contains the median.
+\end{proof}
+
+Note the interpretive point this forces. Under $\Gmed$ the median party has $\phi = 1$ and hence enormous $\kappa$ if it is small---but that power is \emph{benign}, because the outcome it delivers is the median voter's ideal point (up to granularity). \textbf{Not all kingmaking is costly.} The distinction:
+
+\begin{itemize}
+  \item \textbf{Positional kingmaking}---a party is decisive because of \emph{where it stands}. Its $\kappa$ is large but its $\phi$ tracks the median voter, so regret is small. (The FDP; centrist pivots generally.)
+  \item \textbf{Combinatorial kingmaking}---a party is decisive because of \emph{arithmetic}, and extracts at its own ideal point via \cref{thm:arbiter}. Regret is large.
+\end{itemize}
+
+\Cref{thm:regret} already separates them: regret is $n\lVert Z(\phi-v)+g\rVert^2$, and a positional pivot has $Z\phi\approx\bar x$, so the norm is small. This is a genuine payoff of defining power by barycentric weight rather than by pivotality---the pivotality indices assign both cases the same number.
+
+\textbf{But}: \cref{prop:unbundling} holds in \emph{one} dimension. In $d\ge2$, deciding issues by separate majorities is exactly the setting of the multiple-election paradox \citep{brams1998}, and the loss it incurs is the \emph{separability distortion} $\Dsep(P)$ of the companion paper \citep{ballot}. Which gives:
+
+\begin{quote}
+\textbf{The bundling dilemma.} Let $P$ be a partition of the $d$ policy dimensions into bundles, each decided as a package by a coalition that must be assembled for it. Then
+\[
+  \text{total loss}(P) \;=\; \underbrace{\Dsep(P)}_{\text{separability distortion}} \;+\; \underbrace{\Rking(P)}_{\text{kingmaker rent}},
+\]
+where $\Dsep$ is \emph{decreasing} in bundle coarseness (distortion is supported on cut dependency edges, so coarser bundles cut fewer) and $\Rking$ is \emph{increasing} in bundle coarseness (\cref{thm:arbiter}: a pivot prices its support against the whole bundle). The confidence vote is the maximally coarse bundle $P=\{\{1,\dots,d\}\}$; pure issue-by-issue voting is the finest.
+\end{quote}
+
+\begin{conjecture}[Optimal bundling]\label{conj:bundling}
+There is an interior optimum, and it is the partition that matches the \emph{preference-dependency graph} (minimising cut interaction mass, per \citealp{ballot}) subject to a cap on the number of dimensions any single pivot can price at once. Making this precise---in particular giving $\Rking(P)$ the same graph-theoretic form that $\Dsep(P)$ has---is the most valuable open problem in this paper, and it unifies agenda directions \S4 and \S9.
+\end{conjecture}
+
+Germany's \textbf{constructive vote of no confidence} is a partial real-world instance of unbundling: it separates ``who governs'' from ``does this bill pass'', raising the cost of using the confidence threat and so shrinking the bundle the pivot can price. Minority governments with shifting issue majorities (Denmark, Sweden) go further.
+
+% ------------------------------------------------------------
+\subsection{Coalition ballots}\label{sec:coalition-ballots}
+% ------------------------------------------------------------
+
+The deepest reading of the problem is that \textbf{MMP's ballot has the wrong structure}. The ballot elicits preferences over \emph{parties}. The outcome is a \emph{coalition-and-policy package}. The missing information---which coalitions voters would accept, at what policies---is not elicited, so it is supplied by bargaining, and bargaining weights are not vote weights. In the language of \citet{ballot}, the ballot's structure does not mirror the structure of the object being chosen.
+
+The corresponding repair is to put coalitions on the ballot: voters approve or rank \emph{coalitions} (or declared pre-electoral blocs), and the government is selected by a rule applied to those expressed preferences rather than by post-hoc bargaining. Under such a rule, $\phi$ is determined by the ballot rather than by pivotality, and \cref{thm:quantisation} does not apply because the protocol is not a function of the seat game.
+
+Costs: a combinatorial ballot ($2^m$ possible coalitions), which is precisely the ballot-complexity budget problem of \citet{ballot}; loss of the flexibility that lets coalitions respond to circumstances between elections; and a serious elicitation burden. Whether the distortion saved exceeds the ballot cost incurred is exactly the trade-off \citet{ballot} formalises. \textbf{We do not think this is a fringe suggestion}: several systems already have \emph{de facto} coalition ballots through binding pre-electoral pacts, and the analysis says these should reduce rents.
+
+% ------------------------------------------------------------
+\subsection{Summary}\label{sec:repair-table}
+% ------------------------------------------------------------
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.13\linewidth}cc p{0.30\linewidth}@{}}
+\toprule
+Repair & Axiom dropped & $\kappa_{\max}$ & $R$ & Cost \\
+\midrule
+Legal threshold $\tau$ & (A1) partly & $\uparrow$ & $\uparrow$ & Wasted votes; cliff-edge strategic voting \\
+Abolish coat-tail rule & none & $\downarrow$ & $\downarrow$ & \textbf{None}---pure gain \\
+Majority bonus $b$ & (A1) & $\downarrow\downarrow$ & $\downarrow\downarrow$ & $G\approx0.87b$; $b=\tfrac16$ costs $\approx14$ points \\
+Proportional executive & majority govt & $=1$ & $=0$ & No accountable government; needs divisible policy \\
+Formateur lottery $\propto s$ & (A3) & $\downarrow$ & $\downarrow$? & Randomness; ex-post inefficiency; \citet{snyder2005} caveat \\
+Increase pivot multiplicity & none & $\approx$ & $\downarrow\downarrow$ & Requires \emph{more} small parties \\
+Reduce office rents $b$ & none & $\approx$ & $\downarrow$ & Weak executives \\
+Unbundle confidence & changes object & $\downarrow$ & $\downarrow\downarrow$ & Separability distortion in $d\ge2$ \\
+Coalition ballot & (A3) & $\downarrow$ & $\downarrow$ & Ballot complexity $2^m$; elicitation burden \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two entries with no proportionality cost---abolishing the coat-tail rule and increasing pivot multiplicity---are the ones the standard reform conversation does not contain.
