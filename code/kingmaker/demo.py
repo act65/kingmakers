@@ -17,6 +17,9 @@ from kingmaker.scenarios import (ELECTION_SEATS, ELECTIONS, knife_edge,
 from kingmaker.spatial import (distortion, exclusion, kappa,
                                power_disproportionality, regret_closed_form, rent)
 from kingmaker import theory
+from kingmaker.issues import all_bundles
+from kingmaker.negotiation import (Game, Parties, deadlock, price_of_privacy,
+                                   solve)
 
 
 def rule(title: str) -> None:
@@ -127,5 +130,74 @@ def main() -> None:
     print("  cuts both ways: it can free a bloc from a pivot, or hand one a monopoly.")
 
 
+def negotiation() -> None:
+    """Sec. 8: the multi-issue negotiation game."""
+    J = 12
+    Z = np.array([np.zeros(J), np.ones(J), [1, 0] * (J // 2)], dtype=np.int8)
+    lam = np.full((3, J), 1 / J)
+
+    def game(v_K=0.02, **kw):
+        s = np.array([(1 - v_K) / 2, (1 - v_K) / 2, v_K])
+        kw.setdefault("b", 0.30)
+        kw.setdefault("beta", 0.0)
+        kw.setdefault("delta", 0.9)
+        kw.setdefault("cordon", ((0, 1),))
+        return Game(parties=Parties(z=Z, lam=lam, s=s, labels=("A", "B", "K")), **kw)
+
+    rule("Sec. 8.1  Log-rolling leaves the hull, so barycentric power is undefined")
+    print("  z_A=(0,0), z_B=(1,1): the hull is the diagonal; a log-rolled (0,1) is off it.")
+    print("  Per-issue power needs no hull and no m <= d+1 -- Prop. 8.5.")
+
+    rule("Sec. 8.6  Extraction is exact, and independent of the pivot's size")
+    sol = solve(game(), "private")
+    y = all_bundles(J)[next(iter(sol.gov_dist))[1]]
+    print(f"  agreed bundle == K's platform:  {np.array_equal(y, Z[2])}")
+    print(f"  {'v_K':>6}{'phi_K':>9}{'kappa_K':>10}")
+    for v_K in (0.01, 0.02, 0.05, 0.10, 0.20, 0.30):
+        s_ = solve(game(v_K=v_K), "private")
+        print(f"  {v_K:6.2f}{s_.phi[2]:9.3f}{s_.phi[2] / v_K:10.1f}")
+    print("  phi_K is pinned by the seat game; kappa_K blows up as v_K -> 0.")
+
+    rule("Sec. 8.6  Comparative statics: what moves extraction")
+    def sweep(name, key, values, **fixed):
+        cells = []
+        for v in values:
+            s_ = solve(game(**{**fixed, key: v}), "private")
+            cells.append(f"{v:.2f}:{'--' if deadlock(s_) else f'{s_.phi[2]:.2f}'}")
+        print(f"  {name:<16}" + "  ".join(cells))
+
+    sweep("blame beta", "beta", (0.0, 0.5, 1.0, 1.5, 2.0), b=0.5)
+    sweep("office rent b", "b", (0.2, 0.3, 0.5, 0.7, 1.0), beta=1.0)
+    sweep("patience delta", "delta", (0.3, 0.5, 0.7, 0.9, 0.99), b=0.5, beta=1.0)
+    print("  accountability cuts extraction; office rent and patience raise it.")
+
+    rule("Sec. 8.5  The price of privacy: the sign depends on the cordon")
+    print(f"  {'':10}{'b':>5}{'beta':>6}{'public':>9}{'private':>9}{'gap':>9}")
+    for tag, cordon in (("cordon", ((0, 1),)), ("no cordon", ())):
+        for bb, be in ((0.30, 0.0), (0.50, 0.5), (0.70, 0.0)):
+            r = price_of_privacy(game(b=bb, beta=be, cordon=cordon))
+            if deadlock(r["public"]) or deadlock(r["private"]):
+                continue
+            pub, pri = r["public"].phi[2], r["private"].phi[2]
+            print(f"  {tag:10}{bb:5.2f}{be:6.2f}{pub:9.3f}{pri:9.3f}{pub - pri:+9.3f}")
+    print("  With a cordon the blocs have no alternative to K, so publicity is pure")
+    print("  Bertrand in K's favour and the gap is never negative. Without one, {A,B}")
+    print("  is itself a bid -- publicity makes THAT credible too, and the sign flips.")
+
+    rule("Sec. 8.6  Splitting the pivot redistributes; it does not collapse the rent")
+    one = game(v_K=0.10)
+    one.parties.s[:] = [0.46, 0.44, 0.10]
+    s1 = solve(one, "private")
+    z4 = np.vstack([Z, Z[2:3]])
+    P4 = Parties(z=z4, lam=np.full((4, J), 1 / J),
+                 s=np.array([0.46, 0.44, 0.05, 0.05]), labels=("A", "B", "K1", "K2"))
+    s2 = solve(Game(parties=P4, b=0.30, beta=0.0, delta=0.9, cordon=((0, 1),)), "private")
+    print(f"  46/44/10    phi_K  = {s1.phi[2]:.3f}")
+    print(f"  46/44/5/5   phi_Ki = {s2.phi[2]:.3f} each, {s2.phi[2] + s2.phi[3]:.3f} together")
+    print("  Lemma 8.16: no two small parties can each hold a bloc, so the successors")
+    print("  are substitutes for A and complements for B. Cor. 6.10 overstates the repair.")
+
+
 if __name__ == "__main__":
     main()
+    negotiation()

@@ -68,7 +68,7 @@ def loosemore_hanby(v: np.ndarray, s: np.ndarray) -> float:
 
 
 # Reported Gallagher values used to calibrate the majority-bonus frontier
-# (paper Sec. 9.3). Verified August 2026; see papers/kingmakers/sections/sources.tex.
+# (paper Sec. 10.3). Verified August 2026; see papers/kingmakers/sections/sources.tex.
 GALLAGHER_REFERENCE = {
     "Sweden 2022": 0.64,
     "Netherlands 2025": 0.98,

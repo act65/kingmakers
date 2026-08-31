@@ -246,7 +246,7 @@ def make_regret_figure(seed: int = 2) -> str:
 # --- 5. benign versus malign kingmaking --------------------------------------
 
 def make_benign_malign_figure(seed: int = 3) -> str:
-    """Sec. 9.4: a large kappa is not by itself a welfare problem.
+    """Sec. 10.4: a large kappa is not by itself a welfare problem.
 
     Sweeps a pivot's platform from the centre of the electorate out to the fringe,
     holding its vote share fixed. kappa never moves; regret climbs from nothing.
@@ -276,7 +276,7 @@ def make_benign_malign_figure(seed: int = 3) -> str:
     a2.set_xlabel("pivot's platform (0 = centre, 1 = at the right bloc)")
     a2.set_ylabel("regret per voter")
     a2.set_title("... but the welfare cost is not", fontsize=9.5)
-    fig.suptitle("Sec. 9.4  Positional kingmaking is benign; combinatorial is not",
+    fig.suptitle("Sec. 10.4  Positional kingmaking is benign; combinatorial is not",
                  fontsize=10, y=1.04)
     return _save(fig, "benign-vs-malign.png")
 

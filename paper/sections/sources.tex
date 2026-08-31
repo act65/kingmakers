@@ -52,10 +52,32 @@ paper claims.
   game rather than inside it.
 \end{enumerate}
 
+\subsection*{Corrected by the multi-issue rebuild}
+
+\Cref{sec:negotiation} rebuilds the setting around bundles of issues rather than a
+single policy point, and re-derives the central results from assumptions disjoint
+from the original ones. Two of the paper's claims did not survive intact.
+
+\begin{enumerate}\setcounter{enumi}{11}
+  \item \emph{\Cref{cor:nonmonotone} overstates the ``split the kingmaker'' repair.}
+  Splitting redistributes the rent rather than collapsing it: $(0.46,0.44,0.10)$ gives
+  $\phi_K=0.750$, and $(0.46,0.44,0.05,0.05)$ gives $0.382$ each but $0.764$ together.
+  \Cref{lem:nosubs} explains why it can never be otherwise---no two small parties can
+  each hold a bloc, so the successors are substitutes for one and complements for the
+  other. See \cref{cor:splitfix}.
+  \item \emph{The price of privacy does not have a fixed sign.} The natural reading
+  ---publicity makes rival bids provable, so it must favour the pivot---holds only
+  under a cordon. Without one the grand coalition is itself a provable bid and the
+  sign reverses over much of the grid (\cref{prop:transparency}). The one-shot claim
+  in an earlier draft of \cref{sec:privacy} was therefore too strong.
+\end{enumerate}
+
 \subsection*{Still open (theory)}
 
 \begin{itemize}[nosep]
-  \item The $m>d+1$ case of \cref{def:power} (minimum-norm barycentric $\phi$; does \cref{prop:decomposition} survive?).
+  \item The $m>d+1$ case of \cref{def:power} (minimum-norm barycentric $\phi$; does \cref{prop:decomposition} survive?). \textbf{Superseded in practice} by \cref{def:issuepower}, which is unconditional---but the reconciliation of the two definitions on their common domain is not written down.
+  \item \Cref{prop:issue-extraction,prop:statics,prop:privacy-bites,prop:transparency} are established numerically, not proved. \Cref{prop:statics} looks the most tractable.
+  \item Level~1 platform choice (\cref{rem:separation}): parties placed to minimise \emph{equilibrium} distortion rather than representation error.
   \item Proofs of \cref{conj:rentscaling,conj:drift,conj:existence,conj:bundling}, of which \cref{conj:bundling} (optimal bundling) is the one worth real effort.
   \item \Cref{thm:arbiter}, \cref{thm:chasing}(a), \cref{thm:arbitrage} and \cref{prop:unbundling} are one-dimensional; \cref{thm:arbiter} should generalise (it is a Bertrand argument) but \cref{prop:unbundling} will not.
 \end{itemize}
