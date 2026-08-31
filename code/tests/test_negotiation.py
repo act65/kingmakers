@@ -19,8 +19,9 @@ from kingmaker.issues import (Cluster, IssueElectorate, aggregate_power,
                               lloyd, loss_matrix, make_electorate,
                               optimal_bundle, social_cost, social_salience,
                               voter_losses)
-from kingmaker.negotiation import (Game, Parties, deadlock, price_of_privacy,
-                                   solve)
+from kingmaker.negotiation import (Game, Parties, controllability, deadlock,
+                                   price_of_privacy, reachable_set,
+                                   self_confirming, solve)
 
 J = 12
 ALT = np.array([1, 0] * (J // 2), dtype=np.int8)
@@ -586,3 +587,116 @@ class TestSolver:
         sal = solve(g, "private", convention="salience")
         assert np.isclose(sal.phi.sum(), 1.0)
         assert not np.allclose(even.phi, sal.phi)
+
+
+# =============================================================================
+# Controllability: power as what a party could have brought about
+# =============================================================================
+
+class TestControllability:
+    def test_a_cordon_leaves_the_large_blocs_with_no_policy_power_at_all(self):
+        """The headline, and the reason a counterfactual measure is worth having.
+
+        phi says the two blocs hold 12.5% of the power each. Every counterfactual
+        says they hold none: their reachable set is the single bundle z_K, they can
+        move no issue, and flipping their own platform moves nothing. That gap is
+        Barry's (1980) luck objection made concrete -- phi is crediting them for an
+        outcome they had no capacity to alter.
+        """
+        g = knife_edge_game(beta=0.0)
+        sol = solve(g, "private")
+        c = controllability(g, sol)
+        for p in (0, 1):
+            assert c.reach[p] == 1
+            assert c.omega_policy[p] == pytest.approx(0.0)
+            assert c.sensitivity[p] == pytest.approx(0.0)
+            assert sol.phi[p] > 0.1                    # ...yet phi credits them
+        assert c.reach[2] == 2 ** J
+        assert c.omega_policy[2] == pytest.approx(1.0)
+
+    def test_removing_the_cordon_gives_the_blocs_their_control_back(self):
+        base = knife_edge_game(beta=0.0)
+        free = knife_edge_game(beta=0.0, cordon=())
+        cb = controllability(base, solve(base, "private"), with_sensitivity=False)
+        cf = controllability(free, solve(free, "private"), with_sensitivity=False)
+        for p in (0, 1):
+            assert cb.reach[p] == 1 and cf.reach[p] > 1000
+            assert cf.omega_policy[p] > cb.omega_policy[p]
+
+    def test_office_and_policy_control_come_apart(self):
+        """Under a cordon the blocs control whether they govern but not what the
+        government does -- Prop. 5.6's centrist-takes-office prediction, measured."""
+        g = knife_edge_game(beta=0.0)
+        c = controllability(g, solve(g, "private"), with_sensitivity=False)
+        for p in (0, 1):
+            assert c.omega_policy[p] == pytest.approx(0.0)
+            assert c.omega_office[p] > 0.1
+
+    def test_controllability_is_not_conserved(self):
+        """The design decision, pinned as a test. phi sums to 1 by construction;
+        Omega does not, and must not be normalised -- an unconserved measure is what
+        distinguishes 'everyone has control' from 'one party has all of it'."""
+        g = knife_edge_game(beta=0.0, cordon=())
+        sol = solve(g, "private")
+        c = controllability(g, sol, with_sensitivity=False)
+        assert np.isclose(sol.phi.sum(), 1.0)
+        assert c.omega_policy.sum() > 2.0
+
+    def test_reachable_sets_are_monotone_in_the_partners_floor(self):
+        """Lower acceptance floors mean more bundles a proposer can pass."""
+        loose = knife_edge_game(b=0.7, beta=0.0)
+        tight = knife_edge_game(b=0.2, beta=0.0)
+        for g in (loose, tight):
+            assert not deadlock(solve(g, "private"))
+        rl = len(reachable_set(loose, solve(loose, "private"), 2))
+        rt = len(reachable_set(tight, solve(tight, "private"), 2))
+        assert rl >= rt
+
+
+# =============================================================================
+# Montero's self-confirming criterion
+# =============================================================================
+
+class TestSelfConfirming:
+    def test_power_responds_to_the_recognition_rule(self):
+        """Non-vacuity: if phi ignored rho, every vector would be a fixed point."""
+        g = knife_edge_game(b=0.3, beta=0.0)
+        out = []
+        for rho in (np.full(3, 1 / 3), np.array([0.49, 0.49, 0.02]),
+                    np.array([0.05, 0.05, 0.90])):
+            s = solve(knife_edge_game(b=0.3, beta=0.0, rho=rho), "private")
+            assert not deadlock(s)
+            out.append(s.phi[2])
+        assert max(out) - min(out) > 0.1
+
+    def test_seat_proportional_recognition_is_never_self_confirming(self):
+        """Montero (2006) calls an index self-confirming if, used as the recognition
+        vector, it reproduces itself as the equilibrium payoff vector. The seat share
+        never is here -- so even a protocol engineered to recognise parties in
+        proportion to their seats does not deliver power in proportion to seats.
+        That is the paper's thesis restated as a fixed-point failure.
+        """
+        checked = 0
+        for b in (0.2, 0.3, 0.5, 0.8):
+            for beta in (0.0, 0.5, 1.0):
+                for cordon in (((0, 1),), ()):
+                    g = knife_edge_game(b=b, beta=beta, cordon=cordon)
+                    r = self_confirming(g)
+                    if r["reason"] == "deadlock":
+                        continue
+                    checked += 1
+                    assert not r["start_is_fixed"], (b, beta, cordon)
+        assert checked >= 10
+
+    def test_formateur_lottery_by_seats_cuts_the_pivots_take(self):
+        """rho proportional to seats against uniform rho -- the Snyder-Ting-
+        Ansolabehere repair, quantified in this protocol."""
+        s = np.array([0.49, 0.49, 0.02])
+        uni = solve(knife_edge_game(b=0.3, beta=0.0), "private")
+        seat = solve(knife_edge_game(b=0.3, beta=0.0, rho=s), "private")
+        assert not deadlock(uni) and not deadlock(seat)
+        assert seat.phi[2] < uni.phi[2] - 0.1
+
+    def test_self_confirming_reports_deadlock_rather_than_a_bogus_limit(self):
+        r = self_confirming(knife_edge_game(b=0.05, beta=3.0))
+        assert r["reason"] == "deadlock" and r["limit"] is None

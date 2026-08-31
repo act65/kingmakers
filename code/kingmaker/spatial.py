@@ -27,6 +27,7 @@ __all__ = [
     "policy", "kappa", "power_disproportionality", "exclusion", "rent",
     "social_cost", "optimal_policy", "regret", "regret_closed_form", "distortion",
     "influence", "influence_closed_form", "pull", "power_from_policy",
+    "platform_sensitivity",
 ]
 
 
@@ -228,3 +229,32 @@ def power_from_policy(Z: np.ndarray, y: np.ndarray) -> np.ndarray:
     A = np.vstack([Z, np.ones(Z.shape[1])])
     b = np.concatenate([y, [1.0]])
     return np.linalg.lstsq(A, b, rcond=None)[0]
+
+
+def platform_sensitivity(protocol, s: np.ndarray, Z: np.ndarray, p: int,
+                         h: float = 1e-5, **kw) -> np.ndarray:
+    """d y* / d z_p, the (d, d) Jacobian of the outcome in party p's platform.
+
+    This is the object \\citet{napel2006} call *ex-post sensitivity* and treat as the
+    definition of power. It matters because of Barry's (1980) "is it better to be
+    powerful or lucky?" objection: a barycentric coefficient read off a single
+    realised ``y*`` is a decomposition of an outcome, and a party can sit near the
+    outcome by luck. A derivative cannot be luck -- it says the outcome *moves* when
+    the party moves.
+
+    Whenever the protocol is affine in the platforms with weights not themselves
+    depending on them, this Jacobian is ``phi_p * I`` and the two notions coincide.
+    Translation-equivariance then forces ``sum_p d y*/d z_p = I``, which is the same
+    conservation that puts ``phi`` on the simplex.
+    """
+    Z = np.asarray(Z, float)
+    d = Z.shape[0]
+    J = np.empty((d, d))
+    for k in range(d):
+        Zp, Zm = Z.copy(), Z.copy()
+        Zp[k, p] += h
+        Zm[k, p] -= h
+        yp = Zp @ np.asarray(protocol(s, z=Zp, **kw), float)
+        ym = Zm @ np.asarray(protocol(s, z=Zm, **kw), float)
+        J[:, k] = (yp - ym) / (2 * h)
+    return J

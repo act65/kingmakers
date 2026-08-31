@@ -7,7 +7,7 @@ counterpart here.
 ```
 python -m kingmaker.demo            # reproduce the paper's headline numbers
 python -m kingmaker.make_figures    # regenerate papers/kingmakers/figures/
-python -m pytest tests/test_kingmaker.py tests/test_negotiation.py -q
+python -m pytest tests/ -q                # 176 tests
 ```
 
 ## Layout
@@ -137,3 +137,90 @@ credit for each of those. The `salience` convention weights credit by how much e
 agreeing party cares, and gives a different answer. This is Def. 4.2's standing defect
 — being in the room versus getting your way — finally in a place where it can be
 measured rather than argued about.
+
+
+## What the literature review changed (August 2026)
+
+A systematic search found antecedents for most of the components. Recording it here
+because it changed both the code and the claims.
+
+**Def. 4.2 is a reinvention.** "Outcome = convex combination of platforms,
+coefficients on the simplex, coefficients called power" has five prior homes: Owen &
+Shapley's (1989) *center of power*; Napel & Widgrén's (2006) ex-post sensitivity
+`∂y*/∂π`; the EU compromise model; DeGroot–Friedkin social power; and Pareto/Negishi
+weights with the inverse-optimum programme. Albarello (2024) has *estimated* it on 107
+European coalition governments, `κ = φ/v` comparison included. What survives as ours
+is the derivation of `φ` from a specified protocol, the uniqueness condition, the
+per-issue repair, and `PD`.
+
+**The luck objection, and the answer.** Barry (1980) and Widgrén & Napel (2002) argue
+that closeness of the outcome to your ideal point is often luck, not power, and
+Braham & Holler (2005) that no index referencing your own preferences measures your
+power. A coefficient read off one realised `y*` is a decomposition, and the objection
+would be fatal. `platform_sensitivity` in `spatial.py` answers it: for all six
+protocols, `φ_p = ∂y*/∂z_p` exactly and the sensitivities sum to 1
+(`test_phi_is_the_platform_sensitivity`). A derivative cannot be luck. There is a
+companion test that invents a protocol whose weights *do* depend on the platforms and
+confirms the identity fails there, so the proposition is not vacuous.
+
+**A real arithmetic error, found while checking against Albarello.** The NZ vote
+vectors omitted parties that won no seats — 4.69% in 2017, 7.51% in 1996 — so `sum(v)
+= 0.953` while `sum(φ) = 1`. `PD` was therefore not the Loosemore–Hanby index of
+anything, and the identity `PD = E + R` failed by 2.3 points. Corrected: PD 23.1 →
+**25.4** (2017) and 12.2 → **15.9** (1996). Gallagher moves further: 1.92 → **3.83**
+and 2.86 → **6.03**, and since published Gallagher figures include non-seat-winning
+parties, the calibration comparison in §10.3 had been apples to oranges. The
+unrepresented bloc is now carried explicitly in `scenarios.py`, which is also what the
+threshold argument needs — a disenfranchised voter is exactly the `κ = 0` case.
+
+**Albarello supports the headline, and strains one theorem.** He rejects seat
+proportionality (p<0.001) and cannot reject *equal* weights among coalition partners
+independent of seats. That puts PD at **55.9** for NZ 2017 against Gallagher 3.83 —
+far stronger than our own Banzhaf-based figure. He also reports that composite
+bargaining-power measures (power indices, minimum integer weights, Snyder et al.) do
+not explain the compromise better than simple covariates, which is direct evidence for
+the §4 complaint against pivotality indices. Against us: Thm 6.7 predicts `φ_K → 1`
+and the data say `1/|C|`. Calibrating β to reproduce equal weights in the typical case
+is the obvious next step.
+
+**Two more antecedents.** β is Martin & Vanberg's audience mechanism (APSR 2020; OUP
+2025). The Level-0 party system is Laver's "Aggregator" rule (APSR 2005; Laver &
+Sergenti 2011), whose Ch. 5 already reports the Level-0/Level-1 gap.
+
+## Controllability, and Montero's criterion
+
+`controllability()` answers Barry directly in the discrete setting, where there is no
+derivative to appeal to. A party's **reachable set** is the bundles it can get
+implemented by unilateral deviation with everyone else at equilibrium — unilateral
+reachability against *equilibrium* play, not α-effectivity against adversarial play.
+That distinction is why the effectivity route works here and was rejected in §4.1: α-
+effectivity quantifies over coalitions facing a hostile complement, and under majority
+rule every winning coalition can force everything.
+
+The 49/49/2 chamber with a cordon:
+
+| | v | φ | \|R\| | Ω_policy | Ω_office | sensitivity |
+|---|---|---|---|---|---|---|
+| A | 0.49 | 0.125 | **1** | 0.000 | 0.500 | 0.000 |
+| B | 0.49 | 0.125 | **1** | 0.000 | 0.500 | 0.000 |
+| K | 0.02 | 0.750 | **4096** | 1.000 | 1.000 | 1.000 |
+
+The blocs hold half the seats each and can bring about exactly one policy, `z_K`.
+Their policy power is not small, it is zero — and φ credits them 12.5% apiece, which
+is Barry's objection in the flagship example. Office and policy control come apart
+cleanly: Ω_office = 0.5 where Ω_policy = 0, which is Prop. 5.6's centrist-takes-office
+prediction with a measure attached. Removing the cordon restores |R_A| to 2641 of
+4096.
+
+Ω is deliberately **not normalised**. φ is conserved, which is what makes
+`Σ v_p κ_p = 1` and licenses reading kingmaking as expropriation; Ω is not, and
+dividing through would destroy the one property worth having, since a zero-sum measure
+cannot distinguish *everyone has control* from *one party has all of it*.
+
+`self_confirming()` implements Montero's (2006) criterion — an index is
+self-confirming if, used as the recognition vector, it reproduces itself as the
+equilibrium payoffs. φ genuinely responds to ρ (φ_K ranges over [0.505, 0.750]), so
+the question is not vacuous, and **the seat vector is a fixed point in none of the
+non-deadlocked cells of a b × β × cordon grid.** That is the trilemma sharpened into a
+fixed-point failure. It also prices the formateur repair: moving from uniform
+recognition to ρ ∝ seats cuts φ_K from 0.750 to 0.505 — real, and far from a cure.

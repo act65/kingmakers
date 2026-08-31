@@ -20,6 +20,39 @@ We adopt (P3) as the primitive and relate it to (P1) in \cref{sec:relate-index} 
 \subsection{Power as barycentric weight}\label{sec:barycentric}
 % ------------------------------------------------------------
 
+\begin{remark}[This definition has five prior homes]\label{rem:priorhomes}
+The equation ``outcome $=$ convex combination of platforms, coefficients on the
+simplex, coefficients called power'' is not new, and the paper's contribution has to
+be stated accordingly.
+\begin{itemize}[nosep]
+  \item \citet{owenshapley1989} define the \emph{center of power}
+  $P^\star=\sum_i\phi_i P_i$ and prove it coincides with the strong point; the
+  proof \emph{is} the barycentric identity. The arrow runs the other way from ours:
+  they compute $\phi$ from the geometry of pivotality and derive where outcomes
+  land, we observe $\ystar$ from a protocol and define $\phi$ as its coordinates.
+  \item \citet{napel2006} take power to \emph{be} $\partial\ystar/\partial z_p$,
+  and their weights sum to one. \Cref{prop:sensitivity} shows this is the same
+  object as ours for every protocol here.
+  \item The EU \emph{compromise model} \citep{vandenbos1991,achen2006,dijkstra2008}
+  writes the outcome as a capability-weighted average of positions, with capabilities
+  supplied by Shapley--Shubik.
+  \item In DeGroot--Friedkin opinion dynamics \citep{degroot1974,jia2015} the
+  consensus is $\sum_i c_i y_i(0)$ and the $c_i$ \emph{are} called social power.
+  \item Under quadratic loss the maximiser of $\sum_p\lambda_p u_p(y)$ is exactly
+  $\sum_p \lambda_p z_p$, so $\phi$ is a vector of Pareto weights, and the
+  inverse-optimum literature \citep{ahmad1984,jacobs2017} already recovers such
+  weights from observed policy.
+\end{itemize}
+\Citet{albarello2024} has moreover \emph{estimated} this model on 107 European
+coalition governments, including the comparison with seat shares that we call
+$\kappa$. What is ours is narrower and should be claimed as such: the derivation of
+$\phi$ from a specified government-formation protocol rather than from regression or
+assumed capabilities, the affine-independence uniqueness condition, the per-issue
+construction of \cref{def:issuepower} that removes both, and $\PD$ as a new instance
+of the disproportionality genre surveyed by \citet{karpov2008}. \Citet{felsenthal2005}
+is twenty-two pages on what happens to authors who do not check this.
+\end{remark}
+
 \begin{definition}[Power]\label{def:power}
 Under \cref{ass:hull} and affine independence of $\{z_p\}$, define the \emph{power vector} $\phi(v)\in\Simp{m-1}$ as the unique solution of
 \[
@@ -28,6 +61,47 @@ Under \cref{ass:hull} and affine independence of $\{z_p\}$, define the \emph{pow
 \end{definition}
 
 Three immediate readings. $\phi_p=0$ means $p$'s platform contributes nothing to policy---the definition of being in opposition, and note it applies to a party that sits \emph{in} a cabinet but wins nothing. $\phi_p=1$ means $p$ dictates. And $\phi$ is the object the protocol actually determines: everything below is a statement about $\phi$ versus $v$.
+
+\begin{proposition}[$\phi$ is a sensitivity, not a proximity]\label{prop:sensitivity}
+Suppose $\ystar(Z) = Z\phi$ with $\phi$ locally independent of $Z$. Then
+\[
+  \frac{\partial \ystar}{\partial z_p} \;=\; \phi_p\,I,
+  \qquad\text{and}\qquad
+  \sum_p \frac{\partial \ystar}{\partial z_p} \;=\; I .
+\]
+All six protocols of \cref{sec:protocols} satisfy the hypothesis away from the
+finitely many surfaces on which the selected coalition or the median party changes.
+\end{proposition}
+
+\begin{proof}
+Differentiating $\ystar=\sum_q \phi_q z_q$ in $z_p$ with $\phi$ held fixed gives
+$\phi_p I$ immediately. For the sum, \cref{ass:hull} and $\sum_q\phi_q=1$ make
+$\ystar$ translation-equivariant, $\ystar(Z + c\mathbf 1^\top) = \ystar(Z)+c$;
+differentiating that identity in $c$ at $0$ gives $\sum_p \partial\ystar/\partial
+z_p = I$. For the protocols: $\Gprop$ and $\Grd$ have $\phi=s$, and the index
+protocols $\phi = \phi(G_s)$, none of which mentions $Z$; $\Gmed$ has $\phi =
+e_{p^\star}$ with $p^\star$ locally constant; $\Garb$ has $\phi = e_K$ by
+\cref{thm:arbiter}; and $\Gnb$ has $\phi = \theta$ fixed once the coalition is
+selected. Verified numerically for all six in
+\texttt{test\_phi\_is\_the\_platform\_sensitivity}.
+\end{proof}
+
+\begin{remark}[Why this matters: the luck objection]\label{rem:luck}
+\Citet{barry1980} asks whether it is better to be powerful or lucky, and
+\citet{widgren2002} press the point against exactly this construction: a party may
+sit near the outcome without any capacity to have moved it. \Citet{braham2005} go
+further, arguing that no index referencing $i$'s own preferences measures $i$'s
+power. A coefficient extracted from a single realised $\ystar$ is a decomposition,
+and the objection would be fatal.
+
+\Cref{prop:sensitivity} answers it. Our $\phi$ is not a proximity measure that
+happens to be normalised; it is a derivative, and a derivative cannot be luck. Where
+the hypothesis fails---a protocol whose weights themselves depend on the
+platforms---the objection returns with full force, and we do not have such a
+protocol. Note that \cref{prop:influence} already computes a derivative, but with
+respect to \emph{vote transfers}; \cref{prop:sensitivity} is the platform
+derivative, and it is the one the objection demands.
+\end{remark}
 
 \begin{definition}[Power-proportionality]\label{def:powerprop}
 $\Gamma$ is \emph{power-proportional} if $\phi(v) = v$ for all $v$; equivalently $\ystar(v) = Zv$ for all $v$.

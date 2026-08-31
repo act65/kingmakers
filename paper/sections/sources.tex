@@ -72,6 +72,49 @@ from the original ones. Two of the paper's claims did not survive intact.
   in an earlier draft of \cref{sec:privacy} was therefore too strong.
 \end{enumerate}
 
+\subsection*{Corrected by the literature review}
+
+A systematic search (August 2026) found that most components of this paper have
+antecedents. Two corrections follow, and one arithmetic error surfaced while checking
+against the closest published work.
+
+\begin{enumerate}\setcounter{enumi}{13}
+  \item \emph{\Cref{def:power} is a reinvention and must be repositioned.} Five prior
+  homes, listed in \cref{rem:priorhomes}; \citet{albarello2024} has moreover estimated
+  the model on 107 European coalition governments, $\kappa$ comparison included. What is
+  ours is the derivation of $\phi$ from a specified protocol, the uniqueness condition,
+  the per-issue repair, and $\PD$. The draft claimed the definition itself.
+  \item \emph{The vote vectors did not sum to one.} \Cref{sec:episodes}'s New Zealand
+  figures omitted the parties that won no seats---$4.69\%$ in 2017, $7.51\%$ in 1996---while
+  $\phi$ summed to one. So $\PD$ was not the Loosemore--Hanby index of anything and
+  $\PD = E+R$ (\cref{prop:decomposition}) failed by $2.3$ points on NZ 2017. Corrected
+  figures: $\PD = 25.4$ (was $23.1$) and $15.9$ (was $12.2$). Gallagher is affected the
+  same way and more sharply---$1.92\to3.83$ and $2.86\to6.03$---and the published values
+  in \cref{sec:bonus}'s calibration table \emph{do} include non-seat-winning parties, so
+  the comparison was previously apples to oranges. \Cref{rem:seats} is rewritten.
+  \item \emph{Two further antecedents.} The blame parameter $\beta$ is
+  \citet{martin2020,martin2025}'s audience mechanism; the Level-0 party system is
+  \citet{laver2005,laver2011}'s Aggregator rule, and their Ch.~5 already reports the
+  Level-0/Level-1 gap. Both are now cited as antecedents in \cref{sec:negotiation}.
+\end{enumerate}
+
+\subsection*{Confirmed from outside}
+
+\Citet{albarello2024} rejects seat-proportional weights on 107 governments
+($p<0.001$) and cannot reject \emph{equal} weights among coalition partners
+independent of seats, with supporting and opposition parties getting nothing
+measurable. That is external, cross-national support for this paper's central claim,
+and it is stronger than our own arithmetic: equal weights put $\PD$ at $55.9$ for NZ
+2017 against a Gallagher of $3.83$. He also reports (Appendix A.3) that composite
+bargaining-power measures---power indices, minimum integer weights,
+\citet{snyder2005}---do not explain the compromise better than simple covariates,
+which is direct evidence for \cref{sec:three-defs}'s complaint against (P1).
+
+It cuts the other way on magnitude: \cref{thm:arbiter} predicts $\phi_K\to1$ and the
+data say $1/|C|$. Calibrating $\beta$ to reproduce equal weights in the typical case,
+with full extraction reserved for the cordoned case, is the obvious next empirical
+step.
+
 \subsection*{Still open (theory)}
 
 \begin{itemize}[nosep]

@@ -83,6 +83,14 @@ voter-to-own-platform loss, i.e.\ Lloyd's algorithm on salience-weighted Hamming
 distance. It is \cref{def:faithful}'s granularity transplanted to issue space.
 \end{definition}
 
+This too has an antecedent: the ``Aggregator'' decision rule of
+\citet{laver2005,laver2011} \emph{is} Lloyd's algorithm on a preference
+distribution, and their Ch.~5 already reports that vote-seeking equilibrium is
+over-centralised relative to optimal representation---which is the Level-0 versus
+Level-1 gap below. What appears not to have been done is the welfare comparison
+itself: Osborne's survey of Downsian multiparty competition contains no
+social-optimum benchmark.
+
 \begin{remark}[Separation, not mass, buys a party]\label{rem:separation}
 An optimal quantiser spends a codepoint on a small cluster when that cluster is
 \emph{far} from the rest, however small it is. So the kingmaker configuration is
@@ -174,7 +182,11 @@ nor what it contained.
 Three modelling choices deserve comment.
 
 \emph{The blame parameter.} A party that signs a coalition agreement is punished for
-its contents at the next election; the opposition is not. Hence the factor $(1+\beta)$
+its contents at the next election; the opposition is not. This is not new:
+\citet{martin2020,martin2025} model coalition bargaining before a watching
+electorate, and their parameter for voters' ideological awareness does the same work
+as $\beta$ and generates the same comparative static. \Cref{prop:statics} should be
+read as replicating their result in a different protocol, not as establishing it. Hence the factor $(1+\beta)$
 inside and $1$ outside. Without it the game is a preemption race rather than a
 bargain: holding $y$ fixed, a bloc strictly prefers to be the one who accepts, since
 it gets $b$ and the policy is the same either way, so undercutting drives acceptance
@@ -400,3 +412,96 @@ coarse delay; genuine delay needs private types, and is where the 26 days of NZ 
 and the 59 of NZ 1996 should eventually be fitted. \Cref{lem:deadlock} already
 delivers the extreme case.
 \end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Controllability: power as what a party could have done}\label{sec:controllability}
+% ------------------------------------------------------------
+
+\Cref{rem:luck} answers \citeauthor{barry1980}'s objection for the spatial protocols,
+where $\phi$ turns out to be a derivative. In $\Gamma^{\mathrm{neg}}$ the policy space
+is discrete and there is no derivative to appeal to, so the objection has to be met
+directly, with a counterfactual.
+
+\begin{definition}[Reachable set]\label{def:reachable}
+Fix a stationary equilibrium. Party $p$'s reachable set is
+\[
+  R_p \;=\; \Big\{\, y \;:\; \exists\, C\ni p \text{ winning and feasible with }
+  b-(1+\beta)L_q(y) \ge \delta V_q \ \ \forall q \in C\setminus\{p\} \,\Big\},
+\]
+the bundles $p$ can get implemented when recognised, others held at equilibrium.
+\end{definition}
+
+This is \emph{unilateral reachability against equilibrium play}, and the contrast with
+$\alpha$-effectivity is what makes it work. \Cref{sec:three-defs} rejected (P2) because
+under a majority rule every winning coalition is $\alpha$-effective for everything.
+That was the right observation and the wrong diagnosis: the collapse comes from
+quantifying over \emph{coalitions} facing an \emph{adversarial} complement. One party
+facing equilibrium play discriminates perfectly.
+
+\begin{definition}[Controllability]\label{def:controllability}
+With $c_{pj} = \mathbf 1[\text{both values of issue } j \text{ occur in } R_p]$,
+\[
+  \Omega^{\mathrm{pol}}_p = \sum_j w_j c_{pj} \in[0,1],
+  \qquad
+  \Omega^{\mathrm{off}}_p = \max_{\sigma_p}\Prob[p\in C] - \min_{\sigma_p}\Prob[p\in C].
+\]
+$\Omega^{\mathrm{pol}}_p$ is the salience-weighted fraction of the agenda $p$ can move.
+With uniform salience it equals $\log_2|R_p|/J$: the zero-error capacity of the channel
+from $p$'s action to the outcome, normalised by the entropy of the policy space---which
+is the empowerment notion of \citep[agenda~\S1]{agenda}, and the reconciliation
+\cref{sec:discussion} lists as open.
+\end{definition}
+
+\begin{proposition}[A cordon leaves the large blocs no policy power whatever]\label{prop:zerocontrol}
+In the $49/49/2$ chamber with an $A$--$B$ cordon and $\beta=0$: $|R_A|=|R_B|=1$, so
+$\Omega^{\mathrm{pol}}_A = \Omega^{\mathrm{pol}}_B = 0$ and the discrete platform
+sensitivity is likewise $0$; while $|R_K| = 2^J$ and $\Omega^{\mathrm{pol}}_K = 1$.
+Yet $\phi_A = \phi_B = 0.125$. Removing the cordon restores $|R_A| = 2641$ of $4096$.
+\end{proposition}
+
+The two blocs hold half the seats each and can bring about exactly one policy, $z_K$.
+Crediting them with an eighth of the power apiece is precisely the error
+\citeauthor{barry1980} warns of, and it is $\phi$'s error, not the model's.
+
+\begin{remark}[Office and policy come apart]\label{rem:officepolicy}
+$\Omega^{\mathrm{off}}_A = 0.5$ where $\Omega^{\mathrm{pol}}_A = 0$: the blocs control
+whether they govern, not what the government does. This is \cref{prop:influence}'s
+prediction---distinctive pivots take policy, others take office---with a measure
+attached rather than an intuition.
+\end{remark}
+
+\begin{remark}[Do not normalise $\Omega$]\label{rem:noconserve}
+$\phi$ is conserved, which is what makes $\sum_p v_p\kappa_p=1$ and licenses the reading
+of kingmaking as expropriation. $\Omega$ is not: without a cordon all three parties have
+$\Omega^{\mathrm{pol}}\approx1$. Dividing through by $\sum_q\Omega_q$ would restore
+comparability with $v$ and destroy the property worth having, since a zero-sum measure
+cannot distinguish \emph{everyone has control} from \emph{one party has all of it}. The
+two measures answer different questions---$\phi$ ex post, conserved, distributive;
+$\Omega$ ex ante, unconserved, causal---and the divergence between them is the finding.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection{Is $\phi$ self-confirming?}\label{sec:selfconfirming}
+% ------------------------------------------------------------
+
+\Citet{montero2005,montero2006} calls a power index \emph{self-confirming} if, used as
+the recognition-probability vector of a bargaining game, it reproduces itself as the
+vector of expected equilibrium payoffs. The Shapley value is not; the nucleolus is. It
+is the sharpest existing formulation of ``power defined from a bargaining equilibrium'',
+and $\Gamma^{\mathrm{neg}}$ takes $\rho$ as an input and returns $\phi$, so the question
+is immediate.
+
+\begin{proposition}[Proportional recognition is never self-confirming]\label{prop:selfconfirming}
+$\phi$ responds to $\rho$: in the $49/49/2$ chamber $\phi_K$ ranges over $[0.505,0.750]$
+as $\rho$ varies, so the question is not vacuous. And across a $b\times\beta\times$cordon
+grid, the seat vector is a fixed point of $\rho\mapsto\phi(\rho)$ in \emph{none} of the
+non-deadlocked cells.
+\end{proposition}
+
+This is \cref{thm:trilemma} sharpened into a fixed-point failure: a protocol engineered
+to recognise parties in proportion to their seats still does not deliver power in
+proportion to seats. It also puts a number on the repair that \cref{sec:sources} flags
+as the most important open literature question---moving from uniform recognition to
+$\rho \propto s$ cuts $\phi_K$ from $0.750$ to $0.505$, a real effect and far from a
+cure.

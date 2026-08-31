@@ -116,6 +116,27 @@ def main() -> None:
               f"   PD (power vs votes) {100 * power_disproportionality(phi_, e.v):5.2f}"
               "   <- seats proportional, power not")
 
+    rule("Albarello (2024): what the data say about phi")
+    print("  107 European coalitions: seat-proportional weights rejected (p<0.001);")
+    print("  EQUAL weights among coalition partners cannot be rejected; supporting and")
+    print("  opposition parties get nothing measurable.  Applied to NZ:")
+    GOV = {"NZ2017": ["Labour", "NZ First"], "NZ1996": ["National", "NZ First"]}
+    for key in ("NZ2017", "NZ1996"):
+        e, s_ = ELECTIONS[key], ELECTION_SEATS[key]
+        v, labs = e.v, list(e.labels)
+        phi_eq = np.zeros(len(v))
+        for q in GOV[key]:
+            phi_eq[labs.index(q)] = 1 / len(GOV[key])
+        phi_bz = banzhaf(simple_game(s_), len(s_))
+        seated = np.asarray(s_) > 0
+        print(f"    {e.name}")
+        print(f"      Gallagher among seat-winners      {gallagher(v[seated]/v[seated].sum(), np.asarray(s_)[seated]):5.2f}")
+        print(f"      Gallagher incl. the unrepresented {gallagher(v, s_):5.2f}"
+              "   <- the threshold is the seat cost")
+        print(f"      PD, Banzhaf weights              {100*power_disproportionality(phi_bz, v):6.1f}")
+        print(f"      PD, Albarello equal weights      {100*power_disproportionality(phi_eq, v):6.1f}"
+              f"   kappa_NZF = {phi_eq[labs.index('NZ First')]/v[labs.index('NZ First')]:.1f}")
+
     rule("Why the cordon matters: NZ 2017 with National-Green ruled out")
     s_ = ELECTION_SEATS["NZ2017"]
     e = ELECTIONS["NZ2017"]

@@ -19,7 +19,8 @@ from kingmaker.games import (INDICES, arbiters, banzhaf, deegan_packel,
                              pivot_multiplicity, shapley_shubik, simple_game)
 from kingmaker.protocols import (arbiter_auction, auction_equilibria,
                                  coalition_nash, index_protocol, median_party,
-                                 proportional_executive, sample_dictator)
+                                 proportional_executive, random_dictatorship,
+                                 sample_dictator)
 from kingmaker.scenarios import (ELECTION_SEATS, ELECTIONS, knife_edge,
                                  substitutable_pivots, symmetric_centrist,
                                  unique_pivot)
@@ -27,8 +28,8 @@ from kingmaker.spatial import (Electorate, distortion, exclusion, granularity,
                                influence, influence_closed_form, kappa,
                                optimal_policy, policy, power_disproportionality,
                                power_from_policy, pull, regret,
-                               regret_closed_form, rent, representation_gap,
-                               sincere_votes, social_cost)
+                               platform_sensitivity, regret_closed_form, rent,
+                               representation_gap, sincere_votes, social_cost)
 from kingmaker import theory
 
 
@@ -871,11 +872,91 @@ def test_nz_1996_new_zealand_first_is_an_arbiter():
     assert is_arbiter(2, G, len(s))
 
 
+def test_phi_is_the_platform_sensitivity():
+    """Prop. 4.4: phi_p = d y* / d z_p for every protocol, and the sum is 1.
+
+    This is what answers Barry's (1980) luck objection and identifies phi with the
+    Napel-Widgren ex-post sensitivity. A random sweep of platforms, because the
+    identity holds only away from the surfaces where the selected coalition or the
+    median party switches -- and those are measure zero, so a random sweep should
+    almost never land on one.
+    """
+    rng = np.random.default_rng(41)
+    protocols = [("prop", proportional_executive, {}),
+                 ("rd", random_dictatorship, {}),
+                 ("median", median_party, {}),
+                 ("index", index_protocol, {}),
+                 ("nash", coalition_nash, {}),
+                 ("arbiter", arbiter_auction, {"b": 1.0})]
+    for _ in range(25):
+        s_ = rng.dirichlet(np.ones(3))
+        Z = rng.normal(size=(1, 3))
+        for name, f, kw in protocols:
+            phi = np.asarray(f(s_, z=Z, **kw), float)
+            sens = np.array([platform_sensitivity(f, s_, Z, p, **kw)[0, 0]
+                             for p in range(3)])
+            assert np.allclose(phi, sens, atol=1e-5), (name, phi, sens)
+            assert sens.sum() == pytest.approx(1.0, abs=1e-5)
+
+
+def test_the_luck_objection_bites_when_weights_depend_on_platforms():
+    """The converse, so Prop. 4.4 is not vacuous.
+
+    Invent a protocol whose weights are a softmax of proximity to the mean platform.
+    Its phi is still on the simplex and still reproduces y*, but it is no longer the
+    derivative -- Barry's objection applies to it, and correctly so.
+    """
+    def proximity_protocol(s, z, **_):
+        d = -np.abs(np.asarray(z, float)[0] - np.asarray(z, float)[0].mean())
+        e = np.exp(4 * d)
+        return e / e.sum()
+
+    Z = np.array([[0.0, 1.0, 0.35]])
+    s_ = np.array([0.49, 0.49, 0.02])
+    phi = proximity_protocol(s_, Z)
+    sens = np.array([platform_sensitivity(proximity_protocol, s_, Z, p)[0, 0]
+                     for p in range(3)])
+    assert np.isclose(phi.sum(), 1.0)
+    assert not np.allclose(phi, sens, atol=1e-3)
+
+
 def test_seat_proportionality_is_excellent_where_power_is_not():
-    """Rem. 5.7: MMP's Gallagher index is tiny; the action is all in phi."""
+    """Rem. 5.7, in three parts.
+
+    MMP's apportionment is near-perfect among parties that clear the threshold; the
+    threshold is where its seat disproportionality actually comes from; and both are
+    far below the disproportionality in power. The middle claim is what the first
+    version of this test missed -- it dropped the unrepresented bloc, which both
+    understated Gallagher and broke PD = E + R.
+    """
     for key in ("NZ2017", "NZ1996"):
         v = ELECTIONS[key].v
         s = ELECTION_SEATS[key]
-        assert gallagher(v, s) < 4.0                        # excellent seat proportionality
+        assert np.isclose(v.sum(), 1.0), "vote shares must include the unrepresented"
+
+        seated = s > 0
+        v_seated = v[seated] / v[seated].sum()
+        assert gallagher(v_seated, s[seated]) < 0.5         # apportionment is near-exact
+        assert gallagher(v, s) > 3.0                        # the threshold is the cost
+
         phi = banzhaf(simple_game(s), len(s))
-        assert 100 * power_disproportionality(phi, v) > 3 * gallagher(v, s)
+        assert 100 * power_disproportionality(phi, v) > 2 * gallagher(v, s)
+
+
+def test_pd_decomposes_only_when_votes_are_a_distribution():
+    """Prop. 5.6 (PD = E + R) is an identity, and it needs sum(v) = sum(phi) = 1.
+
+    Regression test for the bug: with the unrepresented bloc dropped, sum(v) was
+    0.9531 on NZ 2017 and the identity failed by 2.3 points.
+    """
+    for key in ("NZ2017", "NZ1996"):
+        v = ELECTIONS[key].v
+        s = ELECTION_SEATS[key]
+        phi = banzhaf(simple_game(s), len(s))
+        assert (exclusion(phi, v) + rent(phi, v)
+                == pytest.approx(power_disproportionality(phi, v)))
+
+        # drop the unrepresented bloc and the identity breaks
+        v_bad, phi_bad = v[:-1], phi[:-1]
+        assert (exclusion(phi_bad, v_bad) + rent(phi_bad, v_bad)
+                != pytest.approx(power_disproportionality(phi_bad, v_bad)))

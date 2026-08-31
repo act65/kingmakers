@@ -104,23 +104,32 @@ def substitutable_pivots() -> Scenario:
 ELECTIONS: Dict[str, Scenario] = {
     "NZ2017": Scenario(
         name="New Zealand 2017",
-        v=np.array([0.4445, 0.3689, 0.0720, 0.0627, 0.0050]),
-        labels=("National", "Labour", "NZ First", "Green", "ACT"),
-        note="Seats 56/46/9/8/1 of 120. NZ First chose Labour after 26 days.",
+        v=np.array([0.4445, 0.3689, 0.0720, 0.0627, 0.0050, 0.0469]),
+        labels=("National", "Labour", "NZ First", "Green", "ACT", "Unrepresented"),
+        note="Seats 56/46/9/8/1/0 of 120. NZ First chose Labour after 26 days.",
     ),
     "NZ1996": Scenario(
         name="New Zealand 1996",
-        v=np.array([0.3387, 0.2819, 0.1335, 0.1010, 0.0610, 0.0088]),
-        labels=("National", "Labour", "NZ First", "Alliance", "ACT", "United"),
-        note="Seats 44/37/17/13/8/1 of 120. NZ First chose National after 59 days.",
+        v=np.array([0.3387, 0.2819, 0.1335, 0.1010, 0.0610, 0.0088, 0.0751]),
+        labels=("National", "Labour", "NZ First", "Alliance", "ACT", "United",
+                "Unrepresented"),
+        note="Seats 44/37/17/13/8/1/0 of 120. NZ First chose National after 59 days.",
     ),
 }
+
+# The last entry of each is the vote cast for parties that won no seats: 4.69% in
+# 2017, 7.51% in 1996. It has to be carried explicitly, not dropped. Without it the
+# vote vector is not a distribution while phi is, so PD is not the Loosemore--Hanby
+# index of anything and the decomposition PD = E + R (Prop. 5.6) fails outright --
+# it did, by 2.3 points on NZ 2017, until this was fixed. Carrying the bloc is also
+# what Sec. 10.2 needs: a disenfranchised voter is precisely the kappa = 0 case, and
+# a measure that discards those voters flatters every threshold.
 
 # Seat shares actually held, which is what the simple game should be built from.
 # (Vote share and seat share differ slightly under MMP: rounding and overhang.)
 ELECTION_SEATS: Dict[str, np.ndarray] = {
-    "NZ2017": np.array([56, 46, 9, 8, 1], float) / 120.0,
-    "NZ1996": np.array([44, 37, 17, 13, 8, 1], float) / 120.0,
+    "NZ2017": np.array([56, 46, 9, 8, 1, 0], float) / 120.0,
+    "NZ1996": np.array([44, 37, 17, 13, 8, 1, 0], float) / 120.0,
 }
 
 
