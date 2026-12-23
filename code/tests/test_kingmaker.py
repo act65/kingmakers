@@ -1,4 +1,4 @@
-"""Numerical verification of every claim in papers/kingmakers.
+"""Numerical verification of every claim in paper.
 
 Run from the code/ directory:  python -m pytest tests/test_kingmaker.py -q
 

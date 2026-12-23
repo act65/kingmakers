@@ -4,7 +4,7 @@
 
 Every figure overlays the paper's closed form on a simulation, so a figure that
 looks wrong *is* a failed check. Figures are written to
-``papers/kingmakers/figures/``.
+``paper/figures/``.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from kingmaker.spatial import (Electorate, distortion, kappa,
 from kingmaker import theory
 
 FIGDIR = os.path.join(os.path.dirname(__file__), "..", "..",
-                      "papers", "kingmakers", "figures")
+                      "paper", "figures")
 
 # A restrained, colour-blind-safe set: one accent for simulation, one for theory.
 SIM = "#4C6EF5"

@@ -99,7 +99,7 @@ def substitutable_pivots() -> Scenario:
     )
 
 
-# --- real elections (verified; see papers/kingmakers/sections/sources.tex) ----
+# --- real elections (verified; see paper/sections/sources.tex) ----
 
 ELECTIONS: Dict[str, Scenario] = {
     "NZ2017": Scenario(

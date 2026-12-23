@@ -1,12 +1,12 @@
 # kingmaker
 
 Toy models for *Kingmakers: Power Disproportionality in Proportional Systems*
-(`papers/kingmakers/`). Every numbered claim in the paper has an executable
+(`paper/`). Every numbered claim in the paper has an executable
 counterpart here.
 
 ```
 python -m kingmaker.demo            # reproduce the paper's headline numbers
-python -m kingmaker.make_figures    # regenerate papers/kingmakers/figures/
+python -m kingmaker.make_figures    # regenerate paper/figures/
 python -m pytest tests/ -q                # 176 tests
 ```
 

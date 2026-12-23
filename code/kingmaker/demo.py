@@ -1,4 +1,4 @@
-"""Reproduce every headline number in papers/kingmakers, from the model.
+"""Reproduce every headline number in paper, from the model.
 
     python -m kingmaker.demo        (from the code/ directory)
 """

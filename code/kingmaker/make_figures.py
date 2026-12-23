@@ -1,4 +1,4 @@
-"""Regenerate every figure for papers/kingmakers, deterministically.
+"""Regenerate every figure for paper, deterministically.
 
     python -m kingmaker.make_figures        (from the code/ directory)
 """
