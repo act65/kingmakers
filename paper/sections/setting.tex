@@ -12,11 +12,7 @@ An election under proportional representation turns votes into policy in four st
 \]
 Proportionality is a property of the first map. This paper is about the other two.
 
-\paragraph{Parties, votes and seats.} There are $m$ parties, $\Pcal=\{1,\dots,m\}$. A vote profile is $v\in\Simp{m-1}$ and an apportionment rule maps it to seat shares $s\in\Simp{m-1}$. The rule is \emph{proportional} if $s=v$. Mixed-member proportional (MMP) systems are proportional among the parties that clear a legal threshold $\tau$,
-\[
-  s_p \;=\; \frac{v_p\,\mathbf 1[v_p\ge\tau \text{ or } p\in E]}{\sum_q v_q\,\mathbf 1[v_q\ge\tau \text{ or } q\in E]},
-\]
-where $E$ is the set of parties exempted by winning a constituency (one electorate seat in New Zealand, three direct mandates in Germany). We ignore rounding and overhang seats.
+\paragraph{Parties, votes and seats.} There are $m$ parties, $\Pcal=\{1,\dots,m\}$. A vote profile is $v\in\Simp{m-1}$ and an apportionment rule maps it to seat shares $s\in\Simp{m-1}$. The rule is \emph{proportional} if $s=v$, which is what mixed-member proportional (MMP) systems deliver among the parties that clear a legal threshold. We take $s=v$ except in \cref{app:extra}, and ignore rounding and overhang seats.
 
 \paragraph{Feasible governments.} A coalition $C\subseteq\Pcal$ is \emph{winning} if $s(C):=\sum_{p\in C}s_p>\tfrac12$. Some pairs of parties will not serve together whatever the arithmetic; we call a set of such pairs a \emph{cordon}. A coalition is \emph{feasible} if it is winning and contains no cordoned pair, and $\Fcal(s)$ denotes the family of feasible coalitions. The cordon is kept outside the winning sets because deleting $\{A,B,K\}$ from them while keeping $\{A,K\}$ would make the voting game non-monotone.
 

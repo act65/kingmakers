@@ -1,4 +1,4 @@
-\section{Power in simulated parliaments}\label{sec:experiments}
+\section{Power in computed parliaments}\label{sec:experiments}
 
 The closed form covers one configuration. For others we solve the game numerically (\cref{app:details}) and compute power from \cref{def:power} by reversing each position in turn. To describe a seat distribution apart from any particular set of platforms we report \emph{ex ante} power, the mean of $\Pi_p$ over random preference profiles in which every position is a fair coin and saliences are drawn uniformly from the simplex. Intervals are two standard errors of that mean.
 
@@ -11,14 +11,6 @@ With three parties there are four cells. In a majority cell the majority party h
 \]
 at every seat distribution in the cell. Two things follow. The kingmaker is made by the cordon: when any two parties may govern together, three parties of any sizes in the hung cell are in a symmetric position and have the same ex ante power (the differences above are sampling error), and it is the two large parties' refusal of each other that hands the third its position. And total power is about $\numCellCordonTotal$ and $\numCellOpenTotal$, not $1$: with random platforms and saliences there are trades to be made, and trades create power (\cref{rem:conservation}).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.95\linewidth]{figures/power-per-vote}
-\caption{A third party of vote share $v_3$ between two equal parties that will not govern together, when the right to propose is recognised in proportion to seats. Left: its ex ante power for three levels of patience; the dashed line is its power under uniform recognition, which does not depend on $v_3$. Right: the same as power per vote, where $1$ is proportional.}
-\label{fig:ppv}
-\end{figure}
-
-\Cref{fig:ppv} gives the third party's power along a line through the hung cell when proposal rights are proportional to seats, the least seat-blind version of the game. With impatient parties ($\delta=0.8$) a third party with $1\%$ of the vote has power $\numLineLowSmall$, and with patient ones ($\delta=0.995$) it has $\numLineHighSmall$, against $\numCellCordonK$ under uniform recognition. Its power per vote is between $\numLineLowKappa$ and $\numLineHighKappa$ times the proportional benchmark. Proportional recognition bends the step function; it does not remove it.
+Making the right to propose proportional to seats, the least seat-blind version of the game, bends the step function without removing it: a third party with $1\%$ of the vote then has power between $\numLineLowSmall$ and $\numLineHighSmall$ depending on patience, which is $\numLineLowKappa$ to $\numLineHighKappa$ times the proportional benchmark (\cref{fig:ppv} in the appendix).
 
 \input{sections/experiments-chambers}
-\input{sections/experiments-thresholds}

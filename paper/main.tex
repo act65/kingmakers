@@ -38,6 +38,7 @@
 \newcommand{\lstar}{\ell^\star}
 
 \input{generated/numbers}
+\providecommand{\numCommit}{an uncommitted tree}% set by figures.py from results/provenance.json
 
 \title{Kingmakers: Power and Luck\\in Proportional Parliaments}
 \author{Alexander Telfar}
@@ -47,7 +48,7 @@
 \maketitle
 
 \begin{abstract}
-Mixed-member proportional systems give a party seats in proportion to its votes. They do not give it power in proportion to its votes, and a small party that two larger blocs both need can end up choosing the government and much of its programme. To say how much, one needs a definition of power that refers to policy. We take a party's power to be the extent to which the policy that emerges from government formation depends on what that party wants, a definition due to Napel and Widgr\'en, and apply it to bargaining over a bundle of issues that parties weigh differently. A party's success in getting its way then splits exactly into power and luck. In the standard example of two opposed blocs with a small pivot, each bloc gets its way on almost half of what it cares about and has no power at all, which measures based on proximity of the outcome to a party's platform cannot see. We solve the bargaining game between the blocs and the pivot in closed form. The pivot's terms do not depend on its size or, when parties are patient, on how often it gets to propose; they are capped only by the electoral blame a bloc expects for the concessions it signs. Concessions on issues where the pivot stands against both blocs are the cheapest for it to extract, because a bloc that refuses them watches its rival concede them anyway, and they are the only concessions that reduce welfare. Because seat shares enter the game only through which coalitions command a majority, power is constant on regions of the vote simplex and power per vote is unbounded on a set of election results of positive probability. Simulations on New Zealand's 1996 and 2017 parliaments, on legal thresholds and on strategic voting show the same structure at work.
+Proportional systems give a party seats in proportion to its votes. They do not give it power in proportion to its votes: a small party that two larger blocs both need can choose the government and much of its programme. To say how much, power must be defined in terms of policy. We take a party's power to be the extent to which the policy that emerges from government formation depends on what that party wants, a definition due to Napel and Widgr\'en, and apply it to bargaining over a bundle of issues that parties weigh differently. A party's success in getting its way then splits exactly into power and luck. Three features of government formation together produce a kingmaker, and we give a result for each. First, seats matter only through which coalitions hold a majority, so power is constant on regions of the space of election results and a party of two seats can be worth as much as a party of ten. Second, when two large blocs refuse to govern together, the party between them is the only one with a choice of partner. We solve this bargaining game in closed form: the pivot's terms do not depend on its size or, when parties are patient, on how often it gets to propose, and they are capped only by the electoral blame a bloc expects for the concessions it signs. Third, because a government is a single agreement over all issues, the pivot can win issues on which it stands against both blocs. Those concessions are the cheapest for it to extract and the only ones that reduce welfare. Computations on the seat distributions of New Zealand's 1996 and 2017 parliaments show the same structure: with the blocs cordoned the pivot holds most of the power, and without the cordon it holds no more than the others.
 \end{abstract}
 
 \input{sections/introduction}
@@ -57,8 +58,6 @@ Mixed-member proportional systems give a party seats in proportion to its votes.
 \input{sections/bargaining}
 \input{sections/welfare}
 \input{sections/experiments}
-\input{sections/voting}
-\input{sections/institutions}
 \input{sections/related}
 \input{sections/discussion}
 
@@ -67,6 +66,7 @@ Mixed-member proportional systems give a party seats in proportion to its votes.
 
 \appendix
 \input{sections/proofs}
+\input{sections/extra}
 \input{sections/details}
 
 \end{document}

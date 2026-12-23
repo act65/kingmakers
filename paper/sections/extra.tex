@@ -1,0 +1,72 @@
+\section{Additional results}\label{app:extra}
+
+\subsection{Measures of power on one chamber}
+
+\Cref{tab:canonical} applies each measure to the $49/49/2$ chamber of \cref{sec:canonical}. The preference profile and parameters are in \cref{app:details}. A majority party is all power and everyone else all luck, as it should be.
+
+\begin{table}[ht]
+\centering\small
+\input{generated/canonical}
+\caption{Measures of power on one chamber. $A$ and $B$ are blocs that disagree on every issue except where noted, and $K$ sides with each on half of them. Banzhaf sees only seats and cannot tell the first five cases apart. Success is the share of its agenda a party obtains; power is the part of that which depends on what the party wants. Under random dictatorship power equals the seat share.}
+\label{tab:canonical}
+\end{table}
+
+\subsection{How common is the hung cell?}
+
+For a vote profile drawn uniformly from the simplex, the events $\{v_p>\tfrac12\}$ are disjoint and each has probability $2^{-(m-1)}$, so
+\[
+  \Prob[\text{no party has a majority}] \;=\; 1-m\,2^{-(m-1)},
+\]
+which is $\tfrac14$ for three parties, $\tfrac12$ for four and $0.81$ for six. With three parties the probability that the hung cell is reached \emph{and} its smallest party has share at most $t$ is $3t^2$ for $t\le\tfrac14$ (\cref{app:proofs}). If the smallest party has power $\pi$ throughout the hung cell, the probability that the parliament is hung and that party's power per vote is at least $R$ is therefore $3\pi^2/R^2$ for $R\ge4\pi$: power per vote has a polynomial tail. The uniform prior is a convenience and these numbers should not be read as forecasts; the tail's shape comes from the geometry of the cell.
+
+\subsection{Full extraction with arbitrary platforms}
+
+\begin{proposition}[Full extraction in general]\label{prop:full}
+In any game with $\Fcal=\{\{A,K\},\{B,K\}\}$ in which the pivot puts positive salience on every issue, if $b>\beta\,L_X(z_K)$ for both blocs $X$ then for all $\delta$ close enough to $1$ there is a stationary equilibrium in which a government forms at once, the pivot proposes its own platform, and every government's policy converges to $z_K$ as $\delta\to1$.
+\end{proposition}
+
+The proof is in \cref{app:proofs}.
+
+\subsection{Deadlock}
+
+\begin{remark}[Trapped blocs, and deadlock]\label{rem:deadlock}
+In the equilibrium of \cref{thm:triad} a bloc may sign a programme it likes less than the status quo, because refusing does not keep the status quo. When that is so there can be a second stationary equilibrium in which nobody proposes: if no one expects a deal, the alternative to signing \emph{is} the status quo, and no deal beats it for both sides. For example, with $c=0.2$, $k=0.8$, $b=0.3$, $\beta=4$, $\delta=0.9$, uniform recognition and a status quo loss of $\tfrac12$ for every party, both equilibria exist, and both blocs are better off in the deadlock. We report the government-forming equilibrium throughout.
+\end{remark}
+
+\subsection{Patience and the right to propose}\label{sec:patience}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[height=4.9cm]{figures/patience}\hfill
+\includegraphics[height=4.9cm]{figures/phase-cut}
+\caption{Left: the pivot's policy loss against impatience, for $b=0.3$, $\beta=2$ and $c=0$, when the pivot holds $2\%$ of the seats. Lines are the closed form of \cref{prop:finite}; dots are the general solver. Recognition in proportion to seats hurts the pivot only while parties are impatient. Right: the pivot's power against blame at $b=0.3$. Dashed lines are its extraction power (\cref{prop:triadpower}) and solid lines add power from the choice of partner (\cref{rem:partner}). Dots are the general solver's mean over four preference profiles with saliences perturbed slightly from uniform.}
+\label{fig:patience}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/power-per-vote}
+\caption{A third party of vote share $v_3$ between two equal parties that will not govern together, when the right to propose is recognised in proportion to seats. Left: its ex ante power for three levels of patience; the dashed line is its power under uniform recognition, which does not depend on $v_3$. Right: the same as power per vote, where $1$ is proportional.}
+\label{fig:ppv}
+\end{figure}
+
+\Cref{fig:ppv} gives the third party's power along a line through the hung cell when proposal rights are proportional to seats, the least seat-blind version of the game. With impatient parties ($\delta=0.8$) a third party with $1\%$ of the vote has power $\numLineLowSmall$, and with patient ones ($\delta=0.995$) it has $\numLineHighSmall$, against $\numCellCordonK$ under uniform recognition. Its power per vote is between $\numLineLowKappa$ and $\numLineHighKappa$ times the proportional benchmark. Proportional recognition bends the step function; it does not remove it.
+
+\subsection{The legal threshold}\label{sec:thresholds}
+
+Under MMP seats are proportional among the parties that clear a legal threshold $\tau$ or are exempted from it by winning a constituency, a set we write $E$:
+\[
+  s_p \;=\; \frac{v_p\,\mathbf 1[v_p\ge\tau \text{ or } p\in E]}{\sum_q v_q\,\mathbf 1[v_q\ge\tau \text{ or } q\in E]} .
+\]
+The composition of parliament changes when a party crosses $v_p=\tau$, so the cells in vote space are cut further by these hyperplanes. We draw $\numThrN$ electorates of six parties, with vote shares scattered around $(36,30,12,9,7,6)\%$ and a random preference profile, and apply thresholds from $0$ to $10\%$ to each. The two largest parties will not govern together, $\beta=1$, and welfare is computed over all voters, including those whose party is excluded. \Cref{fig:thresholds} shows the result.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/thresholds}
+\caption{The effect of a legal threshold on $\numThrN$ simulated six-party electorates. Bands are two standard errors. ``Votes with no power'' is the vote share of parties with $\Pi_p<0.02$, in or out of parliament; power per vote for small parties is the total power of parties under $15\%$ divided by their total vote.}
+\label{fig:thresholds}
+\end{figure}
+
+A $5\%$ threshold leaves the frequency of hung parliaments almost unchanged ($\numThrZeroHung$ to $\numThrFiveHung$): removing the smallest parties rarely hands anyone a majority. It takes seats from $\numThrFiveWasted\%$ of voters, and the share of voters whose party has no power rises from $\numThrZeroZeroPower\%$ to $\numThrFiveZeroPower\%$. Power per vote among small parties as a group falls from $\numThrZeroSmallKappa$ to $\numThrFiveSmallKappa$ times the proportional benchmark, partly because excluded parties now have none; the largest power per vote of any party falls from $\numThrZeroKappaMax$ to $\numThrFiveKappaMax$. A $10\%$ threshold does more of the same: hung parliaments fall to $\numThrTenHung$, at the price of $\numThrTenWasted\%$ of voters without seats and $\numThrTenZeroPower\%$ without power.
+
+The threshold therefore restrains small parties mainly by deleting some of them. Those that survive remain kingmakers on much the same terms. Total power falls ($\numThrZeroTotal$, $\numThrFiveTotal$, $\numThrTenTotal$ at $0$, $5\%$ and $10\%$) as there are fewer partners to trade with. Welfare regret falls slightly as well ($\numThrZeroRegret$, $\numThrFiveRegret$, $\numThrTenRegret$), even though excluded voters are counted: with random preferences the concessions small parties extract cost the electorate more than their exclusion does. That last comparison depends on the utilitarian criterion and on preferences being unstructured, and we would not rest a recommendation on it.

@@ -60,19 +60,12 @@ Part (b) gives the scale. A unit of vote share is a fraction $1/v_p$ of party $p
 and random dictatorship with proportional seats has $\kappa_p=1$ for every party. A party with $\kappa_p=10$ controls ten times the share of its agenda that its votes would buy under the proportional benchmark.
 
 \begin{remark}[Power is not conserved]\label{rem:conservation}
-Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issues, each can be given everything it cares about and both have power $1$; log-rolling creates power. In the other direction, when an issue is settled by a consensus of several parties no one of them is decisive and total responsiveness on that issue is $0$. Power is conserved in one familiar setting. If policy is a point of $\R^d$, platforms are points $z_p\in\R^d$, and the outcome $y^\star(z_1,\dots,z_m)$ is differentiable and moves with a common translation of all platforms, then differentiating $y^\star(z_1+t,\dots,z_m+t)=y^\star(z)+t$ in $t$ gives $\sum_p\partial y^\star/\partial z_p=I$. The weights in a weighted-average model of coalition policy \citep{albarello2024} are these derivatives, and they sum to one for that reason. With issues that can be traded the sum is a result, not an identity, and \cref{sec:experiments} reports it.
+Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issues, each can be given everything it cares about and both have power $1$; log-rolling creates power. In the other direction, when an issue is settled by a consensus of several parties no one of them is decisive and total responsiveness on that issue is $0$. In models where coalition policy is a weighted average of platforms \citep{albarello2024} the weights sum to one by construction; with issues that can be traded the sum is a result, and \cref{sec:experiments} reports it.
 \end{remark}
 
-\subsection{What the measures say about the same parliament}\label{sec:canonical}
+\subsection{The same parliament, three readings}\label{sec:canonical}
 
-\Cref{tab:canonical} applies each measure to a three-party chamber with seats $49/49/2$, under different assumptions about who will govern with whom and how much blame attaches to concessions. The bargaining columns use the game of \cref{sec:bargaining}; the preference profile and parameters are in \cref{app:details}.
-
-\begin{table}[t]
-\centering\small
-\input{generated/canonical}
-\caption{Measures of power on one chamber. $A$ and $B$ are blocs that disagree on every issue except where noted, and $K$ sides with each on half of them. Banzhaf sees only seats and cannot tell the first five cases apart. Success is the share of its agenda a party obtains; power is the part of that which depends on what the party wants. Under random dictatorship power equals the seat share.}
-\label{tab:canonical}
-\end{table}
+Take a chamber with seats $49/49/2$: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under the bargaining game of \cref{sec:bargaining}, for several assumptions about who will govern with whom; \cref{tab:canonical} in the appendix sets these beside the Banzhaf index, floor voting and random dictatorship.
 
 \begin{figure}[t]
 \centering
@@ -81,12 +74,9 @@ Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issu
 \label{fig:powerluck}
 \end{figure}
 
-Four readings.
 
 \emph{The blocs are lucky.} With a cordon between the blocs and no blame, each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
 
-\emph{Competition is what the pivot's power is made of.} If the pivot can govern with only one of the blocs, its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case. Its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference to the outcome.
+\emph{The pivot's power is made of competition.} If the pivot can govern with only one of the blocs, its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case: its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference.
 
-\emph{A majority party is all power and everyone else all luck,} as it should be.
-
-\emph{Bundling matters.} Under floor voting a pivot that sides with each bloc on half the issues is decisive on all of them. When the pivot's main demands are opposed by both blocs (the niche case), floor voting gives it power $\numCanonPiKnicheFloor$ and bargaining gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.
+\emph{Bundling matters.} Under floor voting, a pivot whose main demands are opposed by both blocs has power $\numCanonPiKnicheFloor$. Bargaining over a government gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.
