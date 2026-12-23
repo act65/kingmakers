@@ -5,11 +5,23 @@
   "uncommitted_files": "0",
   "written": "2026-12-23T15:26:43Z"
  },
+ "centre": {
+  "branch": "redesign",
+  "commit": "042fbb1",
+  "uncommitted_files": "0",
+  "written": "2026-12-23T22:25:35Z"
+ },
  "chambers": {
   "branch": "redesign",
   "commit": "3149206",
   "uncommitted_files": "0",
   "written": "2026-12-23T16:26:56Z"
+ },
+ "lean": {
+  "branch": "redesign",
+  "commit": "042fbb1",
+  "uncommitted_files": "0",
+  "written": "2026-12-23T18:29:54Z"
  },
  "opposition": {
   "branch": "redesign",

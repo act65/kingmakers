@@ -301,6 +301,110 @@ def opposition():
     save(fig, "opposition")
 
 
+# --- a leaning pivot ----------------------------------------------------------------------
+
+def lean_limit(n_near, J, b, beta, Q=0.5):
+    """Patient-limit power of the third party from the partner-choice proposition, uniform
+    recognition and salience: the mean over issues of the responsiveness derived in the
+    paper's appendix. ``None`` where the proposition's formulas do not apply."""
+    def e(n):                                   # share of the disputed issues the pivot wins
+        d = (J - n) / J                         # disagreement with the near bloc
+        if d <= 0:
+            return None
+        nu = (2 * n - J) / J
+        l_out = (1 + b - (1 + beta) * nu) / (2 + beta)
+        l_bil = (b + Q - 0.5 * (2 * b + 2 * Q - (1 + beta) * d)) / (1 + beta)
+        return min(1.0, max(l_out, l_bil, 0.0) / d)
+    if 2 * n_near == J:
+        return (1 + e(n_near)) / 2
+    # reversing an agreed position leaves n_near - 1 agreed; a disputed one, the game as is
+    agreed = (1 + e(n_near - 1)) / 2 if 2 * (n_near - 1) == J else e(n_near - 1)
+    disputed = e(n_near) if n_near < J else 0.0
+    return (n_near * agreed + (J - n_near) * disputed) / J
+
+
+def lean():
+    d = load("lean")
+    if d is None:
+        return
+    J, ns = d["J"], d["ns"]
+    x = np.array(ns) / J
+
+    def series(variant, field, idx):
+        m = np.array([d["rows"][f"{variant}|{n}"][field]["mean"][idx] for n in ns])
+        se = np.array([d["rows"][f"{variant}|{n}"][field]["se"][idx] for n in ns])
+        return m, se
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8), sharey=True)
+    ax = axes[0]
+    for variant, ls, lab in (("even|cordon=True|delta=0.95", "-", "power, $\\delta=0.95$"),
+                             ("even|cordon=True|delta=0.99", "--", "power, $\\delta=0.99$")):
+        m, se = series(variant, "Pi", 2)
+        ax.fill_between(x, m - 2 * se, m + 2 * se, color=AQUA, alpha=0.15, lw=0)
+        ax.plot(x, m, color=AQUA, ls=ls, marker="o", ms=3, label=lab)
+    ax.plot(x, [lean_limit(n, J, d["b"], d["beta"]) for n in ns], color=INK, ls=":", lw=1.2,
+            marker="x", ms=4, label="power, patient limit (formula)")
+    m, _ = series("even|cordon=True|delta=0.99", "S", 2)
+    ax.plot(x, m, color=INK2, lw=1.0, label="success, $\\delta=0.99$")
+    ax.set_title("The third party, even saliences")
+    ax.legend(fontsize=7, loc="lower left")
+    ax = axes[1]
+    for idx, col, lab in ((2, AQUA, "third party"), (0, BLUE, "near bloc"), (1, ORANGE, "far bloc")):
+        m, se = series("random|cordon=True|delta=0.95", "Pi", idx)
+        ax.fill_between(x, m - 2 * se, m + 2 * se, color=col, alpha=0.15, lw=0)
+        ax.plot(x, m, color=col, marker="o", ms=3, label=lab)
+    ax.set_title("All three parties, random saliences")
+    ax.legend(fontsize=7, loc="center left")
+    for ax in axes:
+        ax.set_ylim(0, 1)
+    fig.supxlabel("share of issues on which the third party agrees with the near bloc",
+                  fontsize=8.5, color=INK2, y=-0.04)
+    axes[0].set_ylabel("power $\\bar\\Pi$")
+    save(fig, "lean")
+
+
+# --- a centre of several parties ----------------------------------------------------------
+
+def centre_needs(sA, sB, n):
+    w = (1 - sA - sB) / n
+    return [next(k for k in range(1, n + 1) if s + k * w > 0.5 + 1e-12) for s in (sA, sB)]
+
+
+def centre():
+    d = load("centre")
+    if d is None:
+        return
+    ncs = d["ncs"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True)
+    for ax, (design, title) in zip(axes, (("symmetric", "Blocs of 45 and 45 seats"),
+                                          ("asymmetric", "Blocs of 46 and 44 seats"))):
+        rows = [d["rows"][f"{design}|{n}"] for n in ncs]
+        for lab, col, get in (
+                ("a centre party (mean)", AQUA, lambda v: float(np.mean(v[2:]))),
+                ("larger bloc" if design == "asymmetric" else "a bloc (mean)", BLUE,
+                 (lambda v: v[0]) if design == "asymmetric" else (lambda v: float(np.mean(v[:2])))),
+                ("smaller bloc", ORANGE, (lambda v: v[1]) if design == "asymmetric" else None)):
+            if get is None:
+                continue
+            m = np.array([get(r["Pi"]["mean"]) for r in rows])
+            se = np.array([get(r["Pi"]["se"]) for r in rows])
+            ax.fill_between(ncs, m - 2 * se, m + 2 * se, color=col, alpha=0.15, lw=0)
+            ax.plot(ncs, m, color=col, marker="o", ms=3, label=lab)
+        sA, sB = d["designs"][design]
+        labels = []
+        for n in ncs:
+            a, b = centre_needs(sA, sB, n)
+            labels.append(f"{n}\n{a}" if a == b else f"{n}\n{a} / {b}")
+        ax.set_xticks(ncs, labels)
+        ax.set_title(title)
+        ax.set_ylim(0, 1)
+        ax.legend(fontsize=7, loc="upper right")
+    fig.supxlabel("number of centre parties sharing ten seats; below it, how many of them "
+                  "a bloc needs (larger / smaller bloc)", fontsize=8.5, color=INK2, y=-0.1)
+    axes[0].set_ylabel("ex ante power $\\bar\\Pi$")
+    save(fig, "centre")
+
+
 # --- thresholds ---------------------------------------------------------------------------
 
 def thresholds():
@@ -378,8 +482,8 @@ def numbers():
     d = load("provenance")
     if d is not None:
         src = {(v["commit"], str(v["uncommitted_files"])) for v in d.values()}
-        clean = len(src) == 1 and all(u == "0" for _, u in src)
-        label = next(iter(src))[0] if clean else "an uncommitted tree"
+        clean = all(u == "0" for _, u in src)
+        label = " and ".join(sorted({c for c, _ in src})) if clean else "an uncommitted tree"
         out.append(f"\\newcommand{{\\numCommit}}{{{label}}}")
 
     d = load("canonical")
@@ -408,6 +512,39 @@ def numbers():
             M(f"Line{name}Small", d["line"][f"{delta}|{xs[0]}"]["Pi"][2])
             M(f"Line{name}Large", d["line"][f"{delta}|{xs[-1]}"]["Pi"][2])
             M(f"Line{name}Kappa", d["line"][f"{delta}|{xs[0]}"]["Pi"][2] / xs[0], 0)
+        count(d)
+    WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+             "Ten", "Eleven", "Twelve"]
+    d = load("lean")
+    if d is not None:
+        for variant, name in (("even|cordon=True|delta=0.95", "EvenMid"),
+                              ("even|cordon=True|delta=0.99", "EvenHigh"),
+                              ("random|cordon=True|delta=0.95", "Rand"),
+                              ("random|cordon=False|delta=0.95", "RandOpen")):
+            for n in d["ns"]:
+                r = d["rows"][f"{variant}|{n}"]
+                w = WORDS[n]
+                M(f"Lean{name}{w}K", r["Pi"]["mean"][2]); M(f"Lean{name}{w}KS", r["S"]["mean"][2])
+                M(f"Lean{name}{w}Near", r["Pi"]["mean"][0]); M(f"Lean{name}{w}Far", r["Pi"]["mean"][1])
+                M(f"Lean{name}{w}GovFar", r["in_gov"]["mean"][1])
+        for n in d["ns"]:
+            M(f"LeanLimit{WORDS[n]}", lean_limit(n, d["J"], d["b"], d["beta"]))
+        count(d)
+    d = load("centre")
+    if d is not None:
+        for design, name in (("symmetric", "Sym"), ("asymmetric", "Asym")):
+            for n in d["ncs"]:
+                r = d["rows"][f"{design}|{n}"]
+                w = WORDS[n]
+                M(f"Centre{name}{w}K", float(np.mean(r["Pi"]["mean"][2:])))
+                M(f"Centre{name}{w}Sum", float(np.sum(r["Pi"]["mean"][2:])))
+                M(f"Centre{name}{w}A", r["Pi"]["mean"][0]); M(f"Centre{name}{w}B", r["Pi"]["mean"][1])
+                M(f"Centre{name}{w}GovA", r["in_gov"]["mean"][0])
+                M(f"Centre{name}{w}BzK", float(np.mean(r["banzhaf_feasible"]["mean"][2:])))
+        out.append(f"\\newcommand{{\\numCentreN}}{{{d['rows']['symmetric|1']['n']}}}")
+        out.append(f"\\newcommand{{\\numCentreUsed}}{{{d['n_used']}}}")
+        out.append(f"\\newcommand{{\\numCentreUnits}}{{{d['n_units']}}}")
+        out.append(f"\\newcommand{{\\numCentreMinN}}{{{min(r['n'] for r in d['rows'].values())}}}")
         count(d)
     d = load("opposition")
     if d is not None:
@@ -482,6 +619,6 @@ def numbers():
 
 
 if __name__ == "__main__":
-    for f in (canonical, phase, patience, simplex, opposition, chambers, thresholds, voting,
+    for f in (canonical, phase, patience, simplex, opposition, lean, centre, chambers, thresholds, voting,
               numbers):
         f()

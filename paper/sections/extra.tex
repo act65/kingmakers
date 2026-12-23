@@ -41,6 +41,56 @@ An even split of the disagreement, which is what \citet{albarello2024} cannot re
 In the equilibrium of \cref{thm:triad} a bloc may sign a programme it likes less than the status quo, because refusing does not keep the status quo. When that is so there can be a second stationary equilibrium in which nobody proposes: if no one expects a deal, the alternative to signing \emph{is} the status quo, and no deal beats it for both sides. For example, with $c=0.2$, $k=0.8$, $b=0.3$, $\beta=4$, $\delta=0.9$, uniform recognition and a status quo loss of $\tfrac12$ for every party, both equilibria exist, and both blocs are better off in the deadlock. We report the government-forming equilibrium throughout.
 \end{remark}
 
+\subsection{A pivot that leans towards one bloc}\label{sec:lean}
+
+\Cref{prop:triadpower} is about a pivot in the middle. \Cref{prop:tipping} also says what happens to one that is not.
+
+\begin{corollary}[Power of a leaning pivot]\label{cor:lean}
+Take the setting of \cref{cor:tippower}, except that the pivot sides with bloc $A$ on $n$ of the $J$ issues and with $B$ on the rest, where $n>J/2$. Write $d(n)=1-n/J$ for its disagreement with $A$ and
+\[
+  e(n)=\min\Big\{1,\ \frac{\max\{\ell^{\circ},\ell^{N}\}}{d(n)}\Big\}
+\]
+for the share of that disagreement it wins, with $\ell^{\circ}$ and $\ell^{N}$ evaluated at $\eta=n/J-\tfrac12$. Suppose $n-1>J/2$ and that the game, and each game obtained by reversing one of the pivot's positions, satisfies the hypotheses of \cref{prop:tipping}\textup{(a)} or \textup{(b)}. Select the regular equilibrium in each, with the issues the pivot wins drawn uniformly. Then
+\[
+  \lim_{\delta\to1}\Pi_K=\frac nJ\,e(n-1)+\Big(1-\frac nJ\Big)e(n),
+  \qquad
+  \lim_{\delta\to1}S_K=\frac nJ+\Big(1-\frac nJ\Big)e(n).
+\]
+If $n-1=J/2$ the first term is $\tfrac nJ\cdot\tfrac12(1+e)$ with $e$ as in \cref{cor:tippower}.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:tipping} the government contains $A$ with probability tending to one in the game and in every reversed game, since $A$ remains the near bloc. On an issue where the pivot sides with $B$ it gets its way with probability tending to $e(n)$; with its position reversed it agrees with $A$ and the government adopts their common position (\cref{lem:knapsack}), so the original position has probability tending to zero and $r_{Kj}\to e(n)$. On an issue where it sides with $A$ it gets its way for certain; with its position reversed it agrees with $A$ on $n-1$ issues and wins this one with probability tending to $e(n-1)$, so $r_{Kj}\to e(n-1)$. If $n-1=J/2$ the reversed game is the symmetric one, in which the pivot's new position prevails with probability tending to $\tfrac12(1+e)$. Success is the probability of getting its way, averaged over issues.
+\end{proof}
+
+The corollary says that the half of the pivot's power that comes from choosing a partner belongs to a pivot whose choice is open. Once one more position would not change which bloc is nearer, that half is gone, and the pivot's power is what it extracts. Extraction falls too, because the far bloc's offer is worth less to a pivot that disagrees with it more, and the near bloc need only match it: $\ell^{\circ}$ decreases in $\eta$. What the pivot keeps is success, which is now mostly luck in the sense of \cref{prop:barry}. It gets what it wants because its partner wants the same.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/lean}
+\caption{A third party between two cordoned blocs that are opposed on every one of twelve issues, as the number of issues on which it agrees with one of them rises from six (the symmetric triad) to twelve (a copy of that bloc). Left: its power with nearly even saliences, against the patient limit of \cref{cor:lean}; its success barely moves. Right: all three parties with random saliences. Bands are two standard errors over $60$ profiles; $b=0.3$, $\beta=1$.}
+\label{fig:lean}
+\end{figure}
+
+\Cref{fig:lean} computes the whole range. With nearly even saliences and $\delta=0.99$ the third party's power is $\numLeanEvenHighSixK$ in the symmetric triad, $\numLeanEvenHighEightK$ when it agrees with one bloc on two thirds of the issues and $\numLeanEvenHighTenK$ at five sixths; the formula gives $\numLeanLimitSix$, $\numLeanLimitEight$ and $\numLeanLimitTen$. Its success stays between $\numLeanEvenHighNineKS$ and $\numLeanEvenHighTwelveKS$ throughout. At five sixths and beyond, $\ell^{\circ}$ is negative and the hypotheses of \cref{prop:tipping} fail, so the formula is used there outside what we have proved; it continues to fit, with the bilateral concession $\ell^{N}$ in place of the outside option. The end of the range is a party with exactly the bloc's positions. It has power $\numLeanEvenHighTwelveK$ and so does the bloc ($\numLeanEvenHighTwelveNear$): the two are partners in a majority, the far bloc has power $\numLeanEvenHighTwelveFar$, and a position reversed by either partner is a dispute within the government that recognition splits evenly. A kingmaker turns into a junior partner continuously, and it turns quickly. The far bloc governs $\numLeanEvenHighSixGovFar$ of the time in the symmetric triad and $\numLeanEvenHighSevenGovFar$ of the time when the pivot agrees with the near bloc on seven issues of twelve.
+
+With random saliences the decline is much slower: $\numLeanRandSixK$ in the middle, $\numLeanRandTenK$ at five sixths and still $\numLeanRandTwelveK$ for a party with a bloc's positions on every issue. Parties that agree on positions and weigh the issues differently are not copies. The far bloc can still offer such a party the issues it cares about most and its partner cares about least, and governs $\numLeanRandTwelveGovFar$ of the time when it does. A pivot's leverage over the bloc it resembles comes from priorities as well as positions.
+
+\subsection{A centre of several parties}\label{sec:centre}
+
+What happens to a pivot that has to share the middle? We keep two cordoned blocs opposed on every issue and divide the remaining ten seats equally among one to five centre parties with independent random platforms (\cref{fig:centre}). With blocs of $45$ seats each, a bloc needs a majority of the centre parties: one of one, both of two, two of three, three of four, three of five. With blocs of $46$ and $44$ the larger bloc needs fewer of them than the smaller whenever their number is even.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/centre}
+\caption{Ex ante power when the ten seats between two cordoned, opposed blocs are held by one to five equal parties. Below each number of centre parties is how many of them a bloc needs for a majority. Bands are two standard errors; $b=0.3$, $\beta=1$, $\delta=0.95$, eight issues.}
+\label{fig:centre}
+\end{figure}
+
+Three things come out. First, dividing the centre does not return power to the blocs. With equal blocs a bloc's power is $\numCentreSymOneA$ with one centre party and $\numCentreSymFiveA$ with five, while a centre party's falls from $\numCentreSymOneK$ to $\numCentreSymFiveK$: the centre parties compete with each other for places in a government, and the blocs, still cordoned and still interchangeable, gain nothing from it. The centre as a whole holds more power divided than united (the five together have $\numCentreSymFiveSum$), since each party has its own positions for the outcome to depend on. Second, what a centre party has depends on whether it is needed and not on how many seats it holds. Two centre parties that are both needed have $\numCentreSymTwoK$ each, with five seats apiece; three, of which any two will do, have $\numCentreSymThreeK$; four, of which three are needed, have $\numCentreSymFourK$, no less than each of three although each is smaller. A party in a centre where nearly all are needed is close to a veto player, and one in a centre where a bare majority will do can be left out. Third, a difference in size between the blocs that is worth nothing with one pivot (\cref{thm:quantisation}) is worth a good deal once the centre is divided, if it changes how many centre parties each bloc needs. With $46$ and $44$ seats and two centre parties the larger bloc has $\numCentreAsymTwoA$ and the smaller $\numCentreAsymTwoB$; with three centre parties the two blocs need the same number, the game is the one with equal blocs, and the computed powers coincide ($\numCentreAsymThreeA$ and $\numCentreAsymThreeB$).
+
+The Banzhaf index restricted to feasible coalitions follows the direction of these changes and understates the centre throughout: with three centre parties it gives every party $\numCentreSymThreeBzK$, where bargaining gives a centre party $\numCentreSymThreeK$ and a bloc $\numCentreSymThreeA$. These chambers are harder for the solver than the others. Of $\numCentreUnits$ profiles $\numCentreUsed$ pass the convergence test, and in the worst case $\numCentreMinN$ of $\numCentreN$, so the six- and seven-party points are less secure than their standard errors suggest: profiles that fail the test need not resemble those that pass.
+
 \subsection{Patience and the right to propose}\label{sec:patience}
 
 \begin{figure}[ht]
