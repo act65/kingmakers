@@ -1,0 +1,35 @@
+\section{Which power costs welfare}\label{sec:welfare}
+
+Unequal power is not in itself a welfare loss. Whether it is depends on what the power is used for.
+
+\begin{proposition}[Regret]\label{prop:regret}
+For any policy $y$,
+\[
+  \Regret(y)\;:=\;W(y)-W(y^{\mathrm{opt}})\;=\;\sum_jM_j\,\lvert y_j-y^{\mathrm{opt}}_j\rvert,
+  \qquad M_j=\Big\lvert\sum_pv_p\lambda_{pj}(2z_{pj}-1)\Big\rvert .
+\]
+\end{proposition}
+
+\begin{proof}
+$W(y)=\sum_j\big[N^1_j(1-y_j)+N^0_jy_j\big]$ where $N^1_j$ and $N^0_j$ are the vote- and salience-weighted masses of parties with position $1$ and $0$ on $j$. Each term is linear in $y_j$ with slope $N^0_j-N^1_j$, minimised at $y^{\mathrm{opt}}_j$, and exceeds its minimum by $\lvert N^1_j-N^0_j\rvert\,\lvert y_j-y^{\mathrm{opt}}_j\rvert$.
+\end{proof}
+
+$M_j$ is the margin by which the electorate prefers one side of issue $j$. Regret counts the issues decided against that preference, each weighted by its margin.
+
+Apply this to the triad with blocs of equal size. On a contested issue the pivot's side has the larger weight: one bloc plus the pivot against the other bloc. So wherever the pivot wins a contested issue it implements the majority's preference, and its power there is the power of a median. On a consensus issue the two blocs together outweigh the pivot whenever $(1-v_K)c>v_Kk$, and a pivot that wins it overturns a majority.
+
+\begin{proposition}[Welfare in the triad]\label{prop:welfare}
+In the limit equilibrium of \cref{thm:triad} with $v_A=v_B$ and $(1-v_K)c>v_Kk$,
+\[
+  \Regret\;=\;f_3\,\big[(1-v_K)\,c-v_K\,k\big]\;+\;v_K\,\tfrac{1-k}{2}\,(1-f_2),
+\]
+which tends to $c\,f_3$ as $v_K\to0$. Under floor voting the regret is $0$.
+\end{proposition}
+
+\begin{proof}
+On $T_3$ the optimum is the blocs' position, the margin summed over $T_3$ is $(1-v_K)c-v_Kk$, and the pivot wins a fraction $f_3$. On the contested issues the optimum is the pivot's position and the margin summed over $T_1$ (or $T_2$) is $v_K(1-k)/2$; the government of bloc $A$ departs from the optimum on the fraction $1-f_2$ of $T_2$ that the pivot has not won, and symmetrically for $B$. Floor voting gives the pivot's position on contested issues and the blocs' on consensus issues, which is $y^{\mathrm{opt}}$.
+\end{proof}
+
+The pivot's power divides the same way (\cref{prop:triadpower,rem:partner}). Its power on contested issues is \emph{median power}: it costs nothing, and the more the pivot extracts there, the closer policy is to the optimum. Its power on consensus issues is \emph{minority power}, and the consensus issues it wins are the source of the whole welfare cost, $f_3[(1-v_K)c-v_Kk]$. \Cref{cor:consensus} now has a welfare reading: the concessions that are cheapest for a pivot to extract are the ones that reduce welfare. A pivot between two blocs that agree on nothing ($c=0$) can hold all the power in the parliament and do no harm by this measure. A pivot with a tenth of that power can do harm in proportion to the consensus it overturns.
+
+This is a statement about welfare as the vote-weighted sum of losses, and it carries that criterion's indifference to minorities. A consensus issue is by construction one on which a small group is outvoted by everyone else, and a criterion that weighted intensity differently, or protected minorities as such, would score the pivot's gains on $T_3$ differently. The proposition says who bears the cost, not that the cost is unjust.

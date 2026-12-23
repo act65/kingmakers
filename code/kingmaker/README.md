@@ -1,16 +1,28 @@
 # kingmaker
 
-Toy models for *Kingmakers: Power Disproportionality in Proportional Systems*
-(`paper/`). Every numbered claim in the paper has an executable
-counterpart here.
+Models for *Kingmakers: Power and Luck in Proportional Parliaments* (`paper/`).
 
-```
-python -m kingmaker.demo            # reproduce the paper's headline numbers
-python -m kingmaker.make_figures    # regenerate paper/figures/
-python -m pytest tests/ -q                # 176 tests
-```
+## Modules the paper uses
 
-## Layout
+| module | what it holds |
+|---|---|
+| `bargain.py` | the government-formation game of the paper: divisible policy bundles, linear losses, office rent, blame, status quo, cordons; the proposer's linear programme (a fractional knapsack for two-party deals); a stationary-equilibrium solver that reports its exploitability |
+| `power.py` | responsiveness, power, success and luck by re-solving the game with one position reversed; the benchmark mechanisms (random dictatorship, floor voting); welfare optimum and regret |
+| `triad.py` | two blocs and a pivot: constructors, the exact symmetric equilibrium at any discount factor, and the patient-limit closed forms |
+| `games.py` | simple games from seat shares; Banzhaf and Shapley–Shubik indices |
+
+`code/tests/test_bargain.py` checks each result in the paper against these modules.
+
+## Earlier draft
+
+The remaining modules (`spatial.py`, `protocols.py`, `theory.py`, `scenarios.py`,
+`experiments.py`, `issues.py`, `negotiation.py`, `apportionment.py`, `demo.py`,
+`make_figures.py`) and the tests `test_kingmaker.py` and `test_negotiation.py` belong
+to the earlier draft, which measured power as a barycentric weight on platforms. The
+current paper does not use them. The notes below describe that draft.
+
+### Layout (earlier draft)
+
 
 | module | what it holds |
 |---|---|

@@ -1,0 +1,141 @@
+\section{The bargaining game}\label{sec:bargaining}
+
+\subsection{The game}
+
+\begin{definition}[Government-formation game]\label{def:game}
+The primitives are a preference profile $(z,\lambda)$, a family $\Fcal$ of feasible coalitions, an office rent $b\ge0$, a blame parameter $\beta\ge0$, a discount factor $\delta\in(0,1)$, recognition probabilities $\rho\in\Simp{m-1}$ with every $\rho_p>0$, and a status quo policy $q\in[0,1]^J$.
+
+Play proceeds in rounds. In each round one party is recognised, $p$ with probability $\rho_p$. It either passes or proposes a government $(C,y)$ with $p\in C\in\Fcal$ and $y\in[0,1]^J$. If every other member of $C$ accepts, the government takes office for good. Otherwise the status quo stays in force for the round and play continues. Per-period payoffs are
+\[
+  u_p(C,y)=\begin{cases} b-(1+\beta)\,L_p(y), & p\in C,\\[2pt] -L_p(y), & p\notin C,\end{cases}
+  \qquad\text{and } -L_p(q) \text{ while there is no government,}
+\]
+discounted by $\delta$ per round and normalised by $(1-\delta)$.
+\end{definition}
+
+The office rent $b$ is what a party gains from holding office, in units of policy loss. The blame parameter says that a party in government is held to account for the government's programme: the same policy costs it $(1+\beta)$ times what it would cost in opposition. This is the audience effect of \citet{martin2020}, under which voters punish a party for concessions it has signed.
+
+We study stationary equilibria. Each party has a (possibly random) proposal that it makes whenever recognised, and a continuation value $V_p$ at the start of a round. A party that rejects an offer gets the status quo for one round and then $V_p$, so it accepts exactly the governments worth at least its \emph{floor}
+\[
+  w_p \;=\; -(1-\delta)\,L_p(q)+\delta V_p .
+\]
+A recognised party proposes the feasible government it likes best among those every partner will accept, and passes if that is worth less than its own floor.
+
+Seat shares appear in \cref{def:game} in two places only: the family $\Fcal$, and $\rho$ if recognition depends on seats. With $\rho$ fixed the game is seat-blind.
+
+\begin{lemma}[A two-party deal is a knapsack]\label{lem:knapsack}
+Let $p$ propose to a single partner $r$ whose floor allows it a loss of at most $a=(b-w_r)/(1+\beta)\ge0$. The proposal best for $p$ sets every issue on which they agree at the common position. Of the issues on which they disagree, $p$ takes those with the highest ratio $\lambda_{pj}/\lambda_{rj}$, in decreasing order, until the salience it has taken from $r$ reaches $a$; there is an optimum in which at most one issue is split.
+\end{lemma}
+
+What a party gets out of a deal is therefore governed by \emph{comparative} salience. A partner will give up an issue it cares little about for almost nothing, and what it cares little about is measured relative to what the proposer cares about.
+
+\subsection{Two blocs and a pivot}\label{sec:triad}
+
+\begin{definition}[The triad]\label{def:triad}
+There are two blocs $A$ and $B$ and a pivot $K$. The blocs will not govern together and neither has a majority alone, so $\Fcal=\{\{A,K\},\{B,K\}\}$. Issues are of three kinds:
+\begin{itemize}[nosep]
+  \item $T_1$: $K$ sides with $A$ against $B$;
+  \item $T_2$: $K$ sides with $B$ against $A$;
+  \item $T_3$: $A$ and $B$ agree and $K$ dissents (\emph{consensus issues}).
+\end{itemize}
+Each bloc puts salience $c$ on $T_3$ and $t=(1-c)/2$ on each of $T_1$ and $T_2$. The pivot puts $k$ on $T_3$ and $(1-k)/2$ on each of $T_1,T_2$. Within a kind, salience is spread evenly over many issues. If $c=0$ there are no consensus issues and $k=0$; otherwise $0<k<1$ and $k\ne c$. At least one of $b$ and $\beta$ is positive. The blocs have equal recognition probability and equal status quo loss $Q_X$; the pivot's is $Q_K$.
+\end{definition}
+
+On $T_1$ and $T_2$ the pivot holds the majority view: it sides with one bloc against the other. On $T_3$ it is a minority of one. A pivot with $k>c$ cares more about the consensus issues than the blocs do, and we call it a \emph{niche} pivot; the Ra'am example is of this kind. By \cref{lem:knapsack} a pivot dealing with bloc $A$ buys consensus issues before $T_2$ issues if $k>c$ and after them if $k<c$.
+
+A deal between the pivot and a bloc is summarised by the bloc's loss $\ell\in[0,c+t]$, the \emph{concession}. Two functions of $\ell$ describe everything else. The pivot's loss $\varphi(\ell)$ is decreasing and piecewise linear, from $\varphi(0)=k+(1-k)/2$ to $\varphi(c+t)=0$. The other bloc's loss from this deal is the \emph{rival loss} $o(\ell)$. Both are written out in \cref{app:proofs}; with no consensus issues, $\varphi(\ell)=\tfrac12-\ell$ and $o(\ell)=1-\ell$.
+
+\begin{theorem}[The pivot's price]\label{thm:triad}
+In the triad, consider symmetric stationary equilibria in which a government forms in the first round and the pivot is equally likely to choose either bloc. As $\delta\to1$ every deal converges to the same concession $\lstar$, the smallest solution in $[0,c+t]$ of
+\begin{equation}\label{eq:indiff}
+  b-(1+\beta)\,\ell \;=\; -\,o(\ell),
+\end{equation}
+or $\lstar=c+t$ (the pivot obtains its whole platform) if the left side exceeds the right throughout. Such equilibria exist for $\delta$ close to $1$ if $b-(1+\beta)\varphi(\lstar)>-Q_K$ and do not if the inequality is reversed. (If the two sides of \cref{eq:indiff} first meet exactly at $\ell=c+t$ we prove convergence but not existence.) Fractions with $\beta$ in the denominator are read as $+\infty$ at $\beta=0$. Explicitly:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item No consensus issues ($c=0$): $\ \lstar=\min\big\{\tfrac12,\ \tfrac{1+b}{2+\beta}\big\}$.
+  \item Niche pivot ($k>c>0$): $\ \lstar=\tfrac{b+1-c}{\beta}$ if this is at most $c$, and otherwise $\lstar=\min\big\{c+t,\ c+\tfrac{b+1-(1+\beta)c}{2+\beta}\big\}$.
+  \item Centrist pivot ($k<c$): $\ \lstar=\tfrac{b+1-c}{2+\beta}$ if this is at most $t$, and otherwise $\lstar=\min\{c+t,\ b/\beta\}$.
+\end{enumerate}
+\end{theorem}
+
+\Cref{eq:indiff} says that each bloc concedes until governing on those terms is exactly as good as watching its rival govern on the same terms. A bloc's alternative to signing is not the status quo. It is the other bloc's government.
+
+The finite-$\delta$ equilibrium is characterised exactly in \cref{app:proofs} (\cref{prop:finite}), and the test suite checks it against a general-purpose solver that knows nothing of the closed form. Five consequences follow.
+
+\begin{corollary}[Size and proposal rights do not matter]\label{cor:recognition}
+In the triad $\lstar$ does not depend on the seat shares, on the pivot's recognition probability, or on the status quo. The status quo matters only for whether a government forms. In particular, if the blocs have equal seats and recognition is proportional to seats, the pivot's terms in the patient limit are the same whether it holds a third of the seats or one seat.
+\end{corollary}
+
+Recognition in proportion to seats is the natural way to make bargaining read the seat shares, and at finite $\delta$ it does help the blocs (\cref{fig:patience}). The help is a proposer's advantage, which vanishes as the time between offers shrinks.
+
+\begin{figure}[t]
+\centering
+\includegraphics[height=4.9cm]{figures/patience}\hfill
+\includegraphics[height=4.9cm]{figures/phase-cut}
+\caption{Left: the pivot's policy loss against impatience, for $b=0.3$, $\beta=2$ and $c=0$, when the pivot holds $2\%$ of the seats. Lines are the closed form of \cref{prop:finite}; dots are the general solver. Recognition in proportion to seats hurts the pivot only while parties are impatient. Right: the pivot's power against blame at $b=0.3$. Dashed lines are its extraction power (\cref{prop:triadpower}) and solid lines add power from the choice of partner (\cref{rem:partner}). Dots are the general solver's mean over four preference profiles with saliences perturbed slightly from uniform.}
+\label{fig:patience}
+\end{figure}
+
+\begin{corollary}[Full extraction]\label{cor:full}
+With no consensus issues the pivot obtains its entire platform if and only if $b\ge\beta/2$. In particular it does so for every $b\ge0$ when there is no blame.
+\end{corollary}
+
+The $\tfrac12$ is the bloc's loss at the pivot's platform. For arbitrary platforms and saliences the sufficient half survives:
+
+\begin{proposition}[Full extraction in general]\label{prop:full}
+In any game with $\Fcal=\{\{A,K\},\{B,K\}\}$ in which the pivot puts positive salience on every issue, if $b>\beta\,L_X(z_K)$ for both blocs $X$ then for all $\delta$ close enough to $1$ there is a stationary equilibrium in which a government forms at once, the pivot proposes its own platform, and every government's policy converges to $z_K$ as $\delta\to1$.
+\end{proposition}
+
+So the office rent, which one might expect to be what the pivot is paid in, is instead what makes the blocs pay: a larger $b$ makes each bloc more willing to sign rather than see its rival in office. And the only brake is blame.
+
+\begin{corollary}[Consensus concessions are deterred by blame alone]\label{cor:consensus}
+While a niche pivot is buying consensus issues the concession is $(b+1-c)/\beta$, and its demands on those issues are met in full whenever $\beta c\le b+1-c$. While a pivot is buying contested issues the concession has $2+\beta$ in the denominator.
+\end{corollary}
+
+The reason is in $o(\ell)$. When a bloc gives up a contested issue, its loss in government rises and its rival's deal looks relatively better, so there are two reasons to refuse: blame, and the fact that in opposition it might not have lost that issue. When it gives up a consensus issue, the rival would give it up too. Refusing saves nothing but blame. For a pivot whose consensus demands amount to a tenth of the blocs' agenda and $b=0.3$, those demands are met in full for every $\beta\le12$ at which a government forms at all.
+
+\begin{corollary}[The pivot takes more than half]\label{cor:half}
+With no consensus issues and a status quo that costs every party $\tfrac12$, in every equilibrium of \cref{thm:triad} in which a government forms the pivot wins more than half of the issues on which it disagrees with its partner: $2\lstar>\tfrac12$, and $2\lstar\ge2-\sqrt2\approx0.59$ when $b=0$.
+\end{corollary}
+
+An even split of the disagreement, which is what \citet{albarello2024} cannot reject for coalition partners on average, corresponds to $\beta=2+4b$. At that level of blame the pivot prefers the status quo to governing and no government forms.
+
+\begin{remark}[Trapped blocs, and deadlock]\label{rem:deadlock}
+In the equilibrium of \cref{thm:triad} a bloc may sign a programme it likes less than the status quo, because refusing does not keep the status quo. When that is so there can be a second stationary equilibrium in which nobody proposes: if no one expects a deal, the alternative to signing \emph{is} the status quo, and no deal beats it for both sides. For example, with $c=0.2$, $k=0.8$, $b=0.3$, $\beta=4$, $\delta=0.9$, uniform recognition and a status quo loss of $\tfrac12$ for every party, both equilibria exist, and both blocs are better off in the deadlock. We report the government-forming equilibrium throughout.
+\end{remark}
+
+\subsection{Power in the triad}
+
+The pivot has two ways of getting what it wants: it wins issues from its partner, and it chooses its partner. We take them in turn.
+
+\begin{proposition}[Power in the triad]\label{prop:triadpower}
+In the limit equilibrium of \cref{thm:triad}, let $f_2$ be the fraction of the contested issues $T_2$ (equivalently $T_1$) that the pivot wins from the bloc that opposes it on them, and $f_3$ the fraction of consensus issues it wins. Suppose that when one party's position on one issue is reversed, the pivot still chooses each bloc with probability $\tfrac12$ and wins the same fractions. Then, computed on that supposition,
+\[
+  \Pi_K \;=\; k\,f_3+(1-k)\,f_2 .
+\]
+With no consensus issues, writing $e=2\lstar$ for $f_2$,
+\[
+  \Pi_K=e,\qquad \Pi_A=\Pi_B=\frac{1-e}{2},\qquad S_K=\frac{1+e}{2},\qquad S_A=S_B=\frac12 .
+\]
+\end{proposition}
+
+We call $k f_3+(1-k)f_2$ the pivot's \emph{extraction power}. Each bloc's success is $\tfrac12$ whatever the bargaining outcome: it wins the issues on which the pivot agrees with it when it governs, and half of the others in expectation. What bargaining determines is how much of that success is power. At full extraction ($e=1$) it is none.
+
+\begin{remark}[Power from the choice of partner]\label{rem:partner}
+The supposition in \cref{prop:triadpower} holds the pivot's choice of partner fixed, and the symmetric triad is a knife-edge in exactly this respect. If the pivot reverses its position on a contested issue it then agrees with one bloc on more than it does with the other, that bloc can offer it more, and the pivot governs with it. If the reversal tips the choice completely, the pivot gets its way on a contested issue with probability $\tfrac12(1+f_2)$ and would have got its way with probability $1$ had it wanted the opposite, so its responsiveness there is $\tfrac12(1+f_2)$ and
+\[
+  \Pi_K\;=\;k\,f_3+(1-k)\,\frac{1+f_2}{2},
+\]
+which is $\tfrac12(1+e)$ with no consensus issues; the blocs' power is unchanged. We have not proved that the choice tips completely in the patient limit. The general solver, which selects among equilibria without reference to this argument, gives values close to this expression (\cref{fig:patience}, right). On this account, which is supported by computation and not by proof, the pivot has power of at least $\tfrac12$ on contested issues even if it extracts no concessions at all, and that part of its power comes from choosing the government. Total power in the triad is then $\tfrac12(3-e)$: it exceeds $1$, and falls to $1$ at full extraction, when the blocs have none. The quantities that do not depend on the supposition are the parties' success and the pivot's responsiveness $f_3$ on consensus issues.
+\end{remark}
+
+\Cref{fig:phase} maps the pivot's extraction power over office rents and blame.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/phase}
+\caption{The pivot's extraction power in the patient limit (\cref{thm:triad,prop:triadpower}), by office rent and blame. Grey: the pivot prefers the status quo and no government forms. A niche pivot (middle) keeps most of it until blame is so high that government is impossible.}
+\label{fig:phase}
+\end{figure}
+
+When saliences are not uniform the symmetric equilibrium is a knife-edge. In the solver's equilibria the pivot then prefers the bloc from which it can buy more cheaply, that bloc governs most of the time, and it concedes only what is needed to match what its rival would offer, as in an auction won at the second price. We have no closed form for this case.

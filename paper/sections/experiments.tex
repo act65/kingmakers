@@ -1,21 +1,24 @@
-% ============================================================
-\section{Experiments to run}\label{sec:experiments}
-% ============================================================
+\section{Power in simulated parliaments}\label{sec:experiments}
 
-Nothing here is run yet. Planned as \texttt{code/kingmaker/}, mirroring the structure of \texttt{code/ballot/}.
+The closed form covers one configuration. For others we solve the game numerically (\cref{app:details}) and compute power from \cref{def:power} by reversing each position in turn. To describe a seat distribution apart from any particular set of platforms we report \emph{ex ante} power, the mean of $\Pi_p$ over random preference profiles in which every position is a fair coin and saliences are drawn uniformly from the simplex. Intervals are two standard errors of that mean.
 
-\paragraph{E1 --- Historical $\kappa$.} For every MMP/PR election in NZ (1996--2023), Germany (1949--2021), Israel, the Netherlands, and Scotland: compute seat shares, the simple game, normalised Banzhaf and Shapley--Shubik indices, and $\kappa_p = \phi_p/v_p$. Report the distribution of $\kappa_{\max}$ and identify arbiters (\cref{def:arbiter}). \emph{Prediction:} NZ First 1996 and 2017, FDP through the 1970s--80s, and Israeli religious parties appear as $\kappa\ge2$ outliers.
+\subsection{The cells of a three-party parliament}\label{sec:cells}
 
-\paragraph{E2 --- Power disproportionality as a reported statistic.} Compute $\PD$, $E$, and $R$ (\cref{prop:decomposition}) alongside the Gallagher index for the same elections. \emph{Claim to test:} $G$ and $\PD$ are weakly or negatively correlated---i.e.\ the systems that look best on seat proportionality look worst on power proportionality. If true this is the paper's headline empirical finding.
+With three parties there are four cells. In a majority cell the majority party has power $1$ and the others $0$, for every profile. In the hung cell, with uniform recognition, ex ante power is
+\[
+  (\numCellCordonA,\ \numCellCordonB,\ \numCellCordonK)\ \text{ with a cordon between the first two parties,}\qquad
+  (\numCellOpenA,\ \numCellOpenB,\ \numCellOpenK)\ \text{ without,}
+\]
+at every seat distribution in the cell. Two things follow. The kingmaker is made by the cordon: when any two parties may govern together, three parties of any sizes in the hung cell are in a symmetric position and have the same ex ante power (the differences above are sampling error), and it is the two large parties' refusal of each other that hands the third its position. And total power is about $\numCellCordonTotal$ and $\numCellOpenTotal$, not $1$: with random platforms and saliences there are trades to be made, and trades create power (\cref{rem:conservation}).
 
-\paragraph{E3 --- Estimate $\phi$ from coalition agreements.} The barycentric weight is in principle measurable: score the coalition agreement's policy content against each party's manifesto (Comparative Manifesto Project data, or an LLM-scored embedding), and regress the agreement onto the manifestos to recover $\phi$. Then compare $\phi^{\mathrm{measured}}$ to the index prediction $\phi^{\mathrm{Banzhaf}}$ and to $v$. \emph{Prediction (\cref{thm:arbiter}):} measured $\phi_K$ exceeds the index prediction for arbiters---bargaining beats symmetry. \emph{Prediction (Gamson):} portfolio shares track $v$ while $\phi$ does not.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/power-per-vote}
+\caption{A third party of vote share $v_3$ between two equal parties that will not govern together, when the right to propose is recognised in proportion to seats. Left: its ex ante power for three levels of patience; the dashed line is its power under uniform recognition, which does not depend on $v_3$. Right: the same as power per vote, where $1$ is proportional.}
+\label{fig:ppv}
+\end{figure}
 
-\paragraph{E4 --- The frontier, refit.} Fit a Dirichlet (or a mixture) to observed vote-share vectors by country; recompute $\Prob[\text{hung}]$ and the bonus frontier of \cref{prop:bonus} under the fitted prior rather than the uniform. Report the achievable (disproportionality, hung-probability, expected-rent) surface.
+\Cref{fig:ppv} gives the third party's power along a line through the hung cell when proposal rights are proportional to seats, the least seat-blind version of the game. With impatient parties ($\delta=0.8$) a third party with $1\%$ of the vote has power $\numLineLowSmall$, and with patient ones ($\delta=0.995$) it has $\numLineHighSmall$, against $\numCellCordonK$ under uniform recognition. Its power per vote is between $\numLineLowKappa$ and $\numLineHighKappa$ times the proportional benchmark. Proportional recognition bends the step function; it does not remove it.
 
-\paragraph{E5 --- Threshold ledger.} Simulate \cref{prop:thresholds}: sweep $\tau$, and measure $\Prob[\text{hung}]$, $\E[\kappa_{\max}]$, $\E[R]$, and pivot multiplicity $\mu$. \emph{Prediction:} $\E[R]$ is U-shaped or increasing in $\tau$ over the realistic range $[0,0.07]$, contradicting the standard reform rationale.
-
-\paragraph{E6 --- Threshold bunching.} Test the \cref{sec:mmp-specific}(i) prediction: pool all PR elections with a legal threshold, normalise vote shares by $\tau$, and look for excess density just above $1$. A McCrary-style density discontinuity test.
-
-\paragraph{E7 --- Chasing and arbitrage.} Using election-study panel data with both vote choice and party-placement/ideal-point items, estimate sincere support $v^{\mathrm{sinc}}$ and compare to $v$. \emph{Predictions:} (a) small distinctive parties are inflated (\cref{cor:bias}); (b) the implied $I_p$ is roughly equalised across used parties (\cref{thm:arbitrage}); (c) ticket splitting in MMP correlates with expected pivotality (\cref{sec:mmp-specific}(iii)).
-
-\paragraph{E8 --- Distortion simulation.} Generate electorates and platforms; compute regret via \cref{thm:regret} for each protocol in \cref{sec:protocols}; verify the $\dist\to\kappa_K$ scaling of \cref{thm:dist-lower} and the $2+\hat g+2\rho\,\PD$ bound of \cref{thm:dist-upper} numerically. Report the empirical constant in the upper bound.
+\input{sections/experiments-chambers}
+\input{sections/experiments-thresholds}

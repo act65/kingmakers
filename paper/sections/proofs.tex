@@ -1,0 +1,92 @@
+\section{Proofs}\label{app:proofs}
+
+\subsection{The hung cell with three parties}
+
+Let $v$ be uniform on $\Simp{2}$. We show $\Prob[\min_pv_p\le t,\ \max_pv_p\le\tfrac12]=3t^2$ for $t\le\tfrac14$. Parametrise by $(v_1,v_2)$, uniform with density $2$ on the triangle $\{v_1,v_2\ge0,\ v_1+v_2\le1\}$. On the event $v_3\le t$, write $u=v_3\in[0,t]$. The conditions $v_1\le\tfrac12$ and $v_2=1-u-v_1\le\tfrac12$ confine $v_1$ to $[\tfrac12-u,\tfrac12]$, an interval of length $u$, so the event has area $\int_0^tu\,du=t^2/2$ and probability $t^2$. The three events (one per party) are disjoint when $t\le\tfrac14$, since on the first $v_1,v_2\ge\tfrac12-t\ge\tfrac14$. Summing gives $3t^2$.
+
+\subsection{Proof of \cref{lem:knapsack}}
+
+On an issue where $p$ and $r$ agree, the common position minimises both losses. Let $D$ be the set of issues where they disagree and let $x_j\in[0,1]$ be the share of issue $j\in D$ decided $p$'s way, so that $L_p=\sum_D\lambda_{pj}(1-x_j)$ and $L_r=\sum_D\lambda_{rj}x_j$. The proposer maximises $\sum_D\lambda_{pj}x_j$ subject to $\sum_D\lambda_{rj}x_j\le a$ and $0\le x_j\le1$, a fractional knapsack with values $\lambda_{pj}$ and weights $\lambda_{rj}$. If $x_i<1$ and $x_j>0$ with $\lambda_{pi}/\lambda_{ri}>\lambda_{pj}/\lambda_{rj}$, moving a little weight from $j$ to $i$ keeps the constraint and raises the objective, so an optimum fills issues in decreasing order of the ratio. \qed
+
+\subsection{The triad: \texorpdfstring{$\varphi$}{phi} and \texorpdfstring{$o$}{o}}
+
+Consider a deal between $K$ and bloc $A$ in which $A$'s loss is $\ell$. The two disagree on $T_2$ (where $A$ has salience $t$ and $K$ has $(1-k)/2$) and on $T_3$ (salience $c$ and $k$). By \cref{lem:knapsack} $K$ takes $T_3$ first if $k/c\ge\frac{(1-k)/2}{t}$, that is if $k\ge c$.
+
+\emph{Niche order ($k\ge c>0$).} For $\ell\le c$ the pivot has won a fraction $\ell/c$ of $T_3$ and none of $T_2$; beyond that it has all of $T_3$ and a fraction $(\ell-c)/t$ of $T_2$:
+\[
+  \varphi(\ell)=\begin{cases}\frac{1-k}{2}+k\big(1-\frac{\ell}{c}\big), & \ell\le c,\\[3pt] \frac{1-k}{2}\big(1-\frac{\ell-c}{t}\big), & c\le\ell\le c+t.\end{cases}
+\]
+Bloc $B$, in opposition to this government, loses all of $T_1$ (decided for $A$ and $K$), all of $T_2$ that $K$ has not won back from $A$, and whatever part of $T_3$ the pivot has won:
+\[
+  o(\ell)=\begin{cases} 2t+\ell, & \ell\le c,\\ 2t+c-(\ell-c), & c\le\ell\le c+t.\end{cases}
+\]
+
+\emph{Centrist order ($k<c$, or $c=0$).} The pivot takes $T_2$ first:
+\[
+  \varphi(\ell)=\begin{cases}k+\frac{1-k}{2}\big(1-\frac{\ell}{t}\big), & \ell\le t,\\[3pt] k\big(1-\frac{\ell-t}{c}\big), & t\le\ell\le t+c,\end{cases}
+  \qquad
+  o(\ell)=\begin{cases} 2t-\ell, & \ell\le t,\\ t+(\ell-t), & t\le\ell\le t+c.\end{cases}
+\]
+By symmetry the same functions describe a deal between $K$ and $B$.
+
+\subsection{The triad at any discount factor}
+
+Write $u_K(\ell)=b-(1+\beta)\varphi(\ell)$ for the pivot's payoff from a deal with concession $\ell$, $u_{\mathrm{in}}(\ell)=b-(1+\beta)\ell$ for the governing bloc's, and $u_{\mathrm{out}}(\ell)=-o(\ell)$ for the other bloc's. Let $\rho_K$ be the pivot's recognition probability, so that each bloc has $(1-\rho_K)/2$, and $\bar\ell=c+t$.
+
+\begin{proposition}[Symmetric equilibrium]\label{prop:finite}
+Let the pivot propose concession $\ell_K$ to a bloc chosen with equal probability, and let each bloc propose concession $\ell_X$ to the pivot. Define
+\begin{align*}
+  V_K&=\rho_Ku_K(\ell_K)+(1-\rho_K)u_K(\ell_X),\\
+  V_X&=\tfrac12\rho_K\big[u_{\mathrm{in}}(\ell_K)+u_{\mathrm{out}}(\ell_K)\big]+\tfrac12(1-\rho_K)\big[u_{\mathrm{in}}(\ell_X)+u_{\mathrm{out}}(\ell_X)\big],
+\end{align*}
+and $w_K=\delta V_K-(1-\delta)Q_K$, $w_X=\delta V_X-(1-\delta)Q_X$. These proposals, with acceptance at the floors $w$, form a stationary equilibrium in which a government forms in the first round if and only if
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item $u_{\mathrm{in}}(\ell_K)\ge w_X$, with equality unless $\ell_K=\bar\ell$;
+  \item $u_K(\ell_X)\ge w_K$, with equality unless $\ell_X=0$;
+  \item $u_K(\ell_K)\ge w_K$ and $u_{\mathrm{in}}(\ell_X)\ge w_X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+With these proposals every round ends in agreement, so the stated $V$ are the continuation values: the pivot is in every government, and a bloc is in government with probability $\tfrac12$ whoever proposes (the pivot picks it with probability $\tfrac12$; if a bloc proposes, it is that bloc with probability $\tfrac12$). A responder accepts exactly the offers worth at least its floor. By \cref{lem:knapsack} a proposer's best offer to a given partner lies on the frontier $\ell\mapsto(\ell,\varphi(\ell))$, and since salience is even within each kind of issue and $k\ne c$, the frontier point determines every party's payoff. The pivot prefers larger $\ell$ and is constrained by $u_{\mathrm{in}}(\ell)\ge w_X$ with $u_{\mathrm{in}}$ decreasing, so its best offer is the largest feasible $\ell$: this is (i). A bloc prefers smaller $\ell$ and is constrained by $u_K(\ell)\ge w_K$ with $u_K$ increasing: this is (ii). The pivot is indifferent between the blocs by symmetry, and a bloc has no other partner. Finally a proposer prefers its offer to passing if and only if the offer is worth at least its own floor: this is (iii).
+\end{proof}
+
+\subsection{Proof of \cref{thm:triad}}
+
+Let $g(\ell)=u_{\mathrm{in}}(\ell)-u_{\mathrm{out}}(\ell)=b-(1+\beta)\ell+o(\ell)$. Its slope is $-(1+\beta)\pm1$, so $g$ is non-increasing, and strictly decreasing except where the slope is $-\beta$ and $\beta=0$: on the first piece of the niche order, where $g=b+2t>0$, and on the second piece of the centrist order, where $g=b>0$ since one of $b,\beta$ is positive. Also $g(0)=b+o(0)>0$. Hence either $g$ has a unique zero $\lstar\in(0,\bar\ell]$, or $g>0$ on $[0,\bar\ell]$ and we set $\lstar=\bar\ell$.
+
+\emph{The two proposals coincide in the limit.} Substituting $V_K$ into condition (ii) with equality and rearranging,
+\begin{equation}\label{eq:gap}
+  u_K(\ell_K)-u_K(\ell_X)\;=\;\frac{1-\delta}{\delta\rho_K}\,\big[u_K(\ell_X)+Q_K\big].
+\end{equation}
+The right side is $O(1-\delta)$ and $u_K$ is strictly increasing with slope bounded below (because $0<k<1$, or $c=0$), so $\ell_K-\ell_X\to0$ as $\delta\to1$, uniformly. (If $\ell_X=0$ with slack in (ii), the same substitution gives $u_K(\ell_K)-u_K(0)\le O(1-\delta)$, so $\ell_K\to0$; but then the slack in (i) tends to $\tfrac12g(0)>0$ by the next step, contradicting (i) for $\ell_K<\bar\ell$. So this corner does not arise near the limit.)
+
+\emph{The common value solves \cref{eq:indiff}.} With $\ell_K=\ell_X=\ell$ and $\delta=1$ we have $V_X=\tfrac12[u_{\mathrm{in}}(\ell)+u_{\mathrm{out}}(\ell)]$, so the slack in (i) is $u_{\mathrm{in}}(\ell)-V_X=\tfrac12g(\ell)$. The slack in (i) at discount $\delta$, as a function of $\ell_X$ with $\ell_K$ given by \cref{eq:gap}, converges uniformly to $\tfrac12g$. If $g$ has a zero in the interior of $[0,\bar\ell]$, the slack changes sign near $\lstar$ for $\delta$ close to $1$ and so vanishes there, and every zero converges to $\lstar$. If $g>0$ throughout, (i) holds with $\ell_K=\bar\ell$ and strict inequality, and \cref{eq:gap} gives $\ell_X\to\bar\ell$.
+
+\emph{Participation.} By \cref{eq:gap}, $\ell_K\ge\ell_X$ if and only if $u_K(\ell_X)\ge-Q_K$. If so, $u_K(\ell_K)\ge u_K(\ell_X)\ge w_K$ and $u_{\mathrm{in}}(\ell_X)\ge u_{\mathrm{in}}(\ell_K)\ge w_X$, which is (iii). If instead $u_K(\ell_X)<-Q_K$ then $u_K(\ell_K)<u_K(\ell_X)=w_K$ and (iii) fails: the pivot would pass. In the limit the condition is $u_K(\lstar)\ge-Q_K$.
+
+\emph{Closed forms.} (a) $g=b-(1+\beta)\ell+1-\ell$ vanishes at $(1+b)/(2+\beta)$, and $\bar\ell=\tfrac12$. (b) On the first piece $g=b-\beta\ell+2t$ vanishes at $(b+1-c)/\beta$; on the second, $g=b-(2+\beta)\ell+2t+2c$ vanishes at $(b+1+c)/(2+\beta)=c+\frac{b+1-(1+\beta)c}{2+\beta}$. (c) On the first piece $g=b-(2+\beta)\ell+2t$ vanishes at $(b+1-c)/(2+\beta)$; on the second, $g=b-\beta\ell$ vanishes at $b/\beta$. \qed
+
+\Cref{cor:recognition} holds because neither $g$ nor the limit of \cref{eq:gap} involves $\rho$, $Q$ or the seats. \Cref{cor:full} is case (a) with $\lstar=\tfrac12$. \Cref{cor:consensus} is the first piece of (b). For \cref{cor:half}: with $c=0$ and $Q_K=\tfrac12$ a government forms only if $b-(1+\beta)(\tfrac12-\lstar)\ge-\tfrac12$. At $\beta=2+4b$ we have $\lstar=\tfrac14$ and the left side is $b-\tfrac34-b=-\tfrac34$, so the condition fails; it fails for all larger $\beta$ because $\lstar$ falls in $\beta$ while $1+\beta$ rises and $\tfrac12-\lstar\ge0$; hence where it holds $\beta<2+4b$ and $2\lstar>\tfrac12$. At $b=0$ the boundary is $\beta^2=2$, where $2\lstar=2/(2+\sqrt2)=2-\sqrt2$.
+
+\subsection{Proof of \cref{prop:full}}
+
+Let $d_X=L_X(z_K)$ and suppose $b>\beta d_X$ for $X\in\{A,B\}$. Consider the profile in which the pivot proposes $z_K$ to either bloc with probability $\tfrac12$, and bloc $X$ proposes to the pivot the point on their frontier that gives the pivot exactly its floor. The pivot's value satisfies $V_K=\rho_Kb+(1-\rho_K)w_K$ with $w_K=\delta V_K-(1-\delta)L_K(q)$, which gives
+\[
+  b-w_K \;=\; \frac{(1-\delta)\,(b+L_K(q))}{1-\delta(1-\rho_K)} \;\longrightarrow\;0 \quad(\delta\to1).
+\]
+So the loss a bloc imposes on the pivot when it proposes, $(b-w_K)/(1+\beta)$, tends to $0$, and since the pivot puts positive salience on every issue the bloc's own proposal tends to $z_K$. All governments therefore converge to $z_K$, and bloc $X$'s value converges to $P_X\,(b-(1+\beta)d_X)-(1-P_X)\,d_X$ where $P_X=\rho_K/2+\rho_X<1$ is its probability of governing. Bloc $X$ accepts $z_K$ if $b-(1+\beta)d_X\ge w_X$, and in the limit
+\[
+  b-(1+\beta)d_X-V_X \;=\; (1-P_X)\,(b-\beta d_X)\;>\;0 ,
+\]
+so acceptance holds strictly for $\delta$ close to $1$. The pivot's proposal is its global optimum. A bloc's proposal is optimal given the pivot's floor by \cref{lem:knapsack}, and it prefers proposing to passing because its own proposal is at least as good for it as $z_K$, which it accepts. The pivot accepts by construction and does not pass since $b\ge w_K$. \qed
+
+\subsection{Proof of \cref{prop:triadpower}}
+
+Within a kind of issue all issues have the same salience ratio, so \cref{lem:knapsack} leaves open which of them the pivot wins; suppose it wins a uniformly random subset of the required size. With many issues, changing one position does not change $\lstar$.
+
+\emph{The pivot, on a $T_2$ issue $j$.} It agrees with $B$ and disagrees with $A$. If $A$ governs with it (probability $\tfrac12$) it wins $j$ with probability $f_2$; if $B$ does, it wins $j$ for certain. So it gets its way with probability $\tfrac12(1+f_2)$. If it held the opposite position, $j$ would be a $T_1$ issue and by symmetry it would again get its way with probability $\tfrac12(1+f_2)$. The outcome on $j$ therefore moves by $\tfrac12(1+f_2)-\big(1-\tfrac12(1+f_2)\big)=f_2$, so $r_{Kj}=f_2$, and likewise on $T_1$.
+
+\emph{The pivot, on a $T_3$ issue.} It wins $j$ with probability $f_3$ in either government. With the opposite position all three parties would agree and the outcome would be the common position for certain. So $r_{Kj}=f_3$. Weighting by the pivot's salience gives $\Pi_K=(1-k)f_2+kf_3$.
+
+\emph{A bloc, with $c=0$ and $e=f_2$.} Take bloc $A$. On a $T_2$ issue it gets its way only when it governs and the pivot has not won the issue: probability $\tfrac12(1-e)$. With the opposite position all three would agree on what is now $A$'s original opponent's side, so $A$'s original wish would be met with probability $0$; hence $r_{Aj}=\tfrac12(1-e)$. On a $T_1$ issue it gets its way when it governs, and when $B$ governs if the pivot wins the issue from $B$: probability $\tfrac12(1+e)$. With the opposite position $A$ and $B$ would agree against the pivot, which would win the issue with probability $e$ in either government; so $A$'s original wish would be met with probability $e$, and $r_{Aj}=\tfrac12(1+e)-e=\tfrac12(1-e)$. Hence $\Pi_A=\tfrac12(1-e)$. Its success is the average of $\tfrac12(1-e)$ and $\tfrac12(1+e)$, which is $\tfrac12$. The pivot's success is $\tfrac12(1+e)$. \qed

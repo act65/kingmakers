@@ -1,85 +1,42 @@
-% ============================================================
-\section{The setting}\label{sec:setting}
-% ============================================================
+\section{From votes to policy}\label{sec:setting}
 
-% ------------------------------------------------------------
-\subsection{Voters, parties, platforms}\label{sec:voters}
-% ------------------------------------------------------------
-
-\begin{definition}[Electorate]\label{def:electorate}
-A finite set $N$ of $n$ voters. Voter $i$ has an ideal point $x_i \in \Xcal\subseteq\R^d$ and utility $u_i(y) = -\lVert y - x_i\rVert^{q}$ over implemented policies $y\in\Xcal$, with $q=1$ (metric) or $q=2$ (quadratic) as stated. Write $\bar{x} = \frac1n\sum_i x_i$ and $\sigma^2 = \frac1n\sum_i\lVert x_i - \bar x\rVert^2$.
-\end{definition}
-
-\begin{definition}[Parties]\label{def:parties}
-A set $\Pcal=\{1,\dots,m\}$ of parties with fixed platforms $z_p\in\Xcal$, collected as $Z = [z_1 \cdots z_m]\in\R^{d\times m}$. Platforms are \emph{affinely independent} (so $m \le d+1$, or we work in the affine hull and treat $\phi$ below as any fixed selection of barycentric coordinates).
-\end{definition}
-
-Platforms are exogenous. This is a real restriction---a full model would have parties choosing $z_p$ in anticipation of the bargaining, which is a Downsian layer we do not attempt. \Cref{sec:discussion} discusses what it costs us.
-
-\begin{definition}[Votes]\label{def:votes}
-A vote profile is $v \in \Simp{m-1}$, the share of voters choosing each party. \emph{Sincere} voting means $i$ votes $\arg\min_p\lVert x_i - z_p\rVert$; we write $v^{\mathrm{sinc}}$ for the resulting profile. \Cref{sec:strategic} studies departures from it.
-\end{definition}
-
-\begin{definition}[Faithfulness and granularity]\label{def:faithful}
-Let $\bar{x}_p$ be the mean ideal point of $p$'s voters, so $\bar x = \sum_p v_p \bar x_p$. The \emph{representation gap} is $g := Zv - \bar x = \sum_p v_p(z_p - \bar x_p)$. Platforms are \emph{faithful} if $g = 0$. The \emph{granularity} is $\gamma := \frac1n\sum_i \lVert x_i - z_{p(i)}\rVert$, the mean voter-to-own-platform distance.
-\end{definition}
-
-Faithfulness says parties are unbiased representatives of their own voters \emph{on average}; it is much weaker than $z_p = \bar x_p$. Granularity measures how coarse the party system is as a covering of preference space. Both are needed to separate losses caused by \emph{kingmaking} from losses caused by \emph{having parties at all}.
-
-% ------------------------------------------------------------
-\subsection{Apportionment and the seat game}\label{sec:seatgame}
-% ------------------------------------------------------------
-
-\begin{definition}[Apportionment]\label{def:apportionment}
-An apportionment rule is a map $\mathsf{A}:\Simp{m-1}\to\Simp{m-1}$, $v\mapsto s$, giving seat shares. It is \emph{proportional} if $\mathsf{A} = \mathrm{id}$. The \emph{threshold-$\tau$ rule} is
+An election under proportional representation turns votes into policy in four steps, and each is a map:
 \[
-  \mathsf{A}^\tau_p(v) = \frac{v_p\,\mathbf{1}[v_p\ge\tau]}{\sum_q v_q\,\mathbf{1}[v_q\ge\tau]} .
+  \underbrace{v}_{\text{votes}}
+  \;\xrightarrow{\ \text{apportionment}\ }\;
+  \underbrace{s}_{\text{seats}}
+  \;\xrightarrow{\ \text{majority rule}\ }\;
+  \underbrace{\Fcal(s)}_{\text{feasible governments}}
+  \;\xrightarrow{\ \text{bargaining}\ }\;
+  \underbrace{(C,y)}_{\text{government, policy}} .
 \]
-The \emph{bonus-$b$ rule} gives $s_1 = v_1 + b$ to the plurality winner and $s_p = v_p\big(1 - \tfrac{b}{1-v_1}\big)$ to the rest.
-\end{definition}
+Proportionality is a property of the first map. This paper is about the other two.
 
-We idealise away rounding, overhang seats, and district magnitude. Overhang in particular means real MMP is only approximately proportional; \cref{rem:overhang} notes what this does.
-
-\begin{definition}[Seat game]\label{def:seatgame}
-The \emph{simple game} induced by $s$ is
+\paragraph{Parties, votes and seats.} There are $m$ parties, $\Pcal=\{1,\dots,m\}$. A vote profile is $v\in\Simp{m-1}$ and an apportionment rule maps it to seat shares $s\in\Simp{m-1}$. The rule is \emph{proportional} if $s=v$. Mixed-member proportional (MMP) systems are proportional among the parties that clear a legal threshold $\tau$,
 \[
-  G_s \;=\; \{\,S\subseteq\Pcal \;:\; s(S) > \tfrac12\,\}, \qquad s(S):=\textstyle\sum_{p\in S}s_p .
+  s_p \;=\; \frac{v_p\,\mathbf 1[v_p\ge\tau \text{ or } p\in E]}{\sum_q v_q\,\mathbf 1[v_q\ge\tau \text{ or } q\in E]},
 \]
-$S$ is \emph{winning} if $S\in G_s$, \emph{minimal winning} if additionally no proper subset is winning. Party $p$ is \emph{critical} in a winning $S$ if $S\setminus\{p\}\notin G_s$; a \emph{dummy} if it is critical in no winning coalition; a \emph{veto player} if it belongs to every winning coalition.
-\end{definition}
+where $E$ is the set of parties exempted by winning a constituency (one electorate seat in New Zealand, three direct mandates in Germany). We ignore rounding and overhang seats.
 
-The central technical fact about $G_s$, exploited in \cref{sec:quantisation}, is that it is a \emph{quantisation} of $s$: the map $s\mapsto G_s$ is constant on the (finitely many) open cells of the hyperplane arrangement $\{s(S)=\tfrac12\}_{S\subseteq\Pcal}$.
+\paragraph{Feasible governments.} A coalition $C\subseteq\Pcal$ is \emph{winning} if $s(C):=\sum_{p\in C}s_p>\tfrac12$. Some pairs of parties will not serve together whatever the arithmetic; we call a set of such pairs a \emph{cordon}. A coalition is \emph{feasible} if it is winning and contains no cordoned pair, and $\Fcal(s)$ denotes the family of feasible coalitions. The cordon is kept outside the winning sets because deleting $\{A,B,K\}$ from them while keeping $\{A,K\}$ would make the voting game non-monotone.
 
-% ------------------------------------------------------------
-\subsection{Government-formation protocols}\label{sec:protocols}
-% ------------------------------------------------------------
+The map $s\mapsto\Fcal(s)$ is a step function. The hyperplanes $\{s(C)=\tfrac12\}$, one for each coalition, cut the simplex into finitely many open cells, and $\Fcal$ is constant on each cell. With three parties there are four cells: one for each party holding a majority, and the \emph{hung} cell in which no party does and every pair is winning.
 
-\begin{definition}[Protocol]\label{def:protocol}
-A \emph{government-formation protocol} is a map
+\paragraph{Policy.} Policy is a bundle of $J$ issues, $y\in[0,1]^J$. Party $p$ has a position $z_{pj}\in\{0,1\}$ on each issue and a salience vector $\lambda_p\in\Simp{J-1}$ saying how much each issue matters to it. Its policy loss is
 \[
-  \Gamma:\;(s, Z)\;\longmapsto\;\big(C, \ystar\big),
+  L_p(y) \;=\; \sum_{j=1}^{J}\lambda_{pj}\,\lvert y_j - z_{pj}\rvert \;\in[0,1].
 \]
-where $C\subseteq\Pcal$ is the governing coalition and $\ystar\in\Xcal$ the implemented policy. $\Gamma$ may randomise, in which case $\ystar$ denotes the expected policy. $\Gamma$ is \emph{majoritarian} if $s(C)>\frac12$ always.
+An interior value of $y_j$ is a partial concession on issue $j$: a phased reform, a share of a budget, or a probability. We write $z=(z_p)_p$ and $\lambda=(\lambda_p)_p$, and call $(z,\lambda)$ the \emph{preference profile}.
+
+A bundle of issues is the right object because coalition agreements are log-rolls, not compromises along a line. Ra'am, with four of 120 seats in Israel's 2021 government, did not move policy a few percent of the way towards its ideal point on every question. It obtained recognition of specific Bedouin villages and a budget line \citep{toi2021raam}. A model in which the outcome is a weighted average of platforms cannot express that agreement: with two issues and platforms $(0,0)$ and $(1,1)$, the traded outcome $(0,1)$ is not on the segment between them.
+
+\begin{definition}[Mechanism]\label{def:mechanism}
+A \emph{mechanism} $M$ maps a preference profile $(z,\lambda)$ and seat shares $s$ to a probability distribution over policies $y\in[0,1]^J$. We write $\ybar=\E[y]$ for the expected policy. A mechanism is \emph{seat-blind} if it depends on $s$ only through the family of winning coalitions, that is, if it is constant on each cell.
 \end{definition}
 
-Five instances recur:
+Three mechanisms recur. \emph{Bargaining} is the equilibrium of the government-formation game of \cref{sec:bargaining}. \emph{Random dictatorship} draws party $p$ with probability $s_p$ and implements $z_p$. \emph{Floor voting} decides each issue separately by a seat-weighted majority of the parties' positions, which is what a minority government that assembles a majority issue by issue would produce. Random dictatorship is not proposed as an institution; it is the benchmark in which power is proportional by construction (\cref{prop:benchmarks}).
 
-\begin{center}\small
-\begin{tabular}{@{}lp{0.72\linewidth}@{}}
-\toprule
-Name & Description \\
-\midrule
-$\Gprop$ & \emph{Proportional executive.} $\ystar = Zs$; no coalition, all parties weighted by seats. (Idealised consociationalism.) \\
-$\Gnb$ & \emph{Coalition Nash bargaining.} Pick a minimal winning $C$; $\ystar$ maximises $\prod_{p\in C}(u_p(y) - d_p)^{w_p}$ for disagreement points $d_p$ and weights $w_p$. \\
-$\Gmed$ & \emph{Median party.} $\ystar = z_{p^\star}$, $p^\star$ the party containing the median legislator (1-D). \\
-$\Grd$ & \emph{Random party dictatorship.} Draw $p\sim s$, set $\ystar = z_p$. \\
-$\Garb$ & \emph{Arbiter auction.} Two blocs bid policy concessions for a pivot's support (\cref{sec:arbiter}). \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{assumption}[Hull]\label{ass:hull}
-For every protocol we consider, $\ystar \in \conv\{z_p\}_{p\in\Pcal}$.
-\end{assumption}
-
-\Cref{ass:hull} says the government cannot implement a policy outside the range spanned by the represented positions. It is what makes \cref{sec:barycentric} work, and it is satisfied by all five protocols above. It fails for protocols that let a coalition adopt a compromise \emph{outside} the hull, which does not arise in spatial bargaining with concave utilities.
+\paragraph{Voters and welfare.} When we need voters, each party's voters share the party's position and salience, so a party's loss is its voters' loss. Welfare loss is then $W(y)=\sum_p v_pL_p(y)$. Because $W$ is a sum over issues it is minimised issue by issue, at the vote- and salience-weighted majority position
+\[
+  y^{\mathrm{opt}}_j \;=\; \mathbf 1\Big[\textstyle\sum_p v_p\lambda_{pj}(2z_{pj}-1)>0\Big].
+\]

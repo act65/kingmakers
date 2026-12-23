@@ -1,0 +1,40 @@
+\section{Strategic voting}\label{sec:voting}
+
+If a small party's votes buy more power than a large party's, should a supporter of a large party vote for a small one? \Cref{thm:quantisation} says that the question is wrongly posed. Within a cell a vote buys nothing for anyone. What a voter can affect is the chance that the result lands in one cell and not another.
+
+\subsection{The value of a vote}
+
+Let $x\in\Simp{m-1}$ be the vote shares that voters intend, and let the realised result $v$ be random with a density that depends smoothly on $x$; the randomness stands for turnout and for what voters do not know about each other. Let the mechanism be seat-blind, with expected loss $\ell_i(U)$ for a voter of type $i$ when the result lands in cell $U$, where the cells are now those of vote space, threshold walls included.
+
+\begin{proposition}[Votes act through walls]\label{prop:walls}
+The expected loss of a voter of type $i$ is $\sum_U\Prob[v\in U\mid x]\;\ell_i(U)$, and the value to that voter of moving a small mass of intended votes from party $p$ to party $q$ is
+\[
+  -\sum_U \ell_i(U)\,\Big(\frac{\partial}{\partial x_q}-\frac{\partial}{\partial x_p}\Big)\Prob[v\in U\mid x].
+\]
+A transfer that leaves every cell's probability unchanged has no value, whatever the power per vote of the two parties.
+\end{proposition}
+
+This is immediate from \cref{thm:quantisation}, and it replaces the calculation in which a voter compares parties by their power per vote. Three consequences follow in the two cases we compute below; the reasoning for each is short.
+
+\emph{No one chases a pivot.} A supporter of bloc $A$ who votes for a pivot $K$ makes a hung parliament more likely and an $A$ majority less likely. In the hung cell $A$'s supporters do worse than under an $A$ majority, and they do worse the more the pivot extracts. So the pivot's high power per vote attracts no votes from the blocs. It is high because the pivot's supporters are few, and it is of use only to voters who want what the pivot wants.
+
+\emph{Allies are insured.} Suppose instead that $K$ will govern only with $A$, that $A$ alone trails $B$, and that there is a legal threshold. If $K$ falls below the threshold its votes are lost to the bloc and $B$ governs. A supporter of $A$ who votes for $K$ moves the result away from that wall at no cost to the bloc's total. This is the lent vote familiar from German elections \citep{cox1997}.
+
+\emph{Lending needs coordination.} A lent vote is wasted unless enough others lend. Below the threshold there are therefore two stable outcomes, one in which nobody lends and the ally fails, and one in which enough lend to carry it over.
+
+\subsection{A computed example}
+
+We take the two cases just described, with three voter types who share their parties' preferences. Cell outcomes come from the bargaining game. Realised shares are logistic-normal around intentions, with standard deviation $\numVoteSigma$ in the log shares, so a party intending $5\%$ lands within about a third of a point of it and the gap between the two blocs moves by a few points. \Cref{fig:voting} shows the value to a supporter of $A$ of voting for $K$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/voting}
+\caption{Left and centre: the value to a supporter of bloc $A$ of moving a vote to the small party, per unit of vote share moved, in units of policy loss. For an ally under a $5\%$ threshold the value spikes just below the threshold and is zero above it; for a pivot it is negative everywhere. Right: the ally's vote when $A$'s supporters lend while the value of doing so exceeds $\numVoteTol$. The upper branch is the larger of two stable outcomes; the diagonal is the other.}
+\label{fig:voting}
+\end{figure}
+
+For the ally under a $5\%$ threshold the value peaks at $\numVotePeak$ just below the threshold. Far below the threshold it is negative, because a lent vote is then probably wasted, and above the threshold it is zero, because votes moved within the bloc change no cell. With no threshold there is no spike. For the pivot the value is negative at every size, with or without a threshold.
+
+When $A$'s supporters respond, an ally with sincere support between $\numVoteUniqueLo\%$ and $5\%$ is lent enough to reach $\numVoteTarget\%$, and this is the only stable outcome. An ally with less sincere support than that, down to the $\numVoteCoordLo\%$ that was the smallest we examined, is carried to the same level if lenders coordinate and stays out if they do not. An ally above the threshold is lent nothing. The lending stops just clear of the wall: voters top the ally up to safety and no further.
+
+The threshold therefore has an effect opposite to its purpose in one respect. It is meant to keep very small parties out. For a small party that a large bloc needs, it turns the party's survival into a matter the bloc's own voters will see to, and the party's seat count overstates its sincere support.

@@ -1,0 +1,14 @@
+\subsection{The legal threshold}\label{sec:thresholds}
+
+We draw $\numThrN$ electorates of six parties, with vote shares scattered around $(36,30,12,9,7,6)\%$ and a random preference profile, and apply thresholds from $0$ to $10\%$ to each. The two largest parties will not govern together, $\beta=1$, and welfare is computed over all voters, including those whose party is excluded. \Cref{fig:thresholds} shows the result.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/thresholds}
+\caption{The effect of a legal threshold on $\numThrN$ simulated six-party electorates. Bands are two standard errors. ``Votes with no power'' is the vote share of parties with $\Pi_p<0.02$, in or out of parliament; power per vote for small parties is the total power of parties under $15\%$ divided by their total vote.}
+\label{fig:thresholds}
+\end{figure}
+
+A $5\%$ threshold leaves the frequency of hung parliaments almost unchanged ($\numThrZeroHung$ to $\numThrFiveHung$): removing the smallest parties rarely hands anyone a majority. It takes seats from $\numThrFiveWasted\%$ of voters, and the share of voters whose party has no power rises from $\numThrZeroZeroPower\%$ to $\numThrFiveZeroPower\%$. Power per vote among small parties as a group falls from $\numThrZeroSmallKappa$ to $\numThrFiveSmallKappa$ times the proportional benchmark, partly because excluded parties now have none; the largest power per vote of any party falls from $\numThrZeroKappaMax$ to $\numThrFiveKappaMax$. A $10\%$ threshold does more of the same: hung parliaments fall to $\numThrTenHung$, at the price of $\numThrTenWasted\%$ of voters without seats and $\numThrTenZeroPower\%$ without power.
+
+The threshold therefore restrains small parties mainly by deleting some of them. Those that survive remain kingmakers on much the same terms. Total power falls ($\numThrZeroTotal$, $\numThrFiveTotal$, $\numThrTenTotal$ at $0$, $5\%$ and $10\%$) as there are fewer partners to trade with. Welfare regret falls slightly as well ($\numThrZeroRegret$, $\numThrFiveRegret$, $\numThrTenRegret$), even though excluded voters are counted: with random preferences the concessions small parties extract cost the electorate more than their exclusion does. That last comparison depends on the utilitarian criterion and on preferences being unstructured, and we would not rest a recommendation on it.

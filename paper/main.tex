@@ -1,6 +1,5 @@
 \documentclass[11pt,a4paper]{article}
 
-% --- Packages ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
@@ -12,95 +11,62 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{cleveref}
-\usepackage[htt]{hyphenat}
 
-% --- Theorem environments ---
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
-
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{assumption}[theorem]{Assumption}
 \newtheorem{example}[theorem]{Example}
-
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-
-% cleveref names for the environments it does not know by default
-\crefname{conjecture}{Conjecture}{Conjectures}
-\Crefname{conjecture}{Conjecture}{Conjectures}
 \crefname{example}{Example}{Examples}
 \Crefname{example}{Example}{Examples}
-\crefname{assumption}{Assumption}{Assumptions}
-\Crefname{assumption}{Assumption}{Assumptions}
 
-% --- Custom commands ---
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\Pr}
-\newcommand{\Xcal}{\mathcal{X}}
 \newcommand{\Pcal}{\mathcal{P}}
-\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Wcal}{\mathcal{W}}
 \newcommand{\Simp}[1]{\Delta^{#1}}
-\newcommand{\SC}{\operatorname{SC}}
-\newcommand{\PD}{\operatorname{PD}}
-\newcommand{\rad}{\operatorname{rad}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\conv}{\operatorname{conv}}
-\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ybar}{\bar y}
+\newcommand{\Luck}{\operatorname{Luck}}
 \newcommand{\Regret}{\operatorname{Regret}}
-\newcommand{\ystar}{y^\star}
-\newcommand{\Gprop}{\Gamma^{\mathrm{prop}}}
-\newcommand{\Gnb}{\Gamma^{\mathrm{NB}}}
-\newcommand{\Gmed}{\Gamma^{\mathrm{med}}}
-\newcommand{\Grd}{\Gamma^{\mathrm{RD}}}
-\newcommand{\Garb}{\Gamma^{\mathrm{arb}}}
-\newcommand{\Dsep}{D_{\mathrm{sep}}}
-\newcommand{\Rking}{R_{\mathrm{king}}}
+\newcommand{\lstar}{\ell^\star}
 
-% --- Title ---
-\title{Kingmakers: Power Disproportionality\\in Proportional Systems}
+\input{generated/numbers}
+
+\title{Kingmakers: Power and Luck\\in Proportional Parliaments}
 \author{Alexander Telfar}
 \date{\today}
 
 \begin{document}
-
 \maketitle
 
 \begin{abstract}
-Mixed-member proportional (MMP) systems allocate \emph{seats} in proportion to votes. They do not allocate \emph{power} in proportion to votes. A party holding a few percent of the vote can be the unique completer of a majority, choose which large bloc governs, and price its support at the winner's entire office rent---the \emph{kingmaker}. We formalise this. Power is defined as the barycentric weight a party's platform receives in the implemented policy, $\ystar = Z\phi$; the \emph{kingmaker index} $\kappa_p = \phi_p/v_p$ is power per vote, and $\sum_p v_p\kappa_p = 1$ makes explicit that kingmaking is \emph{expropriation}: one voter's vote is worth more only because another's is worth less. We prove (i)~a \textbf{trilemma}---no protocol is simultaneously seat-proportional, majoritarian, and power-proportional; (ii)~a \textbf{quantisation theorem}---any power notion that factors through the simple majority game (which includes Shapley--Shubik, Banzhaf, Deegan--Packel, Holler and Johnston) has $\sup\kappa = \infty$ on a set of vote profiles of \emph{positive measure}, because the map from vote vectors to simple games is a step function; (iii)~an \textbf{arbiter extraction theorem}---when two blocs bid for a pivot's support and office rents exceed policy stakes, the pivot obtains its ideal point exactly, independent of its size, so bargaining is strictly worse than the power indices predict; (iv)~an \textbf{exact regret identity} under quadratic utilities, $\Regret = n\lVert Z(\phi-v) + g\rVert^2$, giving distortion $1 + \lVert Z(\phi-v)+g\rVert^2/\sigma^2$---welfare loss is the squared, platform-weighted power-misallocation; and (v)~metric distortion $\to \kappa_K$ in the canonical two-blocs-plus-arbiter family, hence unbounded. On strategic voting we find something unexpected: at any interior equilibrium of the marginal-vote game, \emph{influence per vote is equalised by arbitrage}, so kingmaking is \textbf{not} observable ex post as unequal influence---it is observable as \textbf{vote-share inflation} of small, distinctive parties. Finally we grade repairs by which axiom they drop, and derive the exact frontier for a majority bonus, $\Prob[\text{hung}] = (\tfrac12 - 3b)_+^2$ against a Gallagher cost $\approx 0.87b$. Two repairs are contrarian---\emph{lowering} the threshold can reduce rents by making pivots substitutable, and \emph{unbundling} the confidence vote removes rents at the price of the separability distortion studied in the companion ballot-structure paper. That trade is the paper's central open problem.
+Mixed-member proportional systems give a party seats in proportion to its votes. They do not give it power in proportion to its votes, and a small party that two larger blocs both need can end up choosing the government and much of its programme. To say how much, one needs a definition of power that refers to policy. We take a party's power to be the extent to which the policy that emerges from government formation depends on what that party wants, a definition due to Napel and Widgr\'en, and apply it to bargaining over a bundle of issues that parties weigh differently. A party's success in getting its way then splits exactly into power and luck. In the standard example of two opposed blocs with a small pivot, each bloc gets its way on almost half of what it cares about and has no power at all, which measures based on proximity of the outcome to a party's platform cannot see. We solve the bargaining game between the blocs and the pivot in closed form. The pivot's terms do not depend on its size or, when parties are patient, on how often it gets to propose; they are capped only by the electoral blame a bloc expects for the concessions it signs. Concessions on issues where the pivot stands against both blocs are the cheapest for it to extract, because a bloc that refuses them watches its rival concede them anyway, and they are the only concessions that reduce welfare. Because seat shares enter the game only through which coalitions command a majority, power is constant on regions of the vote simplex and power per vote is unbounded on a set of election results of positive probability. Simulations on New Zealand's 1996 and 2017 parliaments, on legal thresholds and on strategic voting show the same structure at work.
 \end{abstract}
 
-\bigskip
-\noindent\textbf{Keywords:} MMP, proportional representation, coalition formation, power indices, pivotality, metric distortion, strategic voting, legislative bargaining.
-
-\bigskip
-\begin{quote}\small
-\textbf{Status.} Draft. \Crefrange{sec:intro}{sec:kingmakers} are settled. \Crefrange{sec:necessity}{sec:repairs} contain full proofs, but several are stated for the leading case ($m=3$, one dimension, quadratic utilities) with the general case flagged. \Cref{sec:experiments} is a plan for the empirical work; the \emph{theory} is now backed by executable models in \texttt{code/kingmaker/}, where every numbered result has a test. \Cref{sec:negotiation} is newer than the rest: it rebuilds the setting around bundles of issues and a private, unordered bargaining game, re-derives \cref{thm:quantisation,thm:arbiter} from assumptions disjoint from the originals, and corrects \cref{cor:nonmonotone}. Its own propositions are established numerically and are not yet proved. Conjectures are marked as such. Empirical claims have been checked against sources and the proofs against the models (\cref{sec:sources}); five corrections from those checks are folded in, of which the load-bearing ones are the strengthened \cref{thm:arbiter} (\cref{rem:noDelta}), the corrected range in \cref{lem:tail}, and the \citet{snyder2005} caveat (\cref{sec:repairs,sec:related}).
-\end{quote}
-
-\tableofcontents
-
 \input{sections/introduction}
-\input{sections/open-questions}
 \input{sections/setting}
 \input{sections/power}
-\input{sections/kingmakers}
-\input{sections/necessity}
-\input{sections/distortion}
-\input{sections/negotiation}
-\input{sections/strategic}
-\input{sections/repairs}
+\input{sections/quantisation}
+\input{sections/bargaining}
+\input{sections/welfare}
 \input{sections/experiments}
+\input{sections/voting}
+\input{sections/institutions}
 \input{sections/related}
 \input{sections/discussion}
-\input{sections/sources}
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+\input{sections/proofs}
+\input{sections/details}
 
 \end{document}

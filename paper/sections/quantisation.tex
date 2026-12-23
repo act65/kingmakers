@@ -1,0 +1,28 @@
+\section{Seats are read through a step function}\label{sec:quantisation}
+
+Proportional representation makes seats a faithful copy of votes. What happens next discards most of that copy.
+
+\begin{theorem}[Quantisation]\label{thm:quantisation}
+Let $M$ be a seat-blind mechanism and fix a preference profile. Then:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item The expected policy $\ybar$, and every party's power, success and luck, are constant on each cell of the arrangement $\{s(C)=\tfrac12\}_{C\subseteq\Pcal}$.
+  \item Suppose seats are proportional, $s=v$, and party $p$ has power $\Pi_p=\pi>0$ on a cell $U$ that contains profiles with $v_p$ arbitrarily small. Then for every $R>0$ the set $\{v\in U:\kappa_p(v)\ge R\}$ contains the non-empty open set $\{v\in U: v_p<\pi/R\}$, so power per vote exceeds every bound on a set of profiles of positive measure.
+  \item Within a cell, moving votes between parties changes nothing. A vote affects policy only by moving the profile across a wall.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\Fcal(s)$ is determined by which side of each hyperplane $s$ lies on, hence is constant on a cell, and a seat-blind mechanism sees nothing else. The counterfactual mechanisms in \cref{def:power} are seat-blind too. (b) follows from (a) and continuity of $v\mapsto v_p$. (c) restates (a).
+\end{proof}
+
+The proof is two lines; the content is in which mechanisms are seat-blind. Every power index is, being a function of the winning sets. So is the bargaining game of \cref{sec:bargaining} when the right to propose does not depend on seats, and \cref{cor:recognition} shows that between two symmetric blocs and a pivot it is seat-blind in the patient limit however much of the right to propose the pivot has. With three parties, the hung cell contains profiles in which any one party is arbitrarily small, and in the cordoned chamber of \cref{tab:canonical} the small party's power there is close to $1$. Random dictatorship is not seat-blind, and neither is any mechanism that weighs a party's wishes by its seats.
+
+\Cref{thm:quantisation} is about a fixed preference profile, but it survives averaging over profiles: the average of functions constant on a cell is constant on it. We call the average $\bar\Pi_p=\E_{(z,\lambda)}[\Pi_p]$ the party's \emph{ex ante} power, following \citet{napel2004}; it describes a seat position before anything is known about what the parties want.
+
+\paragraph{How common is the hung cell?} For a vote profile drawn uniformly from the simplex, the events $\{v_p>\tfrac12\}$ are disjoint and each has probability $2^{-(m-1)}$, so
+\[
+  \Prob[\text{no party has a majority}] \;=\; 1-m\,2^{-(m-1)},
+\]
+which is $\tfrac14$ for three parties, $\tfrac12$ for four and $0.81$ for six. With three parties the probability that the hung cell is reached \emph{and} its smallest party has share at most $t$ is $3t^2$ for $t\le\tfrac14$ (\cref{app:proofs}). If the smallest party has power $\pi$ throughout the hung cell, the probability that the parliament is hung and that party's power per vote is at least $R$ is therefore $3\pi^2/R^2$ for $R\ge4\pi$: power per vote has a polynomial tail. The uniform prior is a convenience and these numbers should not be read as forecasts; the tail's shape comes from the geometry of the cell.
+
+\paragraph{The legal threshold adds walls.} Under the MMP apportionment of \cref{sec:setting} the composition of parliament changes when a party crosses $v_p=\tau$, so the cells in vote space are cut further by these hyperplanes. On one side of such a wall the party's voters hold seats and possibly a large $\kappa$; on the other they hold nothing. A constituency exemption removes the wall for the exempted party. \Cref{sec:thresholds,sec:voting} measure what these walls do.

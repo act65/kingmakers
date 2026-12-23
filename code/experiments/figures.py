@@ -48,7 +48,8 @@ def save(fig, name):
 
 
 def fmt(x, nd=2):
-    return f"{x:.{nd}f}"
+    out = f"{x:.{nd}f}"
+    return out[1:] if out.startswith("-") and float(out) == 0 else out
 
 
 # --- canonical cases --------------------------------------------------------------
@@ -75,16 +76,24 @@ def canonical():
         ax.set_ylim(0, 1.05)
         ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("success = power + luck")
-    axes[0].text(0, 0.47, "luck", ha="center", va="bottom", fontsize=7, color=INK2)
-    axes[0].text(2, 0.5, "power", ha="center", va="center", fontsize=7, color="white")
+    from matplotlib.patches import Patch
+    axes[-1].legend(handles=[Patch(color=INK2, label="power"),
+                             Patch(color=INK2, alpha=0.3, label="luck")],
+                    loc="upper right", fontsize=7, frameon=False, handlelength=1.2)
     save(fig, "power-luck")
 
+    SHORT = {"cordoned triad, no blame": "Cordon, no blame",
+             "cordoned triad, blame 2": "Cordon, blame $\\beta=2$",
+             "triad, niche pivot (c=1/2, k=0.8)": "Niche pivot",
+             "triad without cordon": "No cordon",
+             "pivot with one suitor (K-B excluded)": "Pivot with one suitor",
+             "majority party (55/30/15)": "Majority party"}
     rows = []
     for key in d:
         c = d[key]
         for i, lab in enumerate(c["labels"]):
             rows.append(" & ".join([
-                key if i == 0 else "", lab, fmt(c["s"][i]), fmt(c["banzhaf"][i]),
+                SHORT[key] if i == 0 else "", lab, fmt(c["s"][i]), fmt(c["banzhaf"][i]),
                 fmt(c["bargaining"]["S"][i]), fmt(c["bargaining"]["Pi"][i]),
                 fmt(c["bargaining"]["Luck"][i]), fmt(c["floor_voting"]["Pi"][i]),
                 fmt(c["random_dictator"]["Pi"][i])]) + r" \\")
@@ -115,26 +124,30 @@ def phase():
         Z = np.array([[g["Pi_K"] if g["forms"] else np.nan for g in row] for row in grid])
         ax.set_facecolor(NULL)
         im = ax.pcolormesh(beta, b, Z, cmap=SEQ, vmin=0, vmax=1, shading="auto", rasterized=True)
-        cs = ax.contour(beta, b, np.nan_to_num(Z, nan=-1), levels=[0.5, 0.75, 0.999],
+        cs = ax.contour(beta, b, np.ma.masked_invalid(Z), levels=[0.75, 0.999],
                         colors="white", linewidths=0.8)
-        ax.clabel(cs, fmt={0.5: "0.5", 0.75: "0.75", 0.999: "1"}, fontsize=6.5)
+        ax.clabel(cs, fmt={0.75: "0.75", 0.999: "1"}, fontsize=6.5)
         ax.set_title(title, fontsize=8)
         ax.set_xlabel("blame $\\beta$")
         ax.grid(False)
     axes[0].set_ylabel("office rent $b$")
     axes[0].text(5.9, 0.04, "no government", ha="right", fontsize=7, color=INK2)
-    fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02, label="pivot's power $\\Pi_K$")
+    fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02, label="pivot's extraction power")
     save(fig, "phase")
 
     # line cut at b = 0.3 with solver checks
     fig, ax = plt.subplots(figsize=(3.5, 2.4))
     ib = int(np.argmin(np.abs(b - 0.3)))
-    for key, col, lab in (("opposed", AQUA, "$c=0$"), ("niche", MAGENTA, "niche pivot")):
+    for key, col, lab, k in (("opposed", AQUA, "$c=0$", 0.0), ("niche", MAGENTA, "niche pivot", 0.8)):
         row = d["panels"][key]["grid"][ib]
-        y = np.array([g["Pi_K"] if g["forms"] else np.nan for g in row])
-        ax.plot(beta, y, color=col)
-        ok = np.flatnonzero(~np.isnan(y))
-        ax.text(beta[ok[-1]] + 0.08, y[ok[-1]], lab, color=INK, fontsize=7.5, va="center")
+        ext = np.array([g["Pi_K"] if g["forms"] else np.nan for g in row])
+        full = np.array([k * g["f3"] + (1 - k) * (1 + g["f2"]) / 2 if g["forms"] else np.nan
+                         for g in row])
+        ax.plot(beta, full, color=col)
+        ax.plot(beta, ext, color=col, ls=(0, (3, 2)), lw=1.2)
+        ok = np.flatnonzero(~np.isnan(full) & (beta <= 3.3))
+        ax.text(beta[ok[-1]] + 0.08, full[ok[-1]] + (0.045 if k else 0.0), lab, color=INK,
+                fontsize=7.5, va="center")
     pts = {}
     for u in d["solver"]:
         if u["forms"]:
@@ -162,7 +175,8 @@ def patience():
         c = d["curves"][f"b=0.3,beta=2.0,{name}"]
         ax.plot(x, c["loss"], color=col)
         lab = "uniform recognition" if name == "uniform" else "recognition $\\propto$ seats"
-        ax.text(x[0] * 1.05, c["loss"][0], lab, fontsize=7.5, va="center", ha="right")
+        i = 2
+        ax.text(x[i] * 0.8, c["loss"][i] + 0.004, lab, fontsize=7.5, va="bottom", ha="left")
         pts = [(1 - u["delta"], u["loss"]) for u in d["solver"] if u["rho"] == name]
         ax.plot(*zip(*pts), "o", ms=4.5, color=col, markeredgecolor="white", markeredgewidth=0.8)
     lim = d["curves"]["b=0.3,beta=2.0,uniform"]["limit"]
@@ -185,7 +199,7 @@ def simplex():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.4))
     hung = d["cells"]["hung|cordon=True"]["Pi"]
     a1.axhline(hung[2], color=INK2, lw=0.9, ls=(0, (4, 3)))
-    a1.text(xs[-1], hung[2] + 0.015, "uniform recognition", fontsize=7.5, color=INK2, ha="right")
+    a1.text(xs[-1], hung[2] - 0.075, "uniform recognition", fontsize=7.5, color=INK2, ha="right")
     for delta, col in (("0.8", YELLOW), ("0.95", ORANGE), ("0.995", BLUE)):
         y = [d["line"][f"{delta}|{x}"]["Pi"][2] for x in xs]
         a1.plot(xs, y, color=col, marker="o", ms=3.5)
@@ -212,7 +226,8 @@ def chambers():
     d = load("chambers")
     if d is None:
         return
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), sharey=True,
+                             gridspec_kw={"width_ratios": [5, 6]})
     for ax, ch in zip(axes, ("NZ 2017", "NZ 1996")):
         c = d[f"{ch}|cordon=True|beta=1.0"]
         n = len(c["labels"])
@@ -222,29 +237,33 @@ def chambers():
         ax.bar(x, c["banzhaf"], w, color=YELLOW, label="Banzhaf index")
         ax.bar(x + w + 0.01, c["Pi"]["mean"], w, color=BLUE, label="power $\\bar\\Pi$",
                yerr=2 * np.array(c["Pi"]["se"]), error_kw={"lw": 0.8, "ecolor": INK2})
-        ax.set_xticks(x, c["labels"], fontsize=7.5)
+        ax.set_xticks(x, c["labels"], fontsize=7)
         ax.set_title(ch)
         ax.grid(axis="x", visible=False)
-    axes[0].legend(fontsize=7.5, loc="upper right")
+    axes[1].legend(fontsize=7.5, loc="upper right")
     axes[0].set_ylabel("share")
     save(fig, "chambers")
 
-    rows = []
-    for tag, c in d.items():
-        ch, cordon, beta = tag.split("|")
-        for i, lab in enumerate(c["labels"]):
-            rows.append(" & ".join([
-                ch if i == 0 else "", ("yes" if "True" in cordon else "no") if i == 0 else "",
-                beta.split("=")[1] if i == 0 else "", lab, fmt(c["votes"][i], 3),
-                fmt(c["banzhaf"][i]), fmt(c["Pi"]["mean"][i]), fmt(c["S"]["mean"][i]),
-                fmt(c["in_gov"]["mean"][i]),
-                fmt(c["Pi"]["mean"][i] / c["votes"][i], 1)]) + r" \\")
-        rows.append(r"\addlinespace")
-    (GEN / "chambers.tex").write_text(
-        "\\begin{tabular}{@{}lllllrrrrr@{}}\n\\toprule\n"
-        "Chamber & Cordon & $\\beta$ & Party & Votes & Banzhaf & $\\bar\\Pi$ & $\\bar S$ & "
-        "$\\Pr[\\text{gov}]$ & $\\bar\\Pi/v$ \\\\\n\\midrule\n" + "\n".join(rows[:-1])
-        + "\n\\bottomrule\n\\end{tabular}\n")
+    head = ("\\begin{tabular}{@{}lllllrrrrr@{}}\n\\toprule\n"
+            "Chamber & Cordon & $\\beta$ & Party & Votes & Banzhaf & $\\bar\\Pi$ & $\\bar S$ & "
+            "$\\Pr[\\text{gov}]$ & $\\bar\\Pi/v$ \\\\\n\\midrule\n")
+    for name, pick in (("chambers", lambda ch: ch.startswith("NZ")),
+                       ("chambers-stylised", lambda ch: not ch.startswith("NZ"))):
+        rows = []
+        for tag, c in d.items():
+            ch, cordon, beta = tag.split("|")
+            if not pick(ch):
+                continue
+            for i, lab in enumerate(c["labels"]):
+                rows.append(" & ".join([
+                    ch if i == 0 else "", ("yes" if "True" in cordon else "no") if i == 0 else "",
+                    beta.split("=")[1] if i == 0 else "", lab, fmt(c["votes"][i], 3),
+                    fmt(c["banzhaf"][i]), fmt(c["Pi"]["mean"][i]), fmt(c["S"]["mean"][i]),
+                    fmt(c["in_gov"]["mean"][i]),
+                    fmt(c["Pi"]["mean"][i] / c["votes"][i], 1)]) + r" \\")
+            rows.append(r"\addlinespace")
+        (GEN / f"{name}.tex").write_text(
+            head + "\n".join(rows[:-1]) + "\n\\bottomrule\n\\end{tabular}\n")
     print("wrote paper/generated/chambers.tex")
 
 
@@ -257,17 +276,18 @@ def thresholds():
     taus = d["taus"]
     panels = [("hung", "Pr[hung parliament]"), ("wasted", "votes without seats"),
               ("zero_power", "votes with no power"), ("small_kappa", "power per vote, small parties"),
-              ("regret", "welfare regret")]
-    fig, axes = plt.subplots(1, 5, figsize=(7.4, 1.8))
-    for ax, (key, title) in zip(axes, panels):
+              ("total_power", "total power"), ("regret", "welfare regret")]
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 3.9))
+    for ax, (key, title) in zip(axes.flat, panels):
         m = np.array([d["rows"][str(t)][key]["mean"] for t in taus])
         se = np.array([d["rows"][str(t)][key]["se"] for t in taus])
         ax.fill_between(100 * np.array(taus), m - 2 * se, m + 2 * se, color=BLUE, alpha=0.18, lw=0)
         ax.plot(100 * np.array(taus), m, color=BLUE, marker="o", ms=3)
-        ax.set_title(title, fontsize=7.5)
-        ax.set_xlabel("threshold (%)")
+        ax.set_title(title, fontsize=8.5)
         ax.set_ylim(bottom=0)
-    fig.subplots_adjust(wspace=0.45)
+    for ax in axes[1]:
+        ax.set_xlabel("threshold (%)")
+    fig.subplots_adjust(wspace=0.32, hspace=0.42)
     save(fig, "thresholds")
 
 
@@ -281,21 +301,20 @@ def voting():
     for ax, kind, title in zip(axes[:2], ("ally", "pivot"),
                                ("Small ally of bloc A", "Pivot between the blocs")):
         for tau, col in (("0.0", YELLOW), ("0.05", BLUE)):
-            rows = [r for r in d["scenarios"][kind][f"tau={tau}"] if r["lead"] == 0.03]
+            rows = [r for r in d["scenarios"][kind][f"tau={tau}"] if r["lead"] == 0.02]
             x = [100 * r["xK"] for r in rows]
             y = [r["gain_A_to_K"] for r in rows]
-            ax.plot(x, y, color=col)
-            i = int(np.argmax(np.abs(y)))
-            ax.text(x[i], y[i], " no threshold" if tau == "0.0" else " 5% threshold",
-                    fontsize=7.5, va="bottom")
+            ax.plot(x, y, color=col, label="no threshold" if tau == "0.0" else "5% threshold")
         ax.axhline(0, color=INK2, lw=0.6)
         ax.set_title(title, fontsize=8.5)
         ax.set_xlabel("small party's intended share (%)")
+    axes[1].legend(fontsize=7.5, loc="lower right")
     axes[0].set_ylabel("gain to an A supporter\nfrom voting for the small party")
     ax = axes[2]
     for tau, col in ((0.0, YELLOW), (0.05, BLUE)):
         rows = [r for r in d["scenarios"]["ally"]["equilibrium"] if r["tau"] == tau]
-        ax.plot([100 * r["sincere_K"] for r in rows], [100 * r["vote_K"] for r in rows], color=col)
+        ax.plot([100 * r["sincere_K"] for r in rows], [100 * r["vote_K_high"] for r in rows],
+                color=col)
     ax.plot([1, 9], [1, 9], color=INK2, lw=0.6, ls=(0, (4, 3)))
     ax.text(8.9, 8.3, "sincere", fontsize=7.5, color=INK2, ha="right")
     ax.axhline(5, color=INK2, lw=0.5)
@@ -306,6 +325,102 @@ def voting():
     save(fig, "voting")
 
 
+# --- numbers quoted in the text ---------------------------------------------------------------
+
+def numbers():
+    """Every number the prose quotes, as a LaTeX macro read from a results file."""
+    out, eps = [], []
+
+    def M(name, value, nd=2):
+        out.append(f"\\newcommand{{\\num{name}}}{{{value:.{nd}f}}}")
+
+    d = load("provenance")
+    if d is not None:
+        src = {(v["commit"], str(v["uncommitted_files"])) for v in d.values()}
+        clean = len(src) == 1 and all(u == "0" for _, u in src)
+        label = next(iter(src))[0] if clean else "an uncommitted tree"
+        out.append(f"\\newcommand{{\\numCommit}}{{{label}}}")
+
+    d = load("canonical")
+    if d is not None:
+        nb, bl = d["cordoned triad, no blame"], d["cordoned triad, blame 2"]
+        su, ni = d["pivot with one suitor (K-B excluded)"], d["triad, niche pivot (c=1/2, k=0.8)"]
+        M("CanonSA", nb["bargaining"]["S"][0]); M("CanonPiA", nb["bargaining"]["Pi"][0])
+        M("CanonPiK", nb["bargaining"]["Pi"][2])
+        M("CanonPiKblame", bl["bargaining"]["Pi"][2]); M("CanonPiAblame", bl["bargaining"]["Pi"][0])
+        M("CanonPiKsuitor", su["bargaining"]["Pi"][2]); M("CanonPiAsuitor", su["bargaining"]["Pi"][0])
+        M("CanonPiKniche", ni["bargaining"]["Pi"][2]); M("CanonPiKnicheFloor", ni["floor_voting"]["Pi"][2])
+        M("CanonRegretNiche", ni["regret_bargaining"]); M("CanonRegretNicheFloor", ni["regret_floor"])
+        eps += [c["eps"] for c in d.values()]
+    d = load("simplex")
+    if d is not None:
+        for tag, name in (("hung|cordon=True", "CellCordon"), ("hung|cordon=False", "CellOpen")):
+            pi = d["cells"][tag]["Pi"]
+            for lab, x in zip("ABK", pi):
+                M(name + lab, x)
+            M(name + "Total", sum(pi))
+        for delta, name in (("0.8", "Low"), ("0.95", "Mid"), ("0.995", "High")):
+            xs = d["xs"]
+            M(f"Line{name}Small", d["line"][f"{delta}|{xs[0]}"]["Pi"][2])
+            M(f"Line{name}Large", d["line"][f"{delta}|{xs[-1]}"]["Pi"][2])
+            M(f"Line{name}Kappa", d["line"][f"{delta}|{xs[0]}"]["Pi"][2] / xs[0], 0)
+        eps.append(d.get("max_eps", 0.0))
+    d = load("voting")
+    if d is not None:
+        ally = d["scenarios"]["ally"]
+        M("VoteSigma", d["sigma"]); M("VoteTol", d["tol"], 0)
+        M("VotePeak", max(r["gain_A_to_K"] for r in ally["tau=0.05"]), 1)
+        eq = [r for r in ally["equilibrium"] if r["tau"] == 0.05]
+        coord = [r for r in eq if r["vote_K_high"] > r["sincere_K"] + 0.002]
+        uniq = [r for r in eq if r["vote_K_low"] > r["sincere_K"] + 0.002]
+        M("VoteCoordLo", 100 * min(r["sincere_K"] for r in coord), 1)
+        M("VoteUniqueLo", 100 * min(r["sincere_K"] for r in uniq), 1)
+        M("VoteTarget", 100 * max(r["vote_K_high"] for r in coord), 1)
+        eps += [sc["eps"] for sc in d["scenarios"].values()]
+    d = load("chambers")
+    if d is not None:
+        for ch, name in (("NZ 2017", "NZseventeen"), ("NZ 1996", "NZninetysix"),
+                         ("46/44/10", "Whole"), ("46/44/5/5", "Split"), ("49/49/2", "Triad")):
+            for cordon, cn in ((True, ""), (False, "Open")):
+                c = d[f"{ch}|cordon={cordon}|beta=1.0"]
+                for i, lab in enumerate(c["labels"]):
+                    key = name + cn + "".join(w for w in lab.replace("1", "one").replace("2", "two").split())
+                    M(key + "Pi", c["Pi"]["mean"][i])
+                    M(key + "Kappa", c["Pi"]["mean"][i] / c["votes"][i], 1)
+                    M(key + "Gov", c["in_gov"]["mean"][i])
+                    M(key + "Floor", c["Pi_floor"]["mean"][i])
+                M(name + cn + "Total", sum(c["Pi"]["mean"]))
+                M(name + cn + "Regret", c["regret"]["mean"], 3)
+                M(name + cn + "RegretFloor", c["regret_floor"]["mean"], 3)
+                M(name + cn + "RegretRD", c["regret_rd"]["mean"], 3)
+        out.append(f"\\newcommand{{\\numChamberN}}{{{next(iter(d.values()))['n']}}}")
+        out.append(f"\\newcommand{{\\numChamberDeadlocks}}{{{sum(c['n_deadlock'] for c in d.values())}}}")
+        out.append(f"\\newcommand{{\\numChamberUnconverged}}{{{sum(c['n_unconverged'] for c in d.values())}}}")
+        out.append(f"\\newcommand{{\\numChamberSolves}}{{{sum(c['n'] for c in d.values())}}}")
+        eps += [c["max_eps"] for c in d.values()]
+    d = load("thresholds")
+    if d is not None:
+        for tau, name in (("0.0", "Zero"), ("0.05", "Five"), ("0.1", "Ten")):
+            r = d["rows"][tau]
+            M(f"Thr{name}Hung", r["hung"]["mean"]); M(f"Thr{name}Wasted", 100 * r["wasted"]["mean"], 1)
+            M(f"Thr{name}ZeroPower", 100 * r["zero_power"]["mean"], 1)
+            M(f"Thr{name}SmallKappa", r["small_kappa"]["mean"], 1)
+            M(f"Thr{name}KappaMax", r["kappa_max"]["mean"], 1)
+            M(f"Thr{name}PD", r["PD"]["mean"]); M(f"Thr{name}Regret", r["regret"]["mean"], 3)
+            M(f"Thr{name}Total", r["total_power"]["mean"])
+        out.append(f"\\newcommand{{\\numThrN}}{{{d['n_solves'] // len(d['taus'])}}}")
+        out.append(f"\\newcommand{{\\numThrUnconverged}}{{{d['n_unconverged']}}}")
+        out.append(f"\\newcommand{{\\numThrSolves}}{{{d['n_solves']}}}")
+        eps.append(d.get("max_eps", 0.0))
+    mx = max(eps) if eps else 0.0
+    mant, expo = f"{mx:.1e}".split("e")
+    out.append(f"\\newcommand{{\\numMaxEps}}{{{mant}\\times10^{{{int(expo)}}}}}")
+    GEN.mkdir(parents=True, exist_ok=True)
+    (GEN / "numbers.tex").write_text("% generated by code/experiments/figures.py; do not edit\n"
+                                     + "\n".join(out) + "\n")
+    print("wrote paper/generated/numbers.tex")
+
+
 if __name__ == "__main__":
-    for f in (canonical, phase, patience, simplex, chambers, thresholds, voting):
+    for f in (canonical, phase, patience, simplex, chambers, thresholds, voting, numbers):
         f()

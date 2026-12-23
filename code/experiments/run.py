@@ -32,6 +32,9 @@ RESULTS = ROOT / "results"
 
 # --- plumbing -----------------------------------------------------------------
 
+EPS_OK = 1e-3      # solves with larger exploitability are counted and left out of averages
+
+
 def _cached(name: str, key: dict, fn):
     d = RESULTS / "cache" / name
     d.mkdir(parents=True, exist_ok=True)
@@ -68,9 +71,27 @@ def _map(name: str, fn_name: str, keys, workers: int):
     return out
 
 
+def _source() -> dict:
+    """The commit this tree was synced from, as vm-run records it; 'unknown' elsewhere."""
+    f = ROOT / ".vm-run-source"
+    if not f.exists():
+        return {"commit": "unknown", "uncommitted_files": "unknown"}
+    kv = dict(t.split("=", 1) for t in f.read_text().split() if "=" in t)
+    return {k: kv.get(k, "unknown") for k in ("branch", "commit", "uncommitted_files")}
+
+
+def _stamp(name: str) -> None:
+    """Record, per experiment, the commit that produced results/NAME.json."""
+    f = RESULTS / "provenance.json"
+    d = json.loads(f.read_text()) if f.exists() else {}
+    d[name] = {**_source(), "written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    f.write_text(json.dumps(d, indent=1, sort_keys=True))
+
+
 def _save(name: str, payload) -> None:
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"{name}.json").write_text(json.dumps(payload, indent=1))
+    _stamp(name)
     print(f"wrote results/{name}.json")
 
 
@@ -251,14 +272,16 @@ def chambers(workers: int = 1, n: int = 80, J: int = 8) -> None:
         ch = CHAMBERS[tag.split("|")[0]]
         s = np.array(ch["seats"], float) / sum(ch["seats"])
         G = simple_game(s)
-        ok = [u for u in us if not u["deadlock"]]
+        ok = [u for u in us if not u["deadlock"] and u["eps"] <= EPS_OK]
         def stat(field):
             a = np.array([u[field] for u in ok], float)
             return {"mean": _lst(a.mean(axis=0)), "se": _lst(a.std(axis=0) / np.sqrt(len(a)))}
         summary[tag] = {
             "labels": ch["labels"], "seats": _lst(s), "votes": _lst(np.array(ch["votes"]) / 100),
             "banzhaf": _lst(banzhaf(G, len(s))), "n": len(us), "n_formed": len(ok),
-            "max_eps": float(max(u["eps"] for u in us)),
+            "max_eps": float(max(u["eps"] for u in ok)),
+            "n_unconverged": int(sum(u["eps"] > EPS_OK for u in us)),
+            "n_deadlock": int(sum(u["deadlock"] for u in us)),
             **{f: stat(f) for f in ("Pi", "S", "Luck", "in_gov", "Pi_floor", "regret",
                                     "regret_floor", "regret_rd")},
         }
@@ -315,7 +338,9 @@ def simplex(workers: int = 1, n: int = 60, J: int = 8) -> None:
                          "n": len(a)} for t, a in cells.items()},
            "line": {t: {"Pi": _lst(np.mean(a, axis=0)), "se": _lst(np.std(a, axis=0) / np.sqrt(len(a))),
                         "n": len(a)} for t, a in line.items()},
-           "xs": xs}
+           "xs": xs, "n_units": len(units),
+           "deadlocks": int(sum(u["deadlock"] for u in units)),
+           "max_eps": float(max(u["eps"] for u in units))}
     _save("simplex", out)
 
 
@@ -364,7 +389,7 @@ def thresholds(workers: int = 1, n: int = 200, J: int = 8) -> None:
                                "total_power", "small_kappa")}
         for u in units:
             r = u["rows"][str(tau)]
-            if r["deadlock"]:
+            if r["deadlock"] or r["eps"] > EPS_OK:
                 continue
             v, Pi = np.array(u["v"]), np.array(r["Pi"])
             acc["PD"].append(0.5 * np.abs(Pi - v).sum())
@@ -379,6 +404,11 @@ def thresholds(workers: int = 1, n: int = 200, J: int = 8) -> None:
         out["rows"][str(tau)] = {k: {"mean": float(np.nanmean(a)), "se": float(np.nanstd(a) / np.sqrt(len(a)))}
                                  for k, a in acc.items()}
         out["rows"][str(tau)]["n"] = len(acc["PD"])
+    alleps = [r["eps"] for u in units for r in u["rows"].values()]
+    out["max_eps"] = float(max(e for e in alleps if e <= EPS_OK))
+    out["n_unconverged"] = int(sum(e > EPS_OK for e in alleps))
+    out["n_solves"] = len(alleps)
+    out["deadlocks"] = int(sum(r["deadlock"] for u in units for r in u["rows"].values()))
     _save("thresholds", out)
 
 
@@ -394,7 +424,8 @@ def _softmax_draws(vbar: np.ndarray, eps: np.ndarray, sigma: float) -> np.ndarra
 def _voting_outcomes(kind: str, J: int = 12, b: float = 0.3, beta: float = 1.0):
     """Loss of each voter type in each cell of the three-party chamber.
 
-    ``ally``:  A, B and a small party K that will govern with A only.
+    ``ally``:  A, B and a small party K that will govern with A only. Intended shares
+               are set by the lead of the bloc A + K over B, so A alone trails B.
     ``pivot``: A, B and a small party K that will govern with either.
     In both, K dissents from A and B together on a block of consensus issues.
     """
@@ -438,17 +469,20 @@ def voting(workers: int = 1) -> None:
     """
     rng = np.random.default_rng(0)
     eps = rng.standard_normal((200_000, 3))
-    sigma, eta = 0.06, 2e-3
-    out = {"sigma": sigma, "scenarios": {}}
+    sigma, eta, tol = 0.06, 2e-3, 1.0
+    out = {"sigma": sigma, "tol": tol, "scenarios": {}}
     for kind in ("ally", "pivot"):
         g, L = _voting_outcomes(kind)
         sc = {"loss_cells": {k: _lst(v) for k, v in L.items() if k != "eps"}, "eps": L["eps"]}
         for tau in (0.0, 0.05):
             rows = []
             for xK in np.linspace(0.01, 0.12, 45):
-                for lead in (0.0, 0.03):       # A's lead over B among the rest
-                    rest = 1.0 - xK
-                    vbar = np.array([rest / 2 + lead / 2, rest / 2 - lead / 2, xK])
+                for lead in (0.0, 0.02):
+                    if kind == "ally":     # lead of the bloc A + K over B
+                        vbar = np.array([(1 + lead) / 2 - xK, (1 - lead) / 2, xK])
+                    else:                  # lead of A over B
+                        rest = 1.0 - xK
+                        vbar = np.array([rest / 2 + lead / 2, rest / 2 - lead / 2, xK])
                     base, cells = _expected_loss(kind, L, vbar, eps, sigma, tau)
                     gains = {}
                     for src, name in ((0, "A"), (1, "B")):
@@ -462,26 +496,26 @@ def voting(workers: int = 1) -> None:
         eq = []
         for tau in (0.0, 0.05):
             for sK in np.linspace(0.01, 0.09, 33):
+                sA = 0.51 - sK if kind == "ally" else (1 - sK) / 2 + 0.015
+
                 def gain(x):
-                    sA = (1 - sK) / 2 + 0.015
                     vbar = np.array([sA * (1 - x), 1 - sK - sA, sK + sA * x])
                     base, _ = _expected_loss(kind, L, vbar, eps, sigma, tau)
                     d = np.array([-eta, 0.0, eta])
                     moved, _ = _expected_loss(kind, L, vbar + d, eps, sigma, tau)
                     return -(moved[0] - base[0]) / eta
-                if gain(0.0) <= 0:
-                    x_star = 0.0
-                elif gain(0.3) > 0:
-                    x_star = 0.3
-                else:
-                    lo, hi = 0.0, 0.3
-                    for _ in range(40):
-                        mid = 0.5 * (lo + hi)
-                        lo, hi = (mid, hi) if gain(mid) > 0 else (lo, mid)
-                    x_star = 0.5 * (lo + hi)
-                sA = (1 - sK) / 2 + 0.015
-                eq.append({"tau": tau, "sincere_K": float(sK), "lend": float(x_star),
-                           "vote_K": float(sK + sA * x_star)})
+                # A supporter lends while the marginal gain exceeds ``tol``. Lending can be
+                # self-confirming (a lent vote is wasted unless enough others lend), so we
+                # record the smallest and the largest stable level.
+                xs = np.linspace(0.0, 0.3, 61)
+                gs = np.array([gain(x) for x in xs])
+                above = gs > tol
+                down = [i for i in range(1, len(xs)) if above[i - 1] and not above[i]]
+                x_low = 0.0 if not above[0] else float(xs[down[0]] if down else xs[-1])
+                x_high = float(xs[down[-1]]) if down else (float(xs[-1]) if above.any() else 0.0)
+                eq.append({"tau": tau, "sincere_K": float(sK), "lend_low": x_low,
+                           "lend_high": x_high, "vote_K_low": float(sK + sA * x_low),
+                           "vote_K_high": float(sK + sA * x_high)})
         sc["equilibrium"] = eq
         out["scenarios"][kind] = sc
     _save("voting", out)

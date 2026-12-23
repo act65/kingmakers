@@ -1,161 +1,92 @@
-% ============================================================
-\section{What is power?}\label{sec:power}
-% ============================================================
+\section{Power}\label{sec:power}
 
-This is the crux, and the reason the phenomenon has resisted a clean statement. The sentence ``the small party has disproportionate power'' needs a referent for \emph{power} that is (a)~about policy, (b)~comparable across parties of different sizes, and (c)~normalisable per vote.
+The sentence ``the small party has disproportionate power'' needs a meaning for \emph{power}. We want the party's ability to get the policies it wants implemented. Two familiar candidates fall short of that.
 
-% ------------------------------------------------------------
-\subsection{Three candidate definitions}\label{sec:three-defs}
-% ------------------------------------------------------------
+A \emph{power index} (Shapley--Shubik, Banzhaf) counts how often a party is critical to a winning coalition. It is computed from the seats alone, so it cannot say what policy results, and it treats a pivot with one willing partner like a pivot with two.
 
-\paragraph{(P1) Pivotality.} $\phi_p$ = a power index of $G_s$: Shapley--Shubik (probability of being the pivot in a random order), Banzhaf (probability of being critical under random coalitions), Deegan--Packel, Holler's public good index, Johnston. \emph{Virtue}: canonical, computable from seats alone. \emph{Defect}: entirely combinatorial---it does not know where the parties stand, so it cannot distinguish a centrist pivot from an extremist pivot, and it cannot say what policy comes out. It is also, as \cref{sec:quantisation} shows, the source of the impossibility: it throws away the weights.
+A \emph{proximity} measure asks how close the outcome is to the party's platform, or what weight the platform receives when the outcome is written as an average of platforms. \citet{barry1980} named the problem with it: a party can find the outcome close to what it wants without having had any hand in bringing it about. That party is lucky, not powerful.
 
-\paragraph{(P2) Effectivity / empowerment.} $\alpha$-effectivity: $E(S)$ is the family of sets $B\subseteq\Xcal$ such that $S$ can force $y\in B$ regardless of $\Pcal\setminus S$ \citep{moulin1982}. The empowerment variant \citep[agenda~\S1]{agenda} takes $\mathrm{power}(S)$ to be the channel capacity between $S$'s actions and the outcome. \emph{Virtue}: outcome-referring, coalition-native, connects to the rest of this research programme. \emph{Defect}: set-valued, hard to normalise per vote, and for a majority protocol every winning coalition is $\alpha$-effective for everything, which collapses the distinctions we care about.
+\subsection{Power as counterfactual responsiveness}
 
-\paragraph{(P3) Barycentric weight.} $\phi$ is defined by $\ystar = Z\phi$, $\phi\in\Simp{m-1}$. \emph{Virtue}: it is a vector in the same simplex as $v$, so $\phi$ versus $v$ is an apples-to-apples comparison and $\kappa=\phi/v$ is meaningful; it is policy-referring; it is what enters welfare (\cref{sec:distortion}) exactly. \emph{Defect}: it needs \cref{ass:hull} and affine independence, and it conflates ``was in the room'' with ``got its way''.
+Power is the ability to make a difference. We therefore ask what would have happened had the party wanted something else.
 
-We adopt (P3) as the primitive and relate it to (P1) in \cref{sec:relate-index} and to (P2) in \cref{sec:discussion}.
-
-% ------------------------------------------------------------
-\subsection{Power as barycentric weight}\label{sec:barycentric}
-% ------------------------------------------------------------
-
-\begin{remark}[This definition has five prior homes]\label{rem:priorhomes}
-The equation ``outcome $=$ convex combination of platforms, coefficients on the
-simplex, coefficients called power'' is not new, and the paper's contribution has to
-be stated accordingly.
-\begin{itemize}[nosep]
-  \item \citet{owenshapley1989} define the \emph{center of power}
-  $P^\star=\sum_i\phi_i P_i$ and prove it coincides with the strong point; the
-  proof \emph{is} the barycentric identity. The arrow runs the other way from ours:
-  they compute $\phi$ from the geometry of pivotality and derive where outcomes
-  land, we observe $\ystar$ from a protocol and define $\phi$ as its coordinates.
-  \item \citet{napel2006} take power to \emph{be} $\partial\ystar/\partial z_p$,
-  and their weights sum to one. \Cref{prop:sensitivity} shows this is the same
-  object as ours for every protocol here.
-  \item The EU \emph{compromise model} \citep{vandenbos1991,achen2006,dijkstra2008}
-  writes the outcome as a capability-weighted average of positions, with capabilities
-  supplied by Shapley--Shubik.
-  \item In DeGroot--Friedkin opinion dynamics \citep{degroot1974,jia2015} the
-  consensus is $\sum_i c_i y_i(0)$ and the $c_i$ \emph{are} called social power.
-  \item Under quadratic loss the maximiser of $\sum_p\lambda_p u_p(y)$ is exactly
-  $\sum_p \lambda_p z_p$, so $\phi$ is a vector of Pareto weights, and the
-  inverse-optimum literature \citep{ahmad1984,jacobs2017} already recovers such
-  weights from observed policy.
-\end{itemize}
-\Citet{albarello2024} has moreover \emph{estimated} this model on 107 European
-coalition governments, including the comparison with seat shares that we call
-$\kappa$. What is ours is narrower and should be claimed as such: the derivation of
-$\phi$ from a specified government-formation protocol rather than from regression or
-assumed capabilities, the affine-independence uniqueness condition, the per-issue
-construction of \cref{def:issuepower} that removes both, and $\PD$ as a new instance
-of the disproportionality genre surveyed by \citet{karpov2008}. \Citet{felsenthal2005}
-is twenty-two pages on what happens to authors who do not check this.
-\end{remark}
-
-\begin{definition}[Power]\label{def:power}
-Under \cref{ass:hull} and affine independence of $\{z_p\}$, define the \emph{power vector} $\phi(v)\in\Simp{m-1}$ as the unique solution of
+\begin{definition}[Responsiveness, power, success, luck]\label{def:power}
+Fix a mechanism $M$, seats $s$ and a preference profile $(z,\lambda)$. For party $p$ and issue $j$ let $\ybar_j^{\,1}$ and $\ybar_j^{\,0}$ be the expected outcome on issue $j$ when $z_{pj}$ is set to $1$ and to $0$, everything else unchanged. The \emph{responsiveness} of issue $j$ to party $p$ is
 \[
-  \ystar(v) \;=\; Z\,\phi(v), \qquad \textstyle\sum_p \phi_p = 1,\;\phi_p\ge 0 .
+  r_{pj} \;=\; \ybar_j^{\,1}-\ybar_j^{\,0}\;\in[-1,1].
 \]
+The party's \emph{success} on $j$ is $\sigma_{pj}=1-\lvert\ybar_j-z_{pj}\rvert$, the extent to which it gets its way (a probability when the outcome on $j$ is $0$ or $1$). Its \emph{luck} on $j$ is the success it would still have had if it had wanted the opposite, that is, $\ybar_j^{\,0}$ if $z_{pj}=1$ and $1-\ybar_j^{\,1}$ if $z_{pj}=0$. Weighting by the party's own salience,
+\[
+  \Pi_p=\sum_j\lambda_{pj}\,r_{pj},\qquad
+  S_p=\sum_j\lambda_{pj}\,\sigma_{pj}=1-\E[L_p(y)],\qquad
+  \Luck_p=\sum_j\lambda_{pj}\,\mathrm{luck}_{pj}.
+\]
+$\Pi_p$ is the party's \emph{power}: the share of its own agenda that follows its wishes.
 \end{definition}
 
-Three immediate readings. $\phi_p=0$ means $p$'s platform contributes nothing to policy---the definition of being in opposition, and note it applies to a party that sits \emph{in} a cabinet but wins nothing. $\phi_p=1$ means $p$ dictates. And $\phi$ is the object the protocol actually determines: everything below is a statement about $\phi$ versus $v$.
+This is the definition of \citet{napel2004}, who take a player's power to be the sensitivity of the equilibrium outcome to that player's preferences and note that in a discrete policy space the derivative becomes a difference. What we add is the issue-bundle form, the weighting by own salience, and its use on government formation. \Citet{braham2005} object that power is a property of the rules and should not refer to the player's own preferences. The definition respects the substance of that objection: $r_{pj}$ compares two hypothetical preferences of $p$ and is the same whichever one $p$ actually holds, so it measures what the rules and the other parties let $p$ do. Only the weights $\lambda_{pj}$ are $p$'s own, and they say which issues to count.
 
-\begin{proposition}[$\phi$ is a sensitivity, not a proximity]\label{prop:sensitivity}
-Suppose $\ystar(Z) = Z\phi$ with $\phi$ locally independent of $Z$. Then
-\[
-  \frac{\partial \ystar}{\partial z_p} \;=\; \phi_p\,I,
-  \qquad\text{and}\qquad
-  \sum_p \frac{\partial \ystar}{\partial z_p} \;=\; I .
-\]
-All six protocols of \cref{sec:protocols} satisfy the hypothesis away from the
-finitely many surfaces on which the selected coalition or the median party changes.
+Responsiveness can be negative. Then wanting an outcome makes it less likely, which happens when changing position costs a party its place in the government.
+
+\begin{proposition}[Success is power plus luck]\label{prop:barry}
+For every party and issue, $\sigma_{pj}=r_{pj}+\mathrm{luck}_{pj}$, and so $S_p=\Pi_p+\Luck_p$.
 \end{proposition}
 
 \begin{proof}
-Differentiating $\ystar=\sum_q \phi_q z_q$ in $z_p$ with $\phi$ held fixed gives
-$\phi_p I$ immediately. For the sum, \cref{ass:hull} and $\sum_q\phi_q=1$ make
-$\ystar$ translation-equivariant, $\ystar(Z + c\mathbf 1^\top) = \ystar(Z)+c$;
-differentiating that identity in $c$ at $0$ gives $\sum_p \partial\ystar/\partial
-z_p = I$. For the protocols: $\Gprop$ and $\Grd$ have $\phi=s$, and the index
-protocols $\phi = \phi(G_s)$, none of which mentions $Z$; $\Gmed$ has $\phi =
-e_{p^\star}$ with $p^\star$ locally constant; $\Garb$ has $\phi = e_K$ by
-\cref{thm:arbiter}; and $\Gnb$ has $\phi = \theta$ fixed once the coalition is
-selected. Verified numerically for all six in
-\texttt{test\_phi\_is\_the\_platform\_sensitivity}.
+If $z_{pj}=1$ then $\ybar_j=\ybar_j^{\,1}$, so $\sigma_{pj}=\ybar_j^{\,1}=(\ybar_j^{\,1}-\ybar_j^{\,0})+\ybar_j^{\,0}$. If $z_{pj}=0$ then $\ybar_j=\ybar_j^{\,0}$ and $\sigma_{pj}=1-\ybar_j^{\,0}=(\ybar_j^{\,1}-\ybar_j^{\,0})+(1-\ybar_j^{\,1})$.
 \end{proof}
 
-\begin{remark}[Why this matters: the luck objection]\label{rem:luck}
-\Citet{barry1980} asks whether it is better to be powerful or lucky, and
-\citet{widgren2002} press the point against exactly this construction: a party may
-sit near the outcome without any capacity to have moved it. \Citet{braham2005} go
-further, arguing that no index referencing $i$'s own preferences measures $i$'s
-power. A coefficient extracted from a single realised $\ystar$ is a decomposition,
-and the objection would be fatal.
+This is Barry's equation, \emph{success $=$ luck $+$ decisiveness}. In the voting-power literature it holds for a voter's ballot under a fixed rule \citep{laruelle2005,vandenbrink2012}. Here it holds for a party's preferences in the equilibrium of a bargaining game, and the three quantities are computed by solving the game again with one position changed.
 
-\Cref{prop:sensitivity} answers it. Our $\phi$ is not a proximity measure that
-happens to be normalised; it is a derivative, and a derivative cannot be luck. Where
-the hypothesis fails---a protocol whose weights themselves depend on the
-platforms---the objection returns with full force, and we do not have such a
-protocol. Note that \cref{prop:influence} already computes a derivative, but with
-respect to \emph{vote transfers}; \cref{prop:sensitivity} is the platform
-derivative, and it is the one the objection demands.
-\end{remark}
+\subsection{Benchmarks}
 
-\begin{definition}[Power-proportionality]\label{def:powerprop}
-$\Gamma$ is \emph{power-proportional} if $\phi(v) = v$ for all $v$; equivalently $\ystar(v) = Zv$ for all $v$.
-\end{definition}
-
-$\Gprop$ is power-proportional by construction (under $\mathsf{A}=\mathrm{id}$). $\Grd$ is power-proportional \emph{in expectation}. Every majoritarian protocol fails it (\cref{thm:trilemma}).
-
-% ------------------------------------------------------------
-\subsection{Influence per vote, and the decomposition}\label{sec:relate-index}
-% ------------------------------------------------------------
-
-Power-proportionality is a statement about the \emph{level} of $\phi$. The voter-facing question is marginal: \emph{what does one more vote for $p$ buy?}
-
-\begin{definition}[Influence per vote]\label{def:influence}
-The \emph{compensated influence} of party $p$ at $v$ is
-\[
-  I_p(v) \;:=\; \Big\lVert \frac{\partial}{\partial\eta}\Big|_{\eta=0^+} \ystar\big(v + \eta(e_p - \textstyle\sum_{q\ne p}\tfrac{v_q}{1-v_p}e_q)\big) \Big\rVert,
-\]
-the norm of the policy displacement caused by transferring an infinitesimal mass $\eta$ to $p$, drawn proportionally from the other parties.
-\end{definition}
-
-\begin{proposition}[Influence decomposition]\label{prop:influence}
-Suppose the protocol is \emph{locally weighted-proportional at $v$}: there are constants $\kappa_1,\dots,\kappa_m>0$ with
-\[
-  \phi_r(v') = \frac{\kappa_r v'_r}{\sum_t \kappa_t v'_t}\qquad\text{for all } v' \text{ near } v .
-\]
-Then
-\[
-  \boxed{\;I_p(v) \;=\; \kappa_p\,\big\lVert z_p - \ystar(v)\big\rVert\;}
-\]
---- \emph{power per vote} times \emph{platform distinctiveness}.
+\begin{proposition}[Three benchmarks]\label{prop:benchmarks}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item If the outcome never depends on $p$'s positions then $\Pi_p=0$ and $S_p=\Luck_p$. If the outcome is always $z_p$ then $\Pi_p=S_p=1$.
+  \item Under random dictatorship $r_{pj}=s_p$ for every issue, so $\Pi_p=s_p$.
+  \item Under floor voting $r_{pj}=1$ if $p$ is pivotal on issue $j$, meaning that the other parties with position $1$ on $j$ do not hold a majority of the seats and do hold one together with $p$; otherwise $r_{pj}=0$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Normalise $\sum_t\kappa_t v_t = 1$ at $v$ (possible by rescaling all $\kappa$; $\phi$ is unchanged). Transferring mass $\eta$ to $p$ from the others proportionally gives $v'_p = v_p+\eta$ and $v'_q = v_q(1-\tfrac{\eta}{1-v_p})$. Differentiating the numerator and denominator of $\phi_r$ at $\eta=0$:
-\[
-  \frac{d}{d\eta}\Big(\sum_t \kappa_t v'_t\Big)\Big|_0 = \kappa_p - \frac{1}{1-v_p}\sum_{q\ne p}\kappa_q v_q = \kappa_p - \frac{1-\kappa_p v_p}{1-v_p},
-\]
-using $\sum_t \kappa_t v_t = 1$. Call this $\lambda$; note $\lambda = \frac{\kappa_p - 1}{1-v_p}$ after simplification. Then
-\[
-  \frac{d\phi_r}{d\eta}\Big|_0 = \kappa_r\frac{dv'_r}{d\eta}\Big|_0 - \phi_r\lambda
-  = \begin{cases}\kappa_p - \phi_p\lambda, & r=p,\\[2pt] -\dfrac{\kappa_r v_r}{1-v_p} - \phi_r\lambda, & r\ne p,\end{cases}
-\]
-and since $\kappa_r v_r = \phi_r$,
-\[
-  \frac{d \ystar}{d\eta}\Big|_0 = Z\frac{d\phi}{d\eta}\Big|_0 = \kappa_p z_p - \frac{1}{1-v_p}\sum_{r\ne p}\phi_r z_r - \lambda\, \ystar .
-\]
-Write $\sum_{r\ne p}\phi_r z_r = \ystar - \phi_p z_p$ and substitute $\lambda = \frac{\kappa_p-1}{1-v_p}$:
-\[
-  \frac{d\ystar}{d\eta}\Big|_0 = \kappa_p z_p + \frac{\phi_p z_p - \ystar}{1-v_p} - \frac{\kappa_p-1}{1-v_p}\ystar
-  = \kappa_p z_p\Big(1 + \frac{v_p}{1-v_p}\Big) - \ystar\frac{\kappa_p}{1-v_p}
-  = \frac{\kappa_p}{1-v_p}\,(z_p - \ystar).
-\]
-Taking norms gives $I_p = \frac{\kappa_p}{1-v_p}\lVert z_p - \ystar\rVert$. For $v_p$ small---the kingmaker regime---the factor $(1-v_p)^{-1}\to1$ and the boxed form holds; we absorb it into $\kappa_p$ throughout, writing $\tilde\kappa_p = \kappa_p/(1-v_p)$ where the distinction matters.
+(a) is immediate from \cref{def:power}. (b) $\ybar_j=\sum_qs_qz_{qj}$, which changes by $s_p$ when $z_{pj}$ goes from $0$ to $1$. (c) The outcome on $j$ is $1$ exactly when the parties with position $1$ hold more than half the seats, and changing $z_{pj}$ from $0$ to $1$ changes the outcome exactly when it gives that side a majority it lacked.
 \end{proof}
 
-\Cref{prop:influence} is the reason (P1) alone is not enough. Two parties with identical Banzhaf index have identical $\kappa$ but very different $I$ if one sits at the centre ($z_p \approx \ystar$, influence $\approx 0$) and one at the fringe. It also predicts that \emph{the parties which extract the most visible policy concessions are pivots with distinctive platforms}---religious parties in Israel, not centrist liberals---while centrist pivots extract office instead. That is a testable claim (\cref{sec:experiments}).
+Part (b) gives the scale. A unit of vote share is a fraction $1/v_p$ of party $p$'s vote, so we define \emph{power per vote} as
+\[
+  \kappa_p \;=\; \Pi_p/v_p ,
+\]
+and random dictatorship with proportional seats has $\kappa_p=1$ for every party. A party with $\kappa_p=10$ controls ten times the share of its agenda that its votes would buy under the proportional benchmark.
+
+\begin{remark}[Power is not conserved]\label{rem:conservation}
+Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issues, each can be given everything it cares about and both have power $1$; log-rolling creates power. In the other direction, when an issue is settled by a consensus of several parties no one of them is decisive and total responsiveness on that issue is $0$. Power is conserved in one familiar setting. If policy is a point of $\R^d$, platforms are points $z_p\in\R^d$, and the outcome $y^\star(z_1,\dots,z_m)$ is differentiable and moves with a common translation of all platforms, then differentiating $y^\star(z_1+t,\dots,z_m+t)=y^\star(z)+t$ in $t$ gives $\sum_p\partial y^\star/\partial z_p=I$. The weights in a weighted-average model of coalition policy \citep{albarello2024} are these derivatives, and they sum to one for that reason. With issues that can be traded the sum is a result, not an identity, and \cref{sec:experiments} reports it.
+\end{remark}
+
+\subsection{What the measures say about the same parliament}\label{sec:canonical}
+
+\Cref{tab:canonical} applies each measure to a three-party chamber with seats $49/49/2$, under different assumptions about who will govern with whom and how much blame attaches to concessions. The bargaining columns use the game of \cref{sec:bargaining}; the preference profile and parameters are in \cref{app:details}.
+
+\begin{table}[t]
+\centering\small
+\input{generated/canonical}
+\caption{Measures of power on one chamber. $A$ and $B$ are blocs that disagree on every issue except where noted, and $K$ sides with each on half of them. Banzhaf sees only seats and cannot tell the first five cases apart. Success is the share of its agenda a party obtains; power is the part of that which depends on what the party wants. Under random dictatorship power equals the seat share.}
+\label{tab:canonical}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/power-luck}
+\caption{Success split into power (solid) and luck (pale) for five of the cases in \cref{tab:canonical}. In the first panel the two blocs obtain almost half of what they want and control almost none of it.}
+\label{fig:powerluck}
+\end{figure}
+
+Four readings.
+
+\emph{The blocs are lucky.} With a cordon between the blocs and no blame, each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
+
+\emph{Competition is what the pivot's power is made of.} If the pivot can govern with only one of the blocs, its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case. Its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference to the outcome.
+
+\emph{A majority party is all power and everyone else all luck,} as it should be.
+
+\emph{Bundling matters.} Under floor voting a pivot that sides with each bloc on half the issues is decisive on all of them. When the pivot's main demands are opposed by both blocs (the niche case), floor voting gives it power $\numCanonPiKnicheFloor$ and bargaining gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.

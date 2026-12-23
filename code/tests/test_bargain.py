@@ -207,3 +207,15 @@ class TestPower:
         g1 = triad.make(J=12, c=0.5, k=0.8, b=0.3, beta=0.0, delta=0.999)
         sol = solve(g1)
         assert regret(g1, sol.y_mean) > 0.4               # ~ c * (0.98 - 0.02 * k/c)
+
+    def test_pivot_power_includes_the_choice_of_partner(self):
+        """Reversing a contested position tips which bloc the pivot governs with, so its
+        power exceeds its extraction share e = 2 l*: the solver gives about (1 + e) / 2.
+        Supported by computation, not proved (Remark on partner choice)."""
+        b, beta = 0.3, 2.0
+        g = triad.make(J=20, c=0.0, b=b, beta=beta, delta=0.995)
+        e = 2 * triad.limit_concession(b, beta)
+        rep = power(g)
+        assert rep.Pi[K] > e + 0.1
+        assert rep.Pi[K] == pytest.approx((1 + e) / 2, abs=0.03)
+        assert rep.S[K] == pytest.approx((1 + e) / 2, abs=0.03)       # success, unconditional
