@@ -2,7 +2,7 @@
 
 \subsection{Measures of power on one chamber}
 
-\Cref{tab:canonical} applies each measure to the $49/49/2$ chamber of \cref{sec:canonical}. The preference profile and parameters are in \cref{app:details}. A majority party is all power and everyone else all luck, as it should be.
+\Cref{tab:canonical} applies each measure to the $49/49/2$ chamber of \cref{sec:canonical}. The preference profile and parameters are in \cref{app:details}. A majority party is all power and everyone else all luck, as it should be. The row without a cordon repeats the row above it: these blocs disagree on everything and weigh the issues almost alike, so they have nothing to offer each other and a cordon between them forbids nothing (\cref{sec:opposition}).
 
 \begin{table}[ht]
 \centering\small
@@ -27,6 +27,14 @@ In any game with $\Fcal=\{\{A,K\},\{B,K\}\}$ in which the pivot puts positive sa
 
 The proof is in \cref{app:proofs}.
 
+\subsection{How the disagreement is split}
+
+\begin{corollary}[The pivot takes more than half]\label{cor:half}
+With no consensus issues and a status quo that costs every party $\tfrac12$, in every equilibrium of \cref{thm:triad} in which a government forms the pivot wins more than half of the issues on which it disagrees with its partner: $2\lstar>\tfrac12$, and $2\lstar\ge2-\sqrt2\approx0.59$ when $b=0$.
+\end{corollary}
+
+An even split of the disagreement, which is what \citet{albarello2024} cannot reject for coalition partners on average, corresponds to $\beta=2+4b$. At that level of blame the pivot prefers the status quo to governing and no government forms. The proof is in \cref{app:proofs}.
+
 \subsection{Deadlock}
 
 \begin{remark}[Trapped blocs, and deadlock]\label{rem:deadlock}
@@ -39,7 +47,7 @@ In the equilibrium of \cref{thm:triad} a bloc may sign a programme it likes less
 \centering
 \includegraphics[height=4.9cm]{figures/patience}\hfill
 \includegraphics[height=4.9cm]{figures/phase-cut}
-\caption{Left: the pivot's policy loss against impatience, for $b=0.3$, $\beta=2$ and $c=0$, when the pivot holds $2\%$ of the seats. Lines are the closed form of \cref{prop:finite}; dots are the general solver. Recognition in proportion to seats hurts the pivot only while parties are impatient. Right: the pivot's power against blame at $b=0.3$. Dashed lines are its extraction power (\cref{prop:triadpower}) and solid lines add power from the choice of partner (\cref{rem:partner}). Dots are the general solver's mean over four preference profiles with saliences perturbed slightly from uniform.}
+\caption{Left: the pivot's policy loss against impatience, for $b=0.3$, $\beta=2$ and $c=0$, when the pivot holds $2\%$ of the seats. Lines are the closed form of \cref{prop:finite}; dots are the general solver. Recognition in proportion to seats hurts the pivot only while parties are impatient. Right: the pivot's power against blame at $b=0.3$. Dashed lines are its extraction $E_K$ and solid lines its power with the partner chosen in equilibrium (\cref{prop:triadpower}). Dots are the general solver's mean over four preference profiles with saliences perturbed slightly from uniform.}
 \label{fig:patience}
 \end{figure}
 

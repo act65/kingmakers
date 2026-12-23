@@ -1,0 +1,187 @@
+\subsection{The choice of partner}\label{app:tipping}
+
+This subsection gives the exact statement and proof of \cref{prop:partner}, and the consequence for power stated in \cref{prop:triadpower}.
+
+\paragraph{Setting.} Take the triad of \cref{def:triad} with no consensus issues ($c=k=0$) and blame $\beta>0$, with two changes. First, the pivot agrees with $A$ on mass $\tfrac12+\eta$ of the issues and with $B$ on mass $\tfrac12-\eta$, where $0<\eta<\tfrac12$. Second, the recognition probabilities $\rho_K,\rho_A,\rho_B>0$ of the blocs need not be equal, and neither need their status quo losses. As in \cref{def:triad} the blocs are opposed on every issue and every party's salience is uniform over the issues. The pivot disagrees with $A$ on mass $d_A=\tfrac12-\eta$ and with $B$ on mass $d_B=\tfrac12+\eta$. We write $\nu=d_B-d_A=2\eta$ for the asymmetry, call $A$ the \emph{near} bloc and $B$ the \emph{far} bloc, and write $\varepsilon=1-\delta$.
+
+The status quo losses $Q_p=L_p(q)$ all come from the one status quo $q$ of \cref{def:game}. Because the blocs are opposed on every issue and have the same saliences, $\lvert q_j-z_{Aj}\rvert+\lvert q_j-z_{Bj}\rvert=1$ on every issue and so $Q_A+Q_B=1$; the assumption $Q_A=Q_B$ of \cref{def:triad} therefore means $Q_A=Q_B=\tfrac12$. The pivot's loss $Q_K$ is determined by $q$ as well and cannot be chosen separately: for example $Q_A=0$ forces $q=z_A$ and hence $Q_K=d_A$.
+
+Since saliences are uniform, every issue on which the pivot and bloc $X$ disagree has the same salience ratio, and by \cref{lem:knapsack} a deal between them is summarised by the concession $\ell\in[0,d_X]$, the loss of the bloc. The payoffs of the pivot, the governing bloc and the excluded bloc are
+\[
+  u_K^X(\ell)=b-(1+\beta)(d_X-\ell),\qquad u_{\mathrm{in}}(\ell)=b-(1+\beta)\ell,\qquad u_{\mathrm{out}}(\ell)=-(1-\ell).
+\]
+
+Three quantities organise the result. The \emph{second-price concession} is
+\begin{equation}\label{eq:lsp}
+  \ell^{\circ} \;=\; \frac{1+b-(1+\beta)\nu}{2+\beta},
+\end{equation}
+the unique solution of $u_{\mathrm{in}}(\ell^{\circ}+\nu)=u_{\mathrm{out}}(\ell^{\circ})$. If $A$ concedes $\ell^{\circ}$, the pivot is equally well off with $B$ at the concession $\ell^{\circ}+\nu$, since $d_B-(\ell^{\circ}+\nu)=d_A-\ell^{\circ}$, and at that concession $B$ is exactly indifferent between governing and being excluded under $A$'s government. The surpluses over the status quo of a deal between $K$ and $A$ are
+\begin{gather*}
+  \psi_K(\ell)=u_K^A(\ell)+Q_K,\qquad \psi_A(\ell)=u_{\mathrm{in}}(\ell)+Q_A,\\
+  \psi_K(\ell)+\psi_A(\ell)=\Sigma:=2b+Q_K+Q_A-(1+\beta)d_A,
+\end{gather*}
+and we put $\omega(\ell)=\rho_A\psi_K(\ell)-\rho_K\psi_A(\ell)$, which is strictly increasing in $\ell$. Its zero is the \emph{bilateral concession}
+\begin{equation}\label{eq:lN}
+  \ell^{N} \;=\; \frac{1}{1+\beta}\Big(b+Q_A-\frac{\rho_A}{\rho_A+\rho_K}\,\Sigma\Big),
+\end{equation}
+which splits $\Sigma$ in proportion to recognition probabilities and is what $K$ and $A$ would agree on if $B$ did not exist. So $\omega(\ell^{\circ})>0$ if and only if $\ell^{\circ}>\ell^{N}$. We say that the pivot's outside option \emph{binds} if $\omega(\ell^{\circ})>0$ and is \emph{slack} if $\omega(\ell^{\circ})<0$.
+
+\paragraph{Regular equilibria.} Fix a stationary equilibrium in the sense of \cref{sec:bargaining}, with reservation values $w_K,w_A,w_B$. A recognised party takes a best action, where passing is one of the actions and is worth the party's reservation value. A recognised party that is indifferent between proposing and passing may do either, or mix, and a pivot that is indifferent between the blocs may propose to either, or mix. Let $x_X$ be the concession in the pivot's best acceptable offer to bloc $X$, the largest $\ell\le d_X$ with $u_{\mathrm{in}}(\ell)\ge w_X$, and let $\zeta_X$ be the concession in bloc $X$'s best acceptable offer to the pivot, the smallest $\ell\ge0$ with $u_K^X(\ell)\ge w_K$. We call the equilibrium \emph{regular} if
+\begin{enumerate}[nosep,label=(R\arabic*)]
+  \item all four acceptance constraints bind: $u_{\mathrm{in}}(x_X)=w_X$ and $u_K^X(\zeta_X)=w_K$ for $X\in\{A,B\}$, so that no offer is at a corner $x_X=d_X$ or $\zeta_X=0$ with slack;
+  \item $w_K>-Q_K$: the pivot's reservation value is above its status quo payoff.
+\end{enumerate}
+Define the \emph{gain} $\gamma_X=(1+\beta)(x_X-\zeta_X)$ and $\gamma^+=\max\{0,\gamma_A,\gamma_B\}$.
+
+\begin{lemma}[Gains and balance]\label{lem:balance}
+In a stationary equilibrium satisfying \textup{(R1)}:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item $\zeta_B=\zeta_A+\nu$.
+  \item Proposing to $X$ is worth $w_K+\gamma_X$ to the pivot, and bloc $X$'s own proposal is worth $w_X+\gamma_X$ to $X$. Hence the pivot, when recognised, proposes only to blocs with $\gamma_X=\gamma^+$ and passes only if $\gamma^+=0$; bloc $X$ proposes for sure if $\gamma_X>0$, passes for sure if $\gamma_X<0$, and may randomise if $\gamma_X=0$.
+  \item Let $\alpha_X$ be the probability that a recognised pivot proposes to $X$ and $\theta_X$ the probability that a recognised bloc $X$ proposes. Then, with $(X,Y)=(A,B)$ or $(B,A)$,
+  \begin{align}
+    \rho_K \gamma^+ &= \tfrac{\varepsilon}{\delta}\,(w_K+Q_K), \label{eq:balK}\\
+    \rho_K\alpha_Y\big[u_{\mathrm{out}}(x_Y)-w_X\big]+\rho_X\max\{0,\gamma_X\}+\rho_Y\theta_Y\big[u_{\mathrm{out}}(\zeta_Y)-w_X\big] &= \tfrac{\varepsilon}{\delta}\,(w_X+Q_X). \label{eq:balX}
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $u_K^A(\zeta_A)=w_K=u_K^B(\zeta_B)$ gives $d_A-\zeta_A=d_B-\zeta_B$.
+
+(ii) $u_K^X(x_X)-w_K=u_K^X(x_X)-u_K^X(\zeta_X)=(1+\beta)(x_X-\zeta_X)$ and $u_{\mathrm{in}}(\zeta_X)-w_X=u_{\mathrm{in}}(\zeta_X)-u_{\mathrm{in}}(x_X)=(1+\beta)(x_X-\zeta_X)$. The rest is the rule that a recognised party takes a best action.
+
+(iii) The definition $w_p=\delta V_p-\varepsilon Q_p$ is equivalent to $V_p-w_p=\tfrac{\varepsilon}{\delta}(w_p+Q_p)$. Compute $V_p-w_p$ event by event. The pivot gets $w_K+\gamma^+$ when it is recognised, exactly $w_K$ when a bloc proposes (the bloc's offer is at the pivot's reservation value), and $w_K$ when a bloc passes. Bloc $X$ gets $w_X$ when the pivot proposes to it (the offer is at its reservation value) or passes, $u_{\mathrm{out}}(x_Y)$ when the pivot proposes to $Y$, $w_X+\max\{0,\gamma_X\}$ when it is itself recognised, $u_{\mathrm{out}}(\zeta_Y)$ when $Y$ proposes, and $w_X$ when $Y$ passes.
+\end{proof}
+
+\begin{proposition}[The pivot chooses the near bloc at a second price]\label{prop:tipping}
+In the setting above, suppose that the second-price concession is interior and that the pivot strictly prefers the resulting government to the status quo:
+\begin{equation}\label{eq:tipassume}
+  0<\ell^{\circ}<d_A \quad\big(\text{equivalently } (1+\beta)\nu<1+b \text{ and } b<\beta\,d_B\big),\qquad \psi_K(\ell^{\circ})>0 .
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Binding outside option.} If $\omega(\ell^{\circ})>0$, then for every $\delta$ close enough to $1$ there is a regular equilibrium of the following form. The pivot proposes to $A$; $A$ proposes to the pivot; $B$, when recognised, proposes to the pivot with probability $\theta\in(0,1)$ and otherwise passes, and is indifferent between the two. As $\delta\to1$ both concessions of $A$ converge to $\ell^{\circ}$, $B$'s to $\ell^{\circ}+\nu$, and
+  \begin{equation}\label{eq:tiptheta}
+    \theta \;=\; \frac{1-\delta}{\delta}\cdot\frac{\omega(\ell^{\circ})+o(1)}{\rho_K\,\rho_B\,\beta\,\nu},
+  \end{equation}
+  so the probability that the government that eventually forms contains $B$, which is $\rho_B\theta/(\rho_K+\rho_A+\rho_B\theta)$, tends to $0$.
+  \item \emph{Slack outside option.} If $\omega(\ell^{\circ})<0$ and $\ell^{N}<d_A$, then for every $\delta$ close enough to $1$ there is a regular equilibrium in which the pivot proposes to $A$, $A$ proposes to the pivot, and $B$ passes. The government contains $A$ with probability $1$, and both concessions converge to $\ell^{N}>\ell^{\circ}$.
+  \item \emph{Uniqueness with the near bloc, and delay.} For $\delta$ close enough to $1$, in every regular equilibrium exactly one bloc $X$ has $\gamma_X>0$. If it is $A$, the equilibrium is the one in \textup{(a)} when $\omega(\ell^{\circ})>0$ and the one in \textup{(b)} when $\omega(\ell^{\circ})<0$ and $\ell^{N}<d_A$; when $\omega(\ell^{\circ})<0$ and $\ell^{N}>d_A$ there is no regular equilibrium with $\gamma_A>0$. So in a regular equilibrium with $\gamma_A>0$ the limiting concession is $\max\{\ell^{\circ},\ell^{N}\}$ and the far bloc governs with probability tending to $0$. In every regular equilibrium, whichever bloc has the positive gain, the excluded bloc passes with probability tending to $1$ when it is recognised. In particular there is no regular equilibrium in which a government forms in the first round with probability $1$.
+  \item \emph{The far bloc.} Let $\ell^{\circ}_B=\big(1+b+(1+\beta)\nu\big)/(2+\beta)$. Regular equilibria in which $\gamma_B>0$ exist along a sequence $\delta\to1$ only if $\ell^{\circ}_B\le\min\{d_B,\ (b+Q_B)/(1+\beta)\}$. If $Q_B=\tfrac12$ this fails, so with $Q_A=Q_B=\tfrac12$ every regular equilibrium, for $\delta$ close enough to $1$, is the one in \textup{(a)} or the one in \textup{(b)}.
+  \item \emph{Small asymmetry.} Let $Q_A=Q_B=\tfrac12$ and $b<\beta/2$, let $Q_K$ be the same for every $\eta$ considered, and suppose the pivot's participation condition of \cref{thm:triad} holds strictly, $b-(1+\beta)(\tfrac12-\lstar)>-Q_K$ with $\lstar=(1+b)/(2+\beta)$. Then there is $\bar\eta>0$ such that for every $\eta\in(0,\bar\eta)$ assumption \eqref{eq:tipassume} and $\omega(\ell^{\circ})>0$ hold. Hence for each such $\eta$ and all $\delta$ close enough to $1$ (how close depends on $\eta$) the unique regular equilibrium is the one in \textup{(a)}: the pivot governs with the near bloc with probability tending to $1$, at a concession tending to
+  \[
+     \ell^{\circ}=\lstar-\frac{2(1+\beta)}{2+\beta}\,\eta \;\xrightarrow[\eta\to0]{}\;\lstar ,
+  \]
+  whereas at $\eta=0$ the equilibrium of \cref{thm:triad} gives each bloc probability $\tfrac12$. Given the participation condition $\psi_K(\ell^{\circ})>0$ in \eqref{eq:tipassume}, which depends on $Q_K$, the condition $(1+\beta)^2\nu<\tfrac\beta2-b$ is sufficient for $\omega(\ell^{\circ})>0$ whatever $\rho$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Throughout, $H$ denotes a constant depending only on $(b,\beta,\rho,Q)$, and all reservation values lie in $[-(2+\beta),b]$ because per-period payoffs do.
+
+\emph{Step 1: both gains cannot be positive.} Suppose a regular equilibrium has $\gamma_A>0$ and $\gamma_B>0$. By \cref{lem:balance}(ii) both blocs propose for sure and the pivot does not pass, and by \cref{eq:balK} $0<\gamma_X\le \gamma^+\le H\varepsilon$ for both $X$. In \cref{eq:balX} for $X=A$ use $u_{\mathrm{out}}(x_B)=u_{\mathrm{out}}(\zeta_B)+\gamma_B/(1+\beta)$ and $w_A=u_{\mathrm{in}}(x_A)=u_{\mathrm{in}}(\zeta_A)-\gamma_A$ to get
+\[
+  (\rho_K\alpha_B+\rho_B)\,\big[u_{\mathrm{out}}(\zeta_B)-u_{\mathrm{in}}(\zeta_A)\big]=O(\varepsilon),
+\]
+and $\rho_K\alpha_B+\rho_B\ge\rho_B$, so $\lvert u_{\mathrm{out}}(\zeta_B)-u_{\mathrm{in}}(\zeta_A)\rvert\le H\varepsilon$. Symmetrically $\lvert u_{\mathrm{out}}(\zeta_A)-u_{\mathrm{in}}(\zeta_B)\rvert\le H\varepsilon$. Subtracting, and using $\zeta_B-\zeta_A=\nu$,
+\[
+  \big[u_{\mathrm{out}}(\zeta_B)-u_{\mathrm{out}}(\zeta_A)\big]+\big[u_{\mathrm{in}}(\zeta_B)-u_{\mathrm{in}}(\zeta_A)\big]=\nu-(1+\beta)\nu=-\beta\nu ,
+\]
+so $\beta\nu\le2H\varepsilon$, which is false once $\varepsilon<\beta\nu/2H$. By (R2) and \cref{eq:balK}, $\gamma^+>0$. So for $\delta$ close to $1$ exactly one gain is positive. Two blocs cannot both be indifferent between governing and being excluded while the pivot is indifferent between them.
+
+\emph{Step 2: $\gamma_A>0\ge \gamma_B$.} By \cref{lem:balance}(ii), $\alpha_A=1$, $\theta_A=1$, and $\theta_B>0$ only if $\gamma_B=0$. \Cref{eq:balK} reads
+\begin{equation}\label{eq:K1}
+  \gamma_A=(1+\beta)(x_A-\zeta_A)=\frac{\varepsilon}{\delta\rho_K}\,\psi_K(\zeta_A),
+\end{equation}
+and \cref{eq:balX} for $A$ and for $B$ read
+\begin{align}
+  \rho_A\gamma_A-\rho_B\theta_B\big[u_{\mathrm{in}}(x_A)-u_{\mathrm{out}}(\zeta_B)\big]&=\tfrac{\varepsilon}{\delta}\,\psi_A(x_A), \label{eq:A1}\\
+  \rho_K\big[u_{\mathrm{out}}(x_A)-w_B\big]+\rho_A\big[u_{\mathrm{out}}(\zeta_A)-w_B\big]&=\tfrac{\varepsilon}{\delta}\,(w_B+Q_B). \label{eq:B1}
+\end{align}
+
+\emph{Case $\theta_B=0$.} \Cref{eq:K1,eq:A1} give $\psi_K(\zeta_A)=\delta\rho_K\gamma_A/\varepsilon$ and $\psi_A(x_A)=\delta\rho_A\gamma_A/\varepsilon$. Since $\psi_K(\zeta_A)+\psi_A(x_A)=\Sigma-\gamma_A$,
+\[
+  \gamma_A=\frac{\varepsilon\,\Sigma}{1-\delta\rho_B},\qquad \psi_K(\zeta_A)=\frac{\delta\rho_K\Sigma}{1-\delta\rho_B},\qquad \psi_A(x_A)=\frac{\delta\rho_A\Sigma}{1-\delta\rho_B},
+\]
+which determines $x_A$ and $\zeta_A$, requires $\Sigma>0$, and gives $x_A,\zeta_A\to\ell^{N}$ by \cref{eq:lN}. By \cref{eq:B1}, $w_B\to u_{\mathrm{out}}(\ell^{N})$, so $x_B=(b-w_B)/(1+\beta)\to(b+1-\ell^{N})/(1+\beta)$ and
+\begin{equation}\label{eq:gainBlim}
+  \gamma_B=(1+\beta)(x_B-\zeta_A-\nu)\;\longrightarrow\;1+b-(1+\beta)\nu-(2+\beta)\ell^{N}=(2+\beta)(\ell^{\circ}-\ell^{N}).
+\end{equation}
+\emph{Necessity.} The equilibrium needs $\gamma_B\le0$, so if $\ell^{\circ}>\ell^{N}$ there is no such equilibrium for $\delta$ close to $1$. Since $x_A\le d_A$ by definition and $x_A\to\ell^{N}$, there is also no such equilibrium for $\delta$ close to $1$ if $\ell^{N}>d_A$.
+
+\emph{Sufficiency (part (b)).} Let $\omega(\ell^{\circ})<0$, that is $\ell^{N}>\ell^{\circ}$, and $\ell^{N}<d_A$. Then $\psi_K(\ell^{N})>\psi_K(\ell^{\circ})>0$, so $\Sigma=\psi_K(\ell^{N})(\rho_A+\rho_K)/\rho_K>0$ and $\gamma_A>0$. Define $x_A,\zeta_A$ by the display, $\zeta_B=\zeta_A+\nu$, the reservation values by $w_K=u_K^A(\zeta_A)$, $w_A=u_{\mathrm{in}}(x_A)$ and $w_B$ by \cref{eq:B1}, and $x_B=(b-w_B)/(1+\beta)$. For $\delta$ close to $1$ we have $0<\ell^{\circ}<\zeta_A<x_A<d_A$, and $0<x_B<\zeta_B<d_B$, because by \cref{eq:gainBlim} $x_B-\zeta_B$ has a negative limit and $\zeta_B\to\ell^{N}+\nu<d_B$. So (R1) holds with these offers, and $w_K>-Q_K$ since $\psi_K(\zeta_A)>0$. By the computation in \cref{lem:balance}(iii), run backwards, the continuation values of the profile in which $K$ proposes $x_A$ to $A$, $A$ proposes $\zeta_A$ and $B$ passes satisfy $w_p=\delta V_p-\varepsilon Q_p$. Optimality: the pivot's two proposals are worth $w_K+\gamma_A$ and $w_K+\gamma_B$ with $\gamma_A>0>\gamma_B$, so it proposes to $A$ and does not pass; $A$'s proposal is worth $w_A+\gamma_A>w_A$; $B$'s best acceptable proposal is worth $w_B+\gamma_B<w_B$, so $B$ passes. Responders accept at their reservation values. This is the equilibrium of (b).
+
+\emph{Case $\theta_B>0$, so $\gamma_B=0$.} Then $x_B=\zeta_B=\zeta_A+\nu$ and $w_B=u_{\mathrm{in}}(\zeta_A+\nu)$, so \cref{eq:K1,eq:B1} are two linear equations in $(x_A,\zeta_A)$ whose coefficients are continuous in $\varepsilon$. At $\varepsilon=0$ they read $x_A=\zeta_A$ and $\rho_K[u_{\mathrm{out}}(x_A)-u_{\mathrm{in}}(\zeta_A+\nu)]+\rho_A[u_{\mathrm{out}}(\zeta_A)-u_{\mathrm{in}}(\zeta_A+\nu)]=0$; the determinant is $(1+\beta)(2+\beta)(\rho_K+\rho_A)\ne0$ and the solution is $x_A=\zeta_A=\ell^{\circ}$ by the definition of $\ell^{\circ}$. So for $\varepsilon$ small there is a unique solution, and $x_A,\zeta_A\to\ell^{\circ}$. Substituting \cref{eq:K1} into \cref{eq:A1},
+\begin{equation}\label{eq:thetaexact}
+  \rho_B\,\theta_B\,G=\frac{\varepsilon}{\delta\rho_K}\big[\rho_A\psi_K(\zeta_A)-\rho_K\psi_A(x_A)\big],\qquad G:=u_{\mathrm{in}}(x_A)-u_{\mathrm{out}}(\zeta_A+\nu)\;\longrightarrow\;\beta\nu>0,
+\end{equation}
+where the limit is $b-(2+\beta)\ell^{\circ}+1-\nu=\beta\nu$. The bracket tends to $\omega(\ell^{\circ})$.
+
+\emph{Necessity.} If $\omega(\ell^{\circ})<0$ then $\theta_B<0$ for $\delta$ close to $1$, which is impossible.
+
+\emph{Sufficiency (part (a)).} Let $\omega(\ell^{\circ})>0$. Take the solution $(x_A,\zeta_A)$, set $x_B=\zeta_B=\zeta_A+\nu$, $w_K=u_K^A(\zeta_A)$, $w_A=u_{\mathrm{in}}(x_A)$, $w_B=u_{\mathrm{in}}(\zeta_B)$, and $\theta=\theta_B$ from \cref{eq:thetaexact}; this is \cref{eq:tiptheta}, and $0<\theta<1$ for $\delta$ close to $1$. By \eqref{eq:tipassume}, for $\delta$ close to $1$ we have $0<\zeta_A$, $x_A<d_A$ and $0<\zeta_B=x_B<d_B$, so (R1) holds, and $\psi_K(\zeta_A)>0$ gives (R2) and, by \cref{eq:K1}, $\gamma_A>0$. The continuation values of the profile satisfy $w_p=\delta V_p-\varepsilon Q_p$ by \cref{lem:balance}(iii) run backwards (for $B$, proposing and passing are both worth $w_B$). Optimality: the pivot's options are worth $w_K+\gamma_A>w_K$ (propose to $A$), $w_K+\gamma_B=w_K$ (propose to $B$) and $w_K$ (pass); $A$'s proposal is worth $w_A+\gamma_A>w_A$; $B$'s is worth exactly $w_B$, so any $\theta$ is a best response. Each round a government forms with probability $\rho_K+\rho_A+\rho_B\theta$ and contains $B$ with probability $\rho_B\theta$, which gives the last claim of (a).
+
+The two cases together prove (a), (b) and the statements of (c) about $\gamma_A>0$. The equilibrium is unique in each case. The concession tends to $\ell^{\circ}$ if $\ell^{\circ}>\ell^{N}$ and to $\ell^{N}$ if $\ell^{N}>\ell^{\circ}$. If $\omega(\ell^{\circ})<0$ and $\ell^{N}>d_A$, neither case can occur. The excluded bloc $B$ proposes with probability $0$ or $O(\varepsilon)$, so it passes with probability tending to $1$ and a round ends without a government with probability at least $\rho_B(1-\theta)>0$.
+
+\emph{Step 3: $\gamma_B>0\ge \gamma_A$ (part (d)).} Exchange the roles of $A$ and $B$ in Step 2. This replaces $\nu$ by $-\nu$, $\ell^{\circ}$ by $\ell^{\circ}_B$, and $\psi_K,\psi_A$ by $\psi_K^B(\ell)=u_K^B(\ell)+Q_K$ and $\psi_B(\ell)=u_{\mathrm{in}}(\ell)+Q_B$. Consider a sequence of such equilibria with $\delta\to1$. If $\theta_A=0$, then $\psi_B(x_B)=\delta\rho_B\Sigma_B/(1-\delta\rho_A)>0$ with $\Sigma_B>0$ the total surplus, $x_B$ converges to a limit $\ell_B$, and the mirror of \cref{eq:gainBlim} is $\gamma_A\to(2+\beta)(\ell^{\circ}_B-\ell_B)$, so $\gamma_A\le0$ requires $\ell_B\ge\ell^{\circ}_B$. If $\theta_A>0$, then $x_B\to\ell_B=\ell^{\circ}_B$ and the mirror of \cref{eq:thetaexact} is
+\[
+  \rho_A\,\theta_A\,G_B=\frac{\varepsilon}{\delta\rho_K}\big[\rho_B\psi_K^B(\zeta_B)-\rho_K\psi_B(x_B)\big],\qquad G_B:=u_{\mathrm{in}}(x_B)-u_{\mathrm{out}}(\zeta_B-\nu)\;\longrightarrow\;-\beta\nu<0,
+\]
+so $\theta_A>0$ requires $\rho_K\psi_B(x_B)>\rho_B\psi_K^B(\zeta_B)$, and $\psi_K^B(\zeta_B)>0$ by (R2); also $\theta_A=O(\varepsilon)$, so here too the excluded bloc passes with probability tending to $1$. In both cases $\psi_B(x_B)>0$ and $x_B<d_B$ along the sequence, so the limit satisfies $u_{\mathrm{in}}(\ell_B)\ge-Q_B$ and $\ell_B\le d_B$ with $\ell_B\ge\ell^{\circ}_B$; that is, $\ell^{\circ}_B\le\min\{d_B,(b+Q_B)/(1+\beta)\}$. With $Q_B=\tfrac12$,
+\[
+  \ell^{\circ}_B\le d_B\iff b-\tfrac\beta2\le-\tfrac{\beta\nu}{2},\qquad
+  \ell^{\circ}_B\le\frac{b+\frac12}{1+\beta}\iff (1+\beta)^2\nu\le b-\tfrac\beta2 ,
+\]
+and the two cannot hold together since $\nu>0$. This proves (d) and completes (c).
+
+\emph{Step 4: part (e).} At $\eta=0$, $\ell^{\circ}=\lstar$, and $b<\beta/2$ gives $0<\lstar<\tfrac12$. Moreover $\psi_A(\lstar)=b-(1+\beta)\lstar+\tfrac12=(2b-\beta)/(2(2+\beta))<0$ and $\psi_K(\lstar)>0$ by assumption, so $\omega(\lstar)>0$. All of these are strict and continuous in $\eta$ (through $\ell^{\circ}$ and $d_A$, with $Q_K$ fixed), so they hold for $\eta<\bar\eta$; then apply (a), (c), (d). For the last sentence, $\psi_A(\ell^{\circ})<0$ if and only if $\ell^{\circ}>(b+\tfrac12)/(1+\beta)$, that is $(1+\beta)^2\nu<\tfrac\beta2-b$, and then $\omega(\ell^{\circ})=\rho_A\psi_K(\ell^{\circ})-\rho_K\psi_A(\ell^{\circ})>0$ because $\psi_K(\ell^{\circ})>0$.
+\end{proof}
+
+For example, with $b=0.3$, $\beta=2$ and $\eta=0.05$ the second-price concession is $\ell^{\circ}=0.25$ and the far bloc's is $\ell^{\circ}+\nu=0.35$. The equilibria of (a) and (b) were also verified numerically at $\delta=0.99$ and $\delta=0.999$, with every deviation checked.
+
+\begin{corollary}[Power when the partner is chosen in equilibrium]\label{cor:tippower}
+Take the symmetric triad of \cref{def:triad} with $c=0$ and $J$ issues ($J$ even), each of salience $1/J$ to every party, the pivot siding with each bloc on $J/2$ of them. Let the blocs have equal recognition probability, and let the status quo be $q_j=\tfrac12$ on every issue, so that every party's status quo loss is $\tfrac12$ and reversing a position does not change it. Let $0<b<\beta/2$, and let the pivot's participation condition hold strictly at $\lstar=(1+b)/(2+\beta)$, that is $b-(1+\beta)(\tfrac12-\lstar)>-\tfrac12$. Write $e=2\lstar$.
+
+\emph{Selection.} In the actual game and in each game obtained by reversing one position, select the regular equilibrium. In the actual game, which is symmetric, we take this to be the equilibrium of \cref{thm:triad}, with the pivot winning a uniformly random set of issues of the required size from its partner. This is a selection convention, supported by computation (\cref{app:details}) and not by a uniqueness theorem. In every game let $\ybar$ be the expected policy of the government that eventually forms.
+
+\emph{The pivot.} Let $J$ be large enough that $1/J<\bar\eta$, the threshold of \cref{prop:tipping}\textup{(e)} with $Q_K=\tfrac12$. Then for every issue $j$
+\[
+  \lim_{\delta\to1} r_{Kj}=\frac{1+e}{2},\qquad\text{and so}\qquad \lim_{\delta\to1}\Pi_K=\frac{1+e}{2}.
+\]
+The limit is $\delta\to1$ at fixed $J$. The order of limits matters to the argument: how close to $1$ the discount factor must be depends on $J$, and nothing is claimed for $J\to\infty$ at fixed $\delta$.
+
+\emph{The blocs, conditionally.} Let $X$ be a bloc and $j$ an issue.
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item If the pivot opposes $X$ on $j$, and if in the game with $X$'s position on $j$ reversed the selected equilibrium forms a government with probability one, then $\lim_{\delta\to1}r_{Xj}=\tfrac12(1-e)$.
+  \item If the pivot sides with $X$ on $j$, reversing $X$'s position makes $j$ a consensus issue. If in that game a government forms with probability one and the pivot wins issue $j$ with probability $e+O(1/J)$ in the limit $\delta\to1$, then $\lim_{\delta\to1}r_{Xj}=\tfrac12(1-e)+O(1/J)$.
+\end{enumerate}
+If both suppositions hold for every issue, $\lim_{\delta\to1}\Pi_X=\tfrac12(1-e)+O(1/J)$. Neither supposition is derived here.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:barry}, $r_{pj}$ is the probability that the outcome on $j$ is $p$'s position in the actual game, minus the probability that it is that same position in the game with $z_{pj}$ reversed, where a split issue counts in proportion to its share.
+
+\emph{The actual game.} The equilibrium of \cref{thm:triad} exists for $\delta$ close to $1$ by strict participation, and it is regular: $b<\beta/2$ gives $\lstar<\tfrac12$, so the offers are interior and conditions (i) and (ii) of \cref{prop:finite} hold with equality, which is (R1), and strict participation gives (R2). A government forms in the first round, each bloc governs with probability $\tfrac12$, and the concession tends to $\lstar$, so the pivot wins each issue on which it disagrees with its partner with probability tending to $\lstar/\tfrac12=e$.
+
+\emph{The pivot.} Let $j$ be an issue on which $K$ sides with $B$. In the actual game $K$ gets its way on $j$ for certain if $B$ governs and with probability tending to $e$ if $A$ does, so with probability tending to $\tfrac12(1+e)$. If its position on $j$ is reversed, it agrees with $A$ on $J/2+1$ issues and with $B$ on $J/2-1$. This is the setting of \cref{prop:tipping} with $\eta=1/J$, $A$ the near bloc and $Q_A=Q_B=Q_K=\tfrac12$. By \cref{prop:tipping}(e) the regular equilibrium is unique for $\delta$ close to $1$ and is the one in (a). Each round a government forms with probability at least $\rho_K+\rho_A$, so one forms eventually with probability one, and it contains $A$ with probability tending to $1$. On $j$ that government adopts the position $A$ and $K$ now share (\cref{lem:knapsack}), which is the opposite of the pivot's original position. So the original position prevails on $j$ with probability tending to $0$, and $r_{Kj}\to\tfrac12(1+e)$. The same holds with $A$ and $B$ exchanged, and $\Pi_K=\tfrac1J\sum_jr_{Kj}$.
+
+\emph{Delay.} The number of rounds before a government forms is geometric with success probability at least $\rho_K+\rho_A$, which does not depend on $\delta$. The discounted weight of the rounds spent at the status quo is therefore at most $(1-\delta)/(\rho_K+\rho_A)$, which tends to $0$, and the discounted average policy has the same limit as $\ybar$.
+
+\emph{A bloc, case (i).} Let $K$ and $B$ oppose $A$ on $j$. In the actual game $A$ gets its way on $j$ only when it governs and the pivot has not won $j$, with probability tending to $\tfrac12(1-e)$. If $A$'s position on $j$ is reversed, all three parties agree on $j$, and by \cref{lem:knapsack} every government adopts the common position. So $A$'s original position prevails with probability $0$ if a government forms with probability one, and then $r_{Aj}\to\tfrac12(1-e)$.
+
+\emph{A bloc, case (ii).} Let $K$ side with $A$ against $B$ on $j$. In the actual game $A$ gets its way on $j$ when it governs, and when $B$ governs if the pivot wins $j$ from $B$, with probability tending to $\tfrac12(1+e)$. If $A$'s position on $j$ is reversed, $A$ and $B$ agree on $j$ against the pivot, and $A$'s original position prevails exactly when the pivot wins $j$. On the supposition this has probability $e+O(1/J)$, so $r_{Aj}\to\tfrac12(1+e)-e+O(1/J)=\tfrac12(1-e)+O(1/J)$.
+\end{proof}
+
+\begin{remark}[What is not established]\label{rem:tipgaps}
+\leavevmode
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item \emph{Equilibria that are not regular.} Nothing is proved about equilibria in which some offer is at a corner with slack, or in which the pivot's reservation value equals its status quo payoff. The latter include the deadlock of \cref{rem:deadlock}.
+  \item \emph{Uniqueness in the symmetric game.} Step 1 of the proof of \cref{prop:tipping} needs $\nu>0$. At $\eta=0$ we have not shown that the equilibrium of \cref{thm:triad} is the only regular one, which is why \cref{cor:tippower} selects it by convention.
+  \item \emph{Boundary cases.} The cases $\ell^{\circ}\le0$, $\ell^{\circ}\ge d_A$ (that is $b\ge\beta d_B$), $\psi_K(\ell^{\circ})\le0$, $\omega(\ell^{\circ})=0$, $\ell^{N}=d_A$ with $\omega(\ell^{\circ})<0$, and $\beta=0$ are not covered. For $b>\beta d_B$ \cref{prop:full} exhibits an equilibrium in which the pivot takes its whole platform and chooses each bloc with probability $\tfrac12$, so the choice of partner does not tip in the full-extraction regime.
+  \item \emph{The concession is not always the second price.} The limiting concession is $\max\{\ell^{\circ},\ell^{N}\}$. When $\ell^{N}>\ell^{\circ}$, which happens for a pivot with a large recognition probability or a large asymmetry, the concession depends on $\rho$ and on the status quo, unlike $\lstar$ in \cref{cor:recognition}. With $Q_A=Q_B=\tfrac12$ and $(1+\beta)^2\nu<\tfrac\beta2-b$ the outside option binds for every $\rho$, provided the participation condition $\psi_K(\ell^{\circ})>0$ holds, and that condition depends on $Q_K$.
+  \item \emph{Unequal status quo losses.} If $Q_B>\tfrac12$ the far bloc can be the partner. Take $b=0.3$, $\beta=2$, $\eta=0.05$, $\rho_K=0.8$, $\rho_A=\rho_B=0.1$ and the status quo $q=z_A$, so that $Q_A=0$, $Q_B=1$ and $Q_K=d_A=0.45$. Then $\ell^{\circ}_B=0.4$, and the bilateral concession of $B$, given by \cref{eq:lN} with $A$ and $B$ exchanged, is $(1.3-0.4/9)/3=113/270\approx0.4185$. This lies between $\ell^{\circ}_B$ and $d_B=0.55$, so the mirror image of part (b), whose proof does not use the sign of $\nu$, is an equilibrium in which the pivot governs with $B$ for certain. For the same parameters the equilibrium of part (a) with $A$ also exists.
+  \item \emph{How patient.} The near bloc is chosen almost surely only when $1-\delta$ is small relative to $\rho_K\beta\nu$, because by \cref{eq:tiptheta} the probability that the far bloc governs is of order $(1-\delta)\,\omega(\ell^{\circ})/(\rho_K\beta\nu)$. With $\rho_K=0.02$, $\rho_A=\rho_B=0.49$, $\eta=0.05$, $b=0.3$, $\beta=2$, every status quo loss $\tfrac12$ and $\delta=0.99$, the far bloc still governs with probability $0.47$. In \cref{cor:tippower} $\nu=2/J$, so the patience required grows with $J$. For $J\to\infty$ at fixed $\delta$ the value given by \cref{eq:tiptheta} leaves the range $\theta<1$ and the construction of part (a) fails, so the argument needs $\delta\to1$ first.
+  \item \emph{The blocs' power.} The two suppositions of \cref{cor:tippower} are not derived from an equilibrium. A game with a position of a bloc reversed is outside \cref{prop:tipping}: in case (i) all three parties agree on one issue, and in case (ii) there is a consensus issue with $k=c=1/J$, for which the order in \cref{lem:knapsack} is not determined, and the other bloc becomes the near one. The same applies to the power of a pivot with consensus issues.
+  \item \emph{An agreed issue.} If all three parties agree on mass $\mu$ of the issues, as in case (i), then $u_{\mathrm{out}}(\ell)=-(1-\mu-\ell)$ and the proofs of parts (a) to (c) go through with $1$ replaced by $1-\mu$ in $\ell^{\circ}$ and in \cref{eq:gainBlim}; the limit $G\to\beta\nu$ is unaffected. The arithmetic of parts (d) and (e), which uses $Q_A=Q_B=\tfrac12$, changes by terms of order $\mu$ and we have not redone it.
+\end{enumerate}
+\end{remark}

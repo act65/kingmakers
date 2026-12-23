@@ -39,7 +39,7 @@ Let the pivot propose concession $\ell_K$ to a bloc chosen with equal probabilit
   V_K&=\rho_Ku_K(\ell_K)+(1-\rho_K)u_K(\ell_X),\\
   V_X&=\tfrac12\rho_K\big[u_{\mathrm{in}}(\ell_K)+u_{\mathrm{out}}(\ell_K)\big]+\tfrac12(1-\rho_K)\big[u_{\mathrm{in}}(\ell_X)+u_{\mathrm{out}}(\ell_X)\big],
 \end{align*}
-and $w_K=\delta V_K-(1-\delta)Q_K$, $w_X=\delta V_X-(1-\delta)Q_X$. These proposals, with acceptance at the floors $w$, form a stationary equilibrium in which a government forms in the first round if and only if
+and $w_K=\delta V_K-(1-\delta)Q_K$, $w_X=\delta V_X-(1-\delta)Q_X$. These proposals, with acceptance at the reservation values $w$, form a stationary equilibrium in which a government forms in the first round if and only if
 \begin{enumerate}[nosep,label=(\roman*)]
   \item $u_{\mathrm{in}}(\ell_K)\ge w_X$, with equality unless $\ell_K=\bar\ell$;
   \item $u_K(\ell_X)\ge w_K$, with equality unless $\ell_X=0$;
@@ -48,10 +48,13 @@ and $w_K=\delta V_K-(1-\delta)Q_K$, $w_X=\delta V_X-(1-\delta)Q_X$. These propos
 \end{proposition}
 
 \begin{proof}
-With these proposals every round ends in agreement, so the stated $V$ are the continuation values: the pivot is in every government, and a bloc is in government with probability $\tfrac12$ whoever proposes (the pivot picks it with probability $\tfrac12$; if a bloc proposes, it is that bloc with probability $\tfrac12$). A responder accepts exactly the offers worth at least its floor. By \cref{lem:knapsack} a proposer's best offer to a given partner lies on the frontier $\ell\mapsto(\ell,\varphi(\ell))$, and since salience is even within each kind of issue and $k\ne c$, the frontier point determines every party's payoff. The pivot prefers larger $\ell$ and is constrained by $u_{\mathrm{in}}(\ell)\ge w_X$ with $u_{\mathrm{in}}$ decreasing, so its best offer is the largest feasible $\ell$: this is (i). A bloc prefers smaller $\ell$ and is constrained by $u_K(\ell)\ge w_K$ with $u_K$ increasing: this is (ii). The pivot is indifferent between the blocs by symmetry, and a bloc has no other partner. Finally a proposer prefers its offer to passing if and only if the offer is worth at least its own floor: this is (iii).
+With these proposals every round ends in agreement, so the stated $V$ are the continuation values: the pivot is in every government, and a bloc is in government with probability $\tfrac12$ whoever proposes (the pivot picks it with probability $\tfrac12$; if a bloc proposes, it is that bloc with probability $\tfrac12$). A responder accepts exactly the offers worth at least its reservation value. By \cref{lem:knapsack} a proposer's best offer to a given partner lies on the frontier $\ell\mapsto(\ell,\varphi(\ell))$, and since salience is even within each kind of issue and $k\ne c$, the frontier point determines every party's payoff. The pivot prefers larger $\ell$ and is constrained by $u_{\mathrm{in}}(\ell)\ge w_X$ with $u_{\mathrm{in}}$ decreasing, so its best offer is the largest feasible $\ell$: this is (i). A bloc prefers smaller $\ell$ and is constrained by $u_K(\ell)\ge w_K$ with $u_K$ increasing: this is (ii). The pivot is indifferent between the blocs by symmetry, and a bloc has no other partner. Finally a proposer prefers its offer to passing if and only if the offer is worth at least its own floor: this is (iii).
 \end{proof}
 
 \subsection{Proof of \cref{thm:triad}}
+
+\emph{Conventions.} Fractions with $\beta$ in the denominator are read as $+\infty$ at $\beta=0$. If the two sides of \cref{eq:indiff} first meet exactly at $\ell=c+t$ we prove convergence but not existence.
+
 
 Let $g(\ell)=u_{\mathrm{in}}(\ell)-u_{\mathrm{out}}(\ell)=b-(1+\beta)\ell+o(\ell)$. Its slope is $-(1+\beta)\pm1$, so $g$ is non-increasing, and strictly decreasing except where the slope is $-\beta$ and $\beta=0$: on the first piece of the niche order, where $g=b+2t>0$, and on the second piece of the centrist order, where $g=b>0$ since one of $b,\beta$ is positive. Also $g(0)=b+o(0)>0$. Hence either $g$ has a unique zero $\lstar\in(0,\bar\ell]$, or $g>0$ on $[0,\bar\ell]$ and we set $\lstar=\bar\ell$.
 
@@ -71,7 +74,7 @@ The right side is $O(1-\delta)$ and $u_K$ is strictly increasing with slope boun
 
 \subsection{Proof of \cref{prop:full}}
 
-Let $d_X=L_X(z_K)$ and suppose $b>\beta d_X$ for $X\in\{A,B\}$. Consider the profile in which the pivot proposes $z_K$ to either bloc with probability $\tfrac12$, and bloc $X$ proposes to the pivot the point on their frontier that gives the pivot exactly its floor. The pivot's value satisfies $V_K=\rho_Kb+(1-\rho_K)w_K$ with $w_K=\delta V_K-(1-\delta)L_K(q)$, which gives
+Let $d_X=L_X(z_K)$ and suppose $b>\beta d_X$ for $X\in\{A,B\}$. Consider the profile in which the pivot proposes $z_K$ to either bloc with probability $\tfrac12$, and bloc $X$ proposes to the pivot the point on their frontier that gives the pivot exactly its reservation value. The pivot's value satisfies $V_K=\rho_Kb+(1-\rho_K)w_K$ with $w_K=\delta V_K-(1-\delta)L_K(q)$, which gives
 \[
   b-w_K \;=\; \frac{(1-\delta)\,(b+L_K(q))}{1-\delta(1-\rho_K)} \;\longrightarrow\;0 \quad(\delta\to1).
 \]
@@ -79,14 +82,14 @@ So the loss a bloc imposes on the pivot when it proposes, $(b-w_K)/(1+\beta)$, t
 \[
   b-(1+\beta)d_X-V_X \;=\; (1-P_X)\,(b-\beta d_X)\;>\;0 ,
 \]
-so acceptance holds strictly for $\delta$ close to $1$. The pivot's proposal is its global optimum. A bloc's proposal is optimal given the pivot's floor by \cref{lem:knapsack}, and it prefers proposing to passing because its own proposal is at least as good for it as $z_K$, which it accepts. The pivot accepts by construction and does not pass since $b\ge w_K$. \qed
+so acceptance holds strictly for $\delta$ close to $1$. The pivot's proposal is its global optimum. A bloc's proposal is optimal given the pivot's reservation value by \cref{lem:knapsack}, and it prefers proposing to passing because its own proposal is at least as good for it as $z_K$, which it accepts. The pivot accepts by construction and does not pass since $b\ge w_K$. \qed
 
-\subsection{Proof of \cref{prop:triadpower}}
+\subsection{Success, and responsiveness with the choice of partner held fixed}\label{app:fixedpartner}
 
-Within a kind of issue all issues have the same salience ratio, so \cref{lem:knapsack} leaves open which of them the pivot wins; suppose it wins a uniformly random subset of the required size. With many issues, changing one position does not change $\lstar$.
+This subsection computes success in the limit equilibrium of \cref{thm:triad}, and responsiveness on the supposition that reversing one position leaves the pivot choosing each bloc with probability $\tfrac12$. The supposition is false for the pivot's contested issues (\cref{prop:tipping}); the computation is kept because its success formulas do not depend on it, because it gives the pivot's responsiveness on consensus issues, and because the dashed lines of \cref{fig:patience} show it. Within a kind of issue all issues have the same salience ratio, so \cref{lem:knapsack} leaves open which of them the pivot wins; suppose it wins a uniformly random subset of the required size. With many issues, changing one position does not change $\lstar$.
 
-\emph{The pivot, on a $T_2$ issue $j$.} It agrees with $B$ and disagrees with $A$. If $A$ governs with it (probability $\tfrac12$) it wins $j$ with probability $f_2$; if $B$ does, it wins $j$ for certain. So it gets its way with probability $\tfrac12(1+f_2)$. If it held the opposite position, $j$ would be a $T_1$ issue and by symmetry it would again get its way with probability $\tfrac12(1+f_2)$. The outcome on $j$ therefore moves by $\tfrac12(1+f_2)-\big(1-\tfrac12(1+f_2)\big)=f_2$, so $r_{Kj}=f_2$, and likewise on $T_1$.
+\emph{The pivot, on a $T_2$ issue $j$.} It agrees with $B$ and disagrees with $A$. If $A$ governs with it (probability $\tfrac12$) it wins $j$ with probability $f_2$; if $B$ does, it wins $j$ for certain. So it gets its way with probability $\tfrac12(1+f_2)$. If it held the opposite position, $j$ would be a $T_1$ issue and, on the supposition, it would again get its way with probability $\tfrac12(1+f_2)$. The outcome on $j$ would therefore move by $\tfrac12(1+f_2)-\big(1-\tfrac12(1+f_2)\big)=f_2$, and likewise on $T_1$. With the partner chosen in equilibrium the pivot would instead get its way for certain, which gives $r_{Kj}=\tfrac12(1+f_2)$ (\cref{cor:tippower}).
 
-\emph{The pivot, on a $T_3$ issue.} It wins $j$ with probability $f_3$ in either government. With the opposite position all three parties would agree and the outcome would be the common position for certain. So $r_{Kj}=f_3$. Weighting by the pivot's salience gives $\Pi_K=(1-k)f_2+kf_3$.
+\emph{The pivot, on a $T_3$ issue.} It wins $j$ with probability $f_3$ in either government. With the opposite position all three parties would agree and the outcome would be the common position for certain. So $r_{Kj}=f_3$. Weighting by the pivot's salience gives the extraction $E_K=(1-k)f_2+kf_3$ on the supposition, and $kf_3+(1-k)\tfrac12(1+f_2)$ if the contested issues are treated as in \cref{cor:tippower}.
 
 \emph{A bloc, with $c=0$ and $e=f_2$.} Take bloc $A$. On a $T_2$ issue it gets its way only when it governs and the pivot has not won the issue: probability $\tfrac12(1-e)$. With the opposite position all three would agree on what is now $A$'s original opponent's side, so $A$'s original wish would be met with probability $0$; hence $r_{Aj}=\tfrac12(1-e)$. On a $T_1$ issue it gets its way when it governs, and when $B$ governs if the pivot wins the issue from $B$: probability $\tfrac12(1+e)$. With the opposite position $A$ and $B$ would agree against the pivot, which would win the issue with probability $e$ in either government; so $A$'s original wish would be met with probability $e$, and $r_{Aj}=\tfrac12(1+e)-e=\tfrac12(1-e)$. Hence $\Pi_A=\tfrac12(1-e)$. Its success is the average of $\tfrac12(1-e)$ and $\tfrac12(1+e)$, which is $\tfrac12$. The pivot's success is $\tfrac12(1+e)$. \qed

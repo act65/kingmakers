@@ -1,15 +1,28 @@
 \section{Power in computed parliaments}\label{sec:experiments}
 
-The closed form covers one configuration. For others we solve the game numerically (\cref{app:details}) and compute power from \cref{def:power} by reversing each position in turn. To describe a seat distribution apart from any particular set of platforms we report \emph{ex ante} power, the mean of $\Pi_p$ over random preference profiles in which every position is a fair coin and saliences are drawn uniformly from the simplex. Intervals are two standard errors of that mean.
+The closed form covers one configuration. For others we solve the game numerically (\cref{app:details}) and compute power from \cref{def:power} by reversing each position in turn. To describe a seat distribution apart from any particular set of platforms we report \emph{ex ante} power, the mean of $\Pi_p$ over random preference profiles in which every position is a fair coin and saliences are drawn uniformly from the simplex. Throughout this section $b=0.3$, $\beta=1$, $\delta=0.95$, there are eight issues, recognition is uniform, and ``$\pm$'' is one standard error of the mean. The same profiles are used for every chamber and every variant, so differences between variants are less noisy than the standard errors of the levels suggest.
 
 \subsection{The cells of a three-party parliament}\label{sec:cells}
 
-With three parties there are four cells. In a majority cell the majority party has power $1$ and the others $0$, for every profile. In the hung cell, with uniform recognition, ex ante power is
+With three parties there are four cells. In a majority cell the majority party has power $1$ and the others $0$, for every profile. In the hung cell, over $\numCellN$ profiles, ex ante power is
 \[
   (\numCellCordonA,\ \numCellCordonB,\ \numCellCordonK)\ \text{ with a cordon between the first two parties,}\qquad
   (\numCellOpenA,\ \numCellOpenB,\ \numCellOpenK)\ \text{ without,}
 \]
-at every seat distribution in the cell. Two things follow. The kingmaker is made by the cordon: when any two parties may govern together, three parties of any sizes in the hung cell are in a symmetric position and have the same ex ante power (the differences above are sampling error), and it is the two large parties' refusal of each other that hands the third its position. And total power is about $\numCellCordonTotal$ and $\numCellOpenTotal$, not $1$: with random platforms and saliences there are trades to be made, and trades create power (\cref{rem:conservation}).
+at every seat distribution in the cell; the third party's standard errors are $\numCellCordonKse$ and $\numCellOpenKse$. Without the cordon the three parties are in a symmetric position, whatever their sizes, and have the same ex ante power up to sampling error. With it the third party has most of what there is. Total power is about $\numCellCordonTotal$ and $\numCellOpenTotal$, not $1$: with random platforms and saliences there are trades to be made, and trades create power (\cref{rem:conservation}).
+
+\subsection{The cordon and opposition}\label{sec:opposition}
+
+The comparison just made flatters the cordon. With independent random platforms the two large parties agree on half the issues, so they are natural partners, and a cordon forbids a government that would often form. Real cordons separate parties that are opposed. We therefore let the second party oppose the first on each issue with probability $q$ and take an independent position otherwise, so that $q=0$ is the case above and $q=1$ is two blocs that disagree on everything (\cref{fig:opposition}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/opposition}
+\caption{Ex ante power in the hung three-party cell as the two large parties become more opposed, with and without a cordon between them. Bands are two standard errors.}
+\label{fig:opposition}
+\end{figure}
+
+With the cordon the third party's power is between $\numOppIndepCordonK$ and $\numOppOpposedCordonK$ whatever $q$ is. Without it, its power rises from $\numOppIndepOpenK$ when the large parties are unrelated to $\numOppOpposedOpenK$ when they are fully opposed, and the large parties then govern together only $\numOppOpposedOpenNoK$ of the time, down from $\numOppIndepOpenNoK$. So most of the kingmaker's position does not need a declared cordon. It needs two large parties that have little to offer each other, and opposition supplies that by itself; a cordon adds the remainder, by ruling out the trades that opposed parties with different priorities could still make. Where the blocs differ on everything and weigh the issues alike there are no such trades, and the cordon changes nothing (the ``no cordon'' row of \cref{tab:canonical}).
 
 Making the right to propose proportional to seats, the least seat-blind version of the game, bends the step function without removing it: a third party with $1\%$ of the vote then has power between $\numLineLowSmall$ and $\numLineHighSmall$ depending on patience, which is $\numLineLowKappa$ to $\numLineHighKappa$ times the proportional benchmark (\cref{fig:ppv} in the appendix).
 

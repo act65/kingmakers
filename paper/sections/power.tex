@@ -24,9 +24,11 @@ The party's \emph{success} on $j$ is $\sigma_{pj}=1-\lvert\ybar_j-z_{pj}\rvert$,
 $\Pi_p$ is the party's \emph{power}: the share of its own agenda that follows its wishes.
 \end{definition}
 
-This is the definition of \citet{napel2004}, who take a player's power to be the sensitivity of the equilibrium outcome to that player's preferences and note that in a discrete policy space the derivative becomes a difference. What we add is the issue-bundle form, the weighting by own salience, and its use on government formation. \Citet{braham2005} object that power is a property of the rules and should not refer to the player's own preferences. The definition respects the substance of that objection: $r_{pj}$ compares two hypothetical preferences of $p$ and is the same whichever one $p$ actually holds, so it measures what the rules and the other parties let $p$ do. Only the weights $\lambda_{pj}$ are $p$'s own, and they say which issues to count.
+This is the definition of \citet{napel2004}, who take a player's power to be the sensitivity of the equilibrium outcome to that player's preferences and note that in a discrete policy space the derivative becomes a difference. What we add is the issue-bundle form, the weighting by own salience, and its use on government formation. Responsiveness $r_{pj}$ compares two hypothetical preferences of $p$ and is the same whichever one $p$ actually holds, so it measures what the rules and the other parties let $p$ do; only the weights $\lambda_{pj}$ are $p$'s own (\cref{sec:related} takes up the objection of \citet{braham2005} to preference-based measures).
 
-Responsiveness can be negative. Then wanting an outcome makes it less likely, which happens when changing position costs a party its place in the government.
+When the mechanism is the equilibrium of a game with several equilibria, power is defined relative to a rule for selecting one, applied to the actual and to the counterfactual game alike. For the bargaining game of \cref{sec:bargaining} we select equilibria in which a government forms; \cref{app:details} gives the numerical rule.
+
+Responsiveness can be negative. Then wanting an outcome makes it less likely. This happens when a change of position costs a party its place in the government: a party that reverses itself on an issue its partner cares about may find the partner governing with someone else, who decides that issue the other way.
 
 \begin{proposition}[Success is power plus luck]\label{prop:barry}
 For every party and issue, $\sigma_{pj}=r_{pj}+\mathrm{luck}_{pj}$, and so $S_p=\Pi_p+\Luck_p$.
@@ -53,30 +55,30 @@ This is Barry's equation, \emph{success $=$ luck $+$ decisiveness}. In the votin
 (a) is immediate from \cref{def:power}. (b) $\ybar_j=\sum_qs_qz_{qj}$, which changes by $s_p$ when $z_{pj}$ goes from $0$ to $1$. (c) The outcome on $j$ is $1$ exactly when the parties with position $1$ hold more than half the seats, and changing $z_{pj}$ from $0$ to $1$ changes the outcome exactly when it gives that side a majority it lacked.
 \end{proof}
 
-Part (b) gives the scale. A unit of vote share is a fraction $1/v_p$ of party $p$'s vote, so we define \emph{power per vote} as
+Part (b) gives the scale. Under random dictatorship with proportional seats $\Pi_p=v_p$, so \emph{power per vote},
 \[
   \kappa_p \;=\; \Pi_p/v_p ,
 \]
-and random dictatorship with proportional seats has $\kappa_p=1$ for every party. A party with $\kappa_p=10$ controls ten times the share of its agenda that its votes would buy under the proportional benchmark.
+is $1$ for every party. A party with $\kappa_p=10$ controls ten times the share of its agenda that its votes would buy under the proportional benchmark.
 
 \begin{remark}[Power is not conserved]\label{rem:conservation}
 Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issues, each can be given everything it cares about and both have power $1$; log-rolling creates power. In the other direction, when an issue is settled by a consensus of several parties no one of them is decisive and total responsiveness on that issue is $0$. In models where coalition policy is a weighted average of platforms \citep{albarello2024} the weights sum to one by construction; with issues that can be traded the sum is a result, and \cref{sec:experiments} reports it.
 \end{remark}
 
-\subsection{The same parliament, three readings}\label{sec:canonical}
+\subsection{One parliament, three lessons}\label{sec:canonical}
 
-Take a chamber with seats $49/49/2$: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under the bargaining game of \cref{sec:bargaining}, for several assumptions about who will govern with whom; \cref{tab:canonical} in the appendix sets these beside the Banzhaf index, floor voting and random dictatorship.
+Take a chamber with seats $49/49/2$: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under the bargaining game of \cref{sec:bargaining}, for several assumptions about who will govern with whom. Two terms are defined there and needed here: \emph{blame} $\beta$ multiplies the policy loss of a party in government, standing for voters who hold it responsible for what it signs, and a \emph{niche} pivot is one whose main demands are opposed by both blocs. \Cref{tab:canonical} in the appendix sets these cases beside the Banzhaf index, floor voting and random dictatorship.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/power-luck}
-\caption{Success split into power (solid) and luck (pale) for five of the cases in \cref{tab:canonical}. In the first panel the two blocs obtain almost half of what they want and control almost none of it.}
+\caption{Success split into power (solid) and luck (pale) for five of the cases in \cref{tab:canonical}. In the first panel the two blocs obtain almost half of what they want and control almost none of it. Each case is a single preference profile with twelve issues; saliences are perturbed from uniform, so the two blocs are not identical and the pivot favours the one it can buy from more cheaply.}
 \label{fig:powerluck}
 \end{figure}
 
 
-\emph{The blocs are lucky.} With a cordon between the blocs and no blame, each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
+\emph{The blocs are lucky.} With a cordon between the blocs and no blame (first panel), each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
 
-\emph{The pivot's power is made of competition.} If the pivot can govern with only one of the blocs, its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case: its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference.
+\emph{The pivot's power is made of competition.} Take blame $\beta=2$ (second panel). If the pivot can then govern with only one of the blocs (fourth panel), its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case: its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference.
 
 \emph{Bundling matters.} Under floor voting, a pivot whose main demands are opposed by both blocs has power $\numCanonPiKnicheFloor$. Bargaining over a government gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.

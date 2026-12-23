@@ -242,7 +242,9 @@ def chambers():
         ax.set_xticks(x, c["labels"], fontsize=7)
         ax.set_title(ch)
         ax.grid(axis="x", visible=False)
-    axes[1].legend(fontsize=7.5, loc="upper right")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=7.5, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.1),
+               frameon=False)
     axes[0].set_ylabel("share")
     save(fig, "chambers")
 
@@ -291,10 +293,11 @@ def opposition():
             ax.fill_between(qs, m - 2 * se, m + 2 * se, color=col, alpha=0.18, lw=0)
             ax.plot(qs, m, color=col, marker="o", ms=3, label=lab)
         ax.set_title(title)
-        ax.set_xlabel("probability that the large parties oppose each other on an issue")
         ax.set_ylim(0, 1)
+    fig.supxlabel("probability that the two large parties oppose each other on an issue",
+                  fontsize=8.5, color=INK2, y=-0.04)
     axes[0].set_ylabel("ex ante power $\\bar\\Pi$")
-    axes[1].legend(fontsize=7.5, loc="center right")
+    axes[0].legend(fontsize=7.5, loc="center right")
     save(fig, "opposition")
 
 

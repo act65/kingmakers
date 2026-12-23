@@ -1,44 +1,50 @@
 {
  "canonical": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T13:20:28Z"
+  "written": "2026-12-23T15:26:43Z"
  },
  "chambers": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T14:02:01Z"
+  "written": "2026-12-23T16:26:56Z"
+ },
+ "opposition": {
+  "branch": "redesign",
+  "commit": "3149206",
+  "uncommitted_files": "0",
+  "written": "2026-12-23T15:36:29Z"
  },
  "patience": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T13:20:37Z"
+  "written": "2026-12-23T15:26:52Z"
  },
  "phase": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T13:28:26Z"
+  "written": "2026-12-23T15:34:27Z"
  },
  "simplex": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T13:29:47Z"
+  "written": "2026-12-23T15:35:48Z"
  },
  "thresholds": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T15:04:51Z"
+  "written": "2026-12-23T17:29:38Z"
  },
  "voting": {
   "branch": "redesign",
-  "commit": "5e2eea6",
+  "commit": "3149206",
   "uncommitted_files": "0",
-  "written": "2026-12-23T13:28:19Z"
+  "written": "2026-12-23T15:34:20Z"
  }
 }
