@@ -1,5 +1,10 @@
 \section{Proofs}\label{app:proofs}
 
+\subsection{Proof of \cref{prop:benchmarks}}
+
+(a) is immediate from \cref{def:power}. (b) $\ybar_j=\sum_qs_qz_{qj}$, which changes by $s_p$ when $z_{pj}$ goes from $0$ to $1$. (c) The outcome on $j$ is $1$ exactly when the parties with position $1$ hold more than half the seats, and changing $z_{pj}$ from $0$ to $1$ changes the outcome exactly when it gives that side a majority it lacked.
+\qed
+
 \subsection{The hung cell with three parties}
 
 Let $v$ be uniform on $\Simp{2}$. We show $\Prob[\min_pv_p\le t,\ \max_pv_p\le\tfrac12]=3t^2$ for $t\le\tfrac14$. Parametrise by $(v_1,v_2)$, uniform with density $2$ on the triangle $\{v_1,v_2\ge0,\ v_1+v_2\le1\}$. On the event $v_3\le t$, write $u=v_3\in[0,t]$. The conditions $v_1\le\tfrac12$ and $v_2=1-u-v_1\le\tfrac12$ confine $v_1$ to $[\tfrac12-u,\tfrac12]$, an interval of length $u$, so the event has area $\int_0^tu\,du=t^2/2$ and probability $t^2$. The three events (one per party) are disjoint when $t\le\tfrac14$, since on the first $v_1,v_2\ge\tfrac12-t\ge\tfrac14$. Summing gives $3t^2$.
@@ -53,7 +58,7 @@ With these proposals every round ends in agreement, so the stated $V$ are the co
 
 \subsection{Proof of \cref{thm:triad}}
 
-\emph{Conventions.} Fractions with $\beta$ in the denominator are read as $+\infty$ at $\beta=0$. If the two sides of \cref{eq:indiff} first meet exactly at $\ell=c+t$ we prove convergence but not existence.
+\emph{The existence condition.} With $\varphi(\ell)$ the pivot's loss and $Q_K$ its status quo loss, ``the pivot strictly prefers this government to the status quo'' is $b-(1+\beta)\varphi(\lstar)>-Q_K$. \emph{Conventions.} Fractions with $\beta$ in the denominator are read as $+\infty$ at $\beta=0$. If the two sides of \cref{eq:indiff} first meet exactly at $\ell=c+t$ we prove convergence but not existence.
 
 
 Let $g(\ell)=u_{\mathrm{in}}(\ell)-u_{\mathrm{out}}(\ell)=b-(1+\beta)\ell+o(\ell)$. Its slope is $-(1+\beta)\pm1$, so $g$ is non-increasing, and strictly decreasing except where the slope is $-\beta$ and $\beta=0$: on the first piece of the niche order, where $g=b+2t>0$, and on the second piece of the centrist order, where $g=b>0$ since one of $b,\beta$ is positive. Also $g(0)=b+o(0)>0$. Hence either $g$ has a unique zero $\lstar\in(0,\bar\ell]$, or $g>0$ on $[0,\bar\ell]$ and we set $\lstar=\bar\ell$.
@@ -83,6 +88,11 @@ So the loss a bloc imposes on the pivot when it proposes, $(b-w_K)/(1+\beta)$, t
   b-(1+\beta)d_X-V_X \;=\; (1-P_X)\,(b-\beta d_X)\;>\;0 ,
 \]
 so acceptance holds strictly for $\delta$ close to $1$. The pivot's proposal is its global optimum. A bloc's proposal is optimal given the pivot's reservation value by \cref{lem:knapsack}, and it prefers proposing to passing because its own proposal is at least as good for it as $z_K$, which it accepts. The pivot accepts by construction and does not pass since $b\ge w_K$. \qed
+
+\subsection{Proof of \cref{prop:regret}}
+
+$W(y)=\sum_j\big[N^1_j(1-y_j)+N^0_jy_j\big]$ where $N^1_j$ and $N^0_j$ are the vote- and salience-weighted masses of parties with position $1$ and $0$ on $j$. Each term is linear in $y_j$ with slope $N^0_j-N^1_j$, minimised at $y^{\mathrm{opt}}_j$, and exceeds its minimum by $\lvert N^1_j-N^0_j\rvert\,\lvert y_j-y^{\mathrm{opt}}_j\rvert$.
+\qed
 
 \subsection{Success, and responsiveness with the choice of partner held fixed}\label{app:fixedpartner}
 

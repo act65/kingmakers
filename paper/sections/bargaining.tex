@@ -39,19 +39,19 @@ There are two blocs $A$ and $B$ and a pivot $K$. The blocs will not govern toget
   \item $T_3$: $A$ and $B$ agree and $K$ dissents (\emph{consensus issues}).
 \end{itemize}
 We call $T_1$ and $T_2$ the \emph{contested issues}.
-Each bloc puts salience $c$ on $T_3$ and $t=(1-c)/2$ on each of $T_1$ and $T_2$. The pivot puts $k$ on $T_3$ and $(1-k)/2$ on each of $T_1,T_2$. Within a kind, salience is spread evenly over many issues. If $c=0$ there are no consensus issues and $k=0$; otherwise $0<k<1$ and $k\ne c$. At least one of $b$ and $\beta$ is positive. The blocs have equal recognition probability and equal status quo loss $Q_X$; the pivot's is $Q_K$.
+Each bloc puts salience $c$ on $T_3$ and $t=(1-c)/2$ on each of $T_1$ and $T_2$. The pivot puts $k$ on $T_3$ and $(1-k)/2$ on each of $T_1,T_2$. Within a kind, salience is spread evenly over many issues. If $c=0$ there are no consensus issues and $k=0$; otherwise $0<k<1$ and $k\ne c$. At least one of $b$ and $\beta$ is positive. The blocs have equal recognition probability and the status quo costs them the same.
 \end{definition}
 
 On $T_1$ and $T_2$ the pivot holds the majority view: it sides with one bloc against the other. On $T_3$ it is a minority of one. A pivot with $k>c$ cares more about the consensus issues than the blocs do, and we call it a \emph{niche} pivot; the Ra'am example is of this kind. By \cref{lem:knapsack} a pivot dealing with bloc $A$ buys consensus issues before $T_2$ issues if $k>c$ and after them if $k<c$.
 
-A deal between the pivot and a bloc is summarised by the bloc's loss $\ell\in[0,c+t]$, the \emph{concession}. Two functions of $\ell$ describe everything else. The pivot's loss $\varphi(\ell)$ is decreasing and piecewise linear, from $\varphi(0)=k+(1-k)/2$ to $\varphi(c+t)=0$. The other bloc's loss from this deal is the \emph{rival loss} $o(\ell)$. Both are written out in \cref{app:proofs}; with no consensus issues, $\varphi(\ell)=\tfrac12-\ell$ and $o(\ell)=1-\ell$.
+A deal between the pivot and a bloc is summarised by the bloc's loss $\ell\in[0,c+t]$, the \emph{concession}; at $\ell=c+t$ the pivot has its whole platform. The loss this deal imposes on the other bloc is the \emph{rival loss} $o(\ell)$, written out in \cref{app:proofs}; with no consensus issues $o(\ell)=1-\ell$.
 
 \begin{theorem}[The pivot's price]\label{thm:triad}
 In the triad, consider symmetric stationary equilibria in which a government forms in the first round and the pivot is equally likely to choose either bloc. As $\delta\to1$ every deal converges to the same concession $\lstar$, the smallest solution in $[0,c+t]$ of
 \begin{equation}\label{eq:indiff}
   b-(1+\beta)\,\ell \;=\; -\,o(\ell),
 \end{equation}
-or $\lstar=c+t$ (the pivot obtains its whole platform) if the left side exceeds the right throughout. Such equilibria exist for $\delta$ close to $1$ if $b-(1+\beta)\varphi(\lstar)>-Q_K$ and do not if the inequality is reversed. Explicitly (boundary conventions are in \cref{app:proofs}):
+or $\lstar=c+t$ (the pivot obtains its whole platform) if the left side exceeds the right throughout. Such equilibria exist for $\delta$ close to $1$ if the pivot strictly prefers this government to the status quo, and do not if it strictly prefers the status quo (\cref{app:proofs} has the condition and the boundary conventions). Explicitly:
 \begin{enumerate}[nosep,label=(\alph*)]
   \item No consensus issues ($c=0$): $\ \lstar=\min\big\{\tfrac12,\ \tfrac{1+b}{2+\beta}\big\}$.
   \item Niche pivot ($k>c>0$): $\ \lstar=\tfrac{b+1-c}{\beta}$ if this is at most $c$, and otherwise $\lstar=\min\big\{c+t,\ c+\tfrac{b+1-(1+\beta)c}{2+\beta}\big\}$.
