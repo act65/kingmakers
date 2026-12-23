@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "code"))
 
 from kingmaker import triad                                   # noqa: E402
 from kingmaker.bargain import Game, loss, solve               # noqa: E402
-from kingmaker.games import banzhaf, shapley_shubik, simple_game  # noqa: E402
+from kingmaker.games import banzhaf, banzhaf_feasible, shapley_shubik, simple_game  # noqa: E402
 from kingmaker.power import (floor_voting, power, random_dictator, regret,  # noqa: E402
                              social_optimum)
 
@@ -95,6 +95,29 @@ def _save(name: str, payload) -> None:
     print(f"wrote results/{name}.json")
 
 
+def _audit(sol, rep) -> dict:
+    """Convergence record of one unit: the baseline solve and its counterfactual solves."""
+    return {"eps": float(sol.eps), "deadlock": bool(sol.deadlock), "cf_n": int(rep.cf_n),
+            "cf_max_eps": float(rep.cf_max_eps), "cf_deadlock": int(rep.cf_deadlock)}
+
+
+def _ok(u: dict) -> bool:
+    """A unit is used if a government forms and every solve behind it converged."""
+    return (not u["deadlock"]) and u["eps"] <= EPS_OK and u.get("cf_max_eps", 0.0) <= EPS_OK
+
+
+def _counts(us) -> dict:
+    us = list(us)
+    return {"n_units": len(us), "n_used": int(sum(_ok(u) for u in us)),
+            "n_deadlock": int(sum(u["deadlock"] for u in us)),
+            "n_unconverged": int(sum((u["eps"] > EPS_OK or u.get("cf_max_eps", 0.0) > EPS_OK)
+                                     and not u["deadlock"] for u in us)),
+            "n_solves": int(sum(1 + u.get("cf_n", 0) for u in us)),
+            "n_cf_deadlock": int(sum(u.get("cf_deadlock", 0) for u in us if _ok(u))),
+            "max_eps": float(max([max(u["eps"], u.get("cf_max_eps", 0.0)) for u in us if _ok(u)]
+                                 or [0.0]))}
+
+
 def _lst(x):
     return np.asarray(x, float).round(6).tolist()
 
@@ -122,7 +145,7 @@ def canonical(workers: int = 1) -> None:
     cases["cordoned triad, no blame"] = triad.make(beta=0.0, **common)
     cases["cordoned triad, blame 2"] = triad.make(beta=2.0, **common)
     cases["triad, niche pivot (c=1/2, k=0.8)"] = triad.make(beta=1.0, c=0.5, k=0.8, **common)
-    cases["triad without cordon"] = triad.make(beta=1.0, cordon=False, **common)
+    cases["triad without cordon"] = triad.make(beta=2.0, cordon=False, **common)
     g = cases["cordoned triad, blame 2"]
     # the rival bloc removed as an option: K may deal with A only
     cases["pivot with one suitor (K-B excluded)"] = Game(
@@ -138,6 +161,7 @@ def canonical(workers: int = 1) -> None:
         out[name] = {
             "s": _lst(game.s), "labels": list(game.labels),
             "banzhaf": _lst(banzhaf(G, game.m)), "shapley": _lst(shapley_shubik(G, game.m)),
+            "banzhaf_feasible": _lst(banzhaf_feasible(G, game.m, game.cordon)),
             "bargaining": _report(game),
             "floor_voting": _report(game, floor_voting),
             "random_dictator": _report(game, random_dictator),
@@ -225,10 +249,10 @@ CHAMBERS = {
     # seats; cordon pairs by index. Sources: official results (see paper appendix).
     "NZ 2017": dict(labels=["National", "Labour", "NZ First", "Green", "ACT"],
                     seats=[56, 46, 9, 8, 1], votes=[44.45, 36.89, 7.20, 6.27, 0.50],
-                    cordon=[(0, 1), (0, 3)]),
+                    cordon=[(0, 1), (0, 3)], main=[(0, 1)]),
     "NZ 1996": dict(labels=["National", "Labour", "NZ First", "Alliance", "ACT", "United"],
-                    seats=[44, 37, 17, 13, 8, 1], votes=[33.87, 28.19, 13.35, 10.10, 6.10, 0.88],
-                    cordon=[(0, 1), (0, 3), (1, 4)]),
+                    seats=[44, 37, 17, 13, 8, 1], votes=[33.84, 28.19, 13.35, 10.10, 6.10, 0.88],
+                    cordon=[(0, 1), (0, 3), (1, 4)], main=[(0, 1)]),
     "49/49/2": dict(labels=["A", "B", "K"], seats=[49, 49, 2], votes=[49, 49, 2],
                     cordon=[(0, 1)]),
     "46/44/10": dict(labels=["A", "B", "K"], seats=[46, 44, 10], votes=[46, 44, 10],
@@ -238,20 +262,33 @@ CHAMBERS = {
 }
 
 
+def _cordon_of(ch: dict, cordon) -> tuple:
+    if cordon == "main":
+        return tuple(map(tuple, ch["main"]))
+    return tuple(map(tuple, ch["cordon"])) if cordon else ()
+
+
 def _chamber_unit(chamber: str, seed: int, J: int, b: float, beta: float, delta: float,
-                  cordon: bool, alpha: float) -> dict:
+                  cordon, alpha: float) -> dict:
+    """``cordon`` is True (all assumed cordons), False (none) or "main" (the two largest only)."""
     ch = CHAMBERS[chamber]
     s = np.array(ch["seats"], float) / sum(ch["seats"])
     z, lam = random_profile(len(s), J, seed, alpha)
     g = Game(z=z, lam=lam, s=s, b=b, beta=beta, delta=delta,
-             cordon=tuple(map(tuple, ch["cordon"])) if cordon else ())
+             cordon=_cordon_of(ch, cordon))
     t0 = time.time()
     sol = solve(g)
     rep = power(g, base=sol)
     v = np.array(ch["votes"], float) / 100.0
+    # regret on the issues where the third party's position is the minority one
+    yopt = social_optimum(g, v)
+    margin = np.abs((v[:, None] * lam * (2.0 * z - 1.0)).sum(axis=0))
+    minority = z[2] != yopt
     return {"Pi": _lst(rep.Pi), "S": _lst(rep.S), "Luck": _lst(rep.Luck),
-            "in_gov": _lst(sol.in_gov), "eps": sol.eps, "deadlock": bool(sol.deadlock),
+            "in_gov": _lst(sol.in_gov), **_audit(sol, rep),
             "regret": regret(g, sol.y_mean, v), "regret_floor": regret(g, floor_voting(g), v),
+            "regret_minority": float(margin[minority] @ np.abs(sol.y_mean - yopt)[minority]),
+            "margin_minority": float(margin[minority].sum() / margin.sum()),
             "regret_rd": float(sum(v[p] * regret(g, z[p], v) for p in range(len(s))) / v.sum()),
             "Pi_floor": _lst(power(g, floor_voting).Pi), "seconds": time.time() - t0}
 
@@ -259,8 +296,9 @@ def _chamber_unit(chamber: str, seed: int, J: int, b: float, beta: float, delta:
 def chambers(workers: int = 1, n: int = 80, J: int = 8) -> None:
     """Ex ante power: the expectation of Pi over random preference profiles."""
     keys = [dict(chamber=ch, seed=sd, J=J, b=0.3, beta=beta, delta=0.95, cordon=cordon, alpha=1.0)
-            for ch in CHAMBERS for cordon in (True, False) for beta in (0.0, 1.0)
-            for sd in range(n)]
+            for ch in CHAMBERS
+            for cordon in ((True, False, "main") if "main" in CHAMBERS[ch] else (True, False))
+            for beta in (0.0, 1.0) for sd in range(n)]
     units = _map("chambers", "_chamber_unit", keys, workers)
     out = {}
     for u in units:
@@ -272,18 +310,20 @@ def chambers(workers: int = 1, n: int = 80, J: int = 8) -> None:
         ch = CHAMBERS[tag.split("|")[0]]
         s = np.array(ch["seats"], float) / sum(ch["seats"])
         G = simple_game(s)
-        ok = [u for u in us if not u["deadlock"] and u["eps"] <= EPS_OK]
+        mode = tag.split("|")[1].split("=")[1]
+        cord = _cordon_of(ch, {"True": True, "False": False}.get(mode, mode))
+        ok = [u for u in us if _ok(u)]
         def stat(field):
             a = np.array([u[field] for u in ok], float)
             return {"mean": _lst(a.mean(axis=0)), "se": _lst(a.std(axis=0) / np.sqrt(len(a)))}
         summary[tag] = {
             "labels": ch["labels"], "seats": _lst(s), "votes": _lst(np.array(ch["votes"]) / 100),
-            "banzhaf": _lst(banzhaf(G, len(s))), "n": len(us), "n_formed": len(ok),
-            "max_eps": float(max(u["eps"] for u in ok)),
-            "n_unconverged": int(sum(u["eps"] > EPS_OK for u in us)),
-            "n_deadlock": int(sum(u["deadlock"] for u in us)),
+            "banzhaf": _lst(banzhaf(G, len(s))),
+            "banzhaf_feasible": _lst(banzhaf_feasible(G, len(s), cord)),
+            "n": len(us), "n_formed": len(ok), **_counts(us),
             **{f: stat(f) for f in ("Pi", "S", "Luck", "in_gov", "Pi_floor", "regret",
-                                    "regret_floor", "regret_rd")},
+                                    "regret_floor", "regret_rd", "regret_minority",
+                                    "margin_minority")},
         }
     _save("chambers", summary)
 
@@ -298,7 +338,7 @@ def _simplex_unit(v: list, seed: int, rho: str, delta: float, cordon: bool, J: i
              cordon=((0, 1),) if cordon else ())
     sol = solve(g)
     rep = power(g, base=sol)
-    return {"Pi": _lst(rep.Pi), "S": _lst(rep.S), "eps": sol.eps, "deadlock": bool(sol.deadlock)}
+    return {"Pi": _lst(rep.Pi), "S": _lst(rep.S), **_audit(sol, rep)}
 
 
 def simplex(workers: int = 1, n: int = 60, J: int = 8) -> None:
@@ -327,7 +367,7 @@ def simplex(workers: int = 1, n: int = 60, J: int = 8) -> None:
     cells, line = {}, {}
     for u in units:
         k = u["_key"]
-        if u["deadlock"]:
+        if not _ok(u):
             continue
         if k["rho"] == "uniform":
             cell = [c for c, v in reps.items() if v == k["v"]][0]
@@ -338,9 +378,7 @@ def simplex(workers: int = 1, n: int = 60, J: int = 8) -> None:
                          "n": len(a)} for t, a in cells.items()},
            "line": {t: {"Pi": _lst(np.mean(a, axis=0)), "se": _lst(np.std(a, axis=0) / np.sqrt(len(a))),
                         "n": len(a)} for t, a in line.items()},
-           "xs": xs, "n_units": len(units),
-           "deadlocks": int(sum(u["deadlock"] for u in units)),
-           "max_eps": float(max(u["eps"] for u in units))}
+           "xs": xs, **_counts(units), "deadlocks": int(sum(u["deadlock"] for u in units))}
     _save("simplex", out)
 
 
@@ -373,8 +411,7 @@ def _threshold_unit(seed: int, J: int, b: float, beta: float, delta: float, conc
             y = sol.y_mean
             S = 1.0 - loss(full, y)
             memo[alive] = {"Pi": _lst(Pi), "S": _lst(S), "regret": regret(full, y, v),
-                           "hung": bool(s.max() <= 0.5), "eps": sol.eps,
-                           "deadlock": bool(sol.deadlock), "n_alive": len(idx),
+                           "hung": bool(s.max() <= 0.5), **_audit(sol, rep), "n_alive": len(idx),
                            "wasted": float(1.0 - v[idx].sum())}
         rows[str(tau)] = memo[alive]
     return {"v": _lst(v), "rows": rows}
@@ -389,7 +426,7 @@ def thresholds(workers: int = 1, n: int = 200, J: int = 8) -> None:
                                "total_power", "small_kappa")}
         for u in units:
             r = u["rows"][str(tau)]
-            if r["deadlock"] or r["eps"] > EPS_OK:
+            if not _ok(r):
                 continue
             v, Pi = np.array(u["v"]), np.array(r["Pi"])
             acc["PD"].append(0.5 * np.abs(Pi - v).sum())
@@ -404,12 +441,52 @@ def thresholds(workers: int = 1, n: int = 200, J: int = 8) -> None:
         out["rows"][str(tau)] = {k: {"mean": float(np.nanmean(a)), "se": float(np.nanstd(a) / np.sqrt(len(a)))}
                                  for k, a in acc.items()}
         out["rows"][str(tau)]["n"] = len(acc["PD"])
-    alleps = [r["eps"] for u in units for r in u["rows"].values()]
-    out["max_eps"] = float(max(e for e in alleps if e <= EPS_OK))
-    out["n_unconverged"] = int(sum(e > EPS_OK for e in alleps))
-    out["n_solves"] = len(alleps)
-    out["deadlocks"] = int(sum(r["deadlock"] for u in units for r in u["rows"].values()))
+    # one record per distinct parliament of each electorate (thresholds that admit the
+    # same parties share a parliament)
+    games = [r for u in units for r in {json.dumps(r, sort_keys=True): r
+                                        for r in u["rows"].values()}.values()]
+    out.update(_counts(games))
+    out["n_electorates"] = len(units)
+    out["deadlocks"] = out["n_deadlock"]
     _save("thresholds", out)
+
+
+# --- E7: how opposed the two large parties are ------------------------------------------
+
+def _opposition_unit(q: float, seed: int, cordon: bool, J: int, b: float, beta: float,
+                     delta: float) -> dict:
+    """Hung three-party chamber. On each issue party B opposes party A with probability
+    ``q`` and otherwise takes an independent position; ``q = 0`` is the i.i.d. profile used
+    elsewhere and ``q = 1`` is two blocs that disagree on everything."""
+    z, lam = random_profile(3, J, seed)
+    rng = np.random.default_rng(50_000 + seed)
+    opp = rng.random(J) < q
+    z[1] = np.where(opp, 1.0 - z[0], z[1])
+    g = Game(z=z, lam=lam, s=np.array([0.4, 0.35, 0.25]), b=b, beta=beta, delta=delta,
+             cordon=((0, 1),) if cordon else ())
+    sol = solve(g)
+    rep = power(g, base=sol)
+    return {"Pi": _lst(rep.Pi), "S": _lst(rep.S), "in_gov": _lst(sol.in_gov),
+            "regret": regret(g, sol.y_mean), **_audit(sol, rep)}
+
+
+def opposition(workers: int = 1, n: int = 80, J: int = 8) -> None:
+    """Does the cordon matter when the parties it separates are opposed anyway?"""
+    qs = [0.0, 0.25, 0.5, 0.75, 0.9, 1.0]
+    keys = [dict(q=q, seed=sd, cordon=c, J=J, b=0.3, beta=1.0, delta=0.95)
+            for q in qs for c in (True, False) for sd in range(n)]
+    units = _map("opposition", "_opposition_unit", keys, workers)
+    rows = {}
+    for u in units:
+        if _ok(u):
+            rows.setdefault(f"{u['_key']['q']}|cordon={u['_key']['cordon']}", []).append(u)
+    out = {"qs": qs, **_counts(units), "rows": {}}
+    for tag, us in rows.items():
+        def stat(f):
+            a = np.array([u[f] for u in us], float)
+            return {"mean": _lst(a.mean(axis=0)), "se": _lst(a.std(axis=0) / np.sqrt(len(a)))}
+        out["rows"][tag] = {"n": len(us), **{f: stat(f) for f in ("Pi", "S", "in_gov", "regret")}}
+    _save("opposition", out)
 
 
 # --- E8: strategic voting --------------------------------------------------------------
@@ -533,7 +610,7 @@ def timing(workers: int = 1) -> None:
 
 
 COMMANDS = {f.__name__: f for f in (canonical, phase, patience, chambers, simplex,
-                                    thresholds, voting, timing)}
+                                    opposition, thresholds, voting, timing)}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

@@ -232,10 +232,12 @@ def chambers():
         c = d[f"{ch}|cordon=True|beta=1.0"]
         n = len(c["labels"])
         x = np.arange(n)
-        w = 0.26
-        ax.bar(x - w - 0.01, c["votes"], w, color=NULL, label="vote share")
-        ax.bar(x, c["banzhaf"], w, color=YELLOW, label="Banzhaf index")
-        ax.bar(x + w + 0.01, c["Pi"]["mean"], w, color=BLUE, label="power $\\bar\\Pi$",
+        w = 0.2
+        ax.bar(x - 1.5 * w, c["votes"], w * 0.94, color=NULL, label="vote share")
+        ax.bar(x - 0.5 * w, c["banzhaf"], w * 0.94, color=YELLOW, label="Banzhaf, seats only")
+        ax.bar(x + 0.5 * w, c["banzhaf_feasible"], w * 0.94, color=ORANGE,
+               label="Banzhaf, with cordons")
+        ax.bar(x + 1.5 * w, c["Pi"]["mean"], w * 0.94, color=BLUE, label="power $\\bar\\Pi$",
                yerr=2 * np.array(c["Pi"]["se"]), error_kw={"lw": 0.8, "ecolor": INK2})
         ax.set_xticks(x, c["labels"], fontsize=7)
         ax.set_title(ch)
@@ -244,8 +246,8 @@ def chambers():
     axes[0].set_ylabel("share")
     save(fig, "chambers")
 
-    head = ("\\begin{tabular}{@{}lllllrrrrr@{}}\n\\toprule\n"
-            "Chamber & Cordon & $\\beta$ & Party & Votes & Banzhaf & $\\bar\\Pi$ & $\\bar S$ & "
+    head = ("\\begin{tabular}{@{}lllllrrrrrr@{}}\n\\toprule\n"
+            "Chamber & Cordon & $\\beta$ & Party & Votes & Bz & Bz$^{c}$ & $\\bar\\Pi$ & $\\bar S$ & "
             "$\\Pr[\\text{gov}]$ & $\\bar\\Pi/v$ \\\\\n\\midrule\n")
     for name, pick in (("chambers", lambda ch: ch.startswith("NZ")),
                        ("chambers-stylised", lambda ch: not ch.startswith("NZ"))):
@@ -256,15 +258,44 @@ def chambers():
                 continue
             for i, lab in enumerate(c["labels"]):
                 rows.append(" & ".join([
-                    ch if i == 0 else "", ("yes" if "True" in cordon else "no") if i == 0 else "",
+                    ch if i == 0 else "",
+                    {"True": "all", "False": "none", "main": "main"}[cordon.split("=")[1]] if i == 0 else "",
                     beta.split("=")[1] if i == 0 else "", lab, fmt(c["votes"][i], 3),
-                    fmt(c["banzhaf"][i]), fmt(c["Pi"]["mean"][i]), fmt(c["S"]["mean"][i]),
+                    fmt(c["banzhaf"][i]), fmt(c["banzhaf_feasible"][i]),
+                    fmt(c["Pi"]["mean"][i]), fmt(c["S"]["mean"][i]),
                     fmt(c["in_gov"]["mean"][i]),
                     fmt(c["Pi"]["mean"][i] / c["votes"][i], 1)]) + r" \\")
             rows.append(r"\addlinespace")
         (GEN / f"{name}.tex").write_text(
             head + "\n".join(rows[:-1]) + "\n\\bottomrule\n\\end{tabular}\n")
     print("wrote paper/generated/chambers.tex")
+
+
+# --- opposition ---------------------------------------------------------------------------
+
+def opposition():
+    d = load("opposition")
+    if d is None:
+        return
+    qs = d["qs"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), sharey=True)
+    for ax, cordon, title in zip(axes, (True, False), ("Cordon between the two large parties",
+                                                       "No cordon")):
+        for idx, col, lab in ((2, AQUA, "third party"), (0, BLUE, "large parties (mean)")):
+            if idx == 2:
+                m = np.array([d["rows"][f"{q}|cordon={cordon}"]["Pi"]["mean"][2] for q in qs])
+                se = np.array([d["rows"][f"{q}|cordon={cordon}"]["Pi"]["se"][2] for q in qs])
+            else:
+                m = np.array([np.mean(d["rows"][f"{q}|cordon={cordon}"]["Pi"]["mean"][:2]) for q in qs])
+                se = np.array([np.mean(d["rows"][f"{q}|cordon={cordon}"]["Pi"]["se"][:2]) for q in qs])
+            ax.fill_between(qs, m - 2 * se, m + 2 * se, color=col, alpha=0.18, lw=0)
+            ax.plot(qs, m, color=col, marker="o", ms=3, label=lab)
+        ax.set_title(title)
+        ax.set_xlabel("probability that the large parties oppose each other on an issue")
+        ax.set_ylim(0, 1)
+    axes[0].set_ylabel("ex ante power $\\bar\\Pi$")
+    axes[1].legend(fontsize=7.5, loc="center right")
+    save(fig, "opposition")
 
 
 # --- thresholds ---------------------------------------------------------------------------
@@ -330,6 +361,13 @@ def voting():
 def numbers():
     """Every number the prose quotes, as a LaTeX macro read from a results file."""
     out, eps = [], []
+    tally = {"n_units": 0, "n_used": 0, "n_unconverged": 0, "n_deadlock": 0, "n_solves": 0,
+             "n_cf_deadlock": 0}
+
+    def count(c):
+        for k in tally:
+            tally[k] += c.get(k, 0)
+        eps.append(c.get("max_eps", 0.0))
 
     def M(name, value, nd=2):
         out.append(f"\\newcommand{{\\num{name}}}{{{value:.{nd}f}}}")
@@ -359,12 +397,24 @@ def numbers():
             for lab, x in zip("ABK", pi):
                 M(name + lab, x)
             M(name + "Total", sum(pi))
+            for lab, x in zip("ABK", d["cells"][tag]["se"]):
+                M(name + lab + "se", x)
+        out.append(f"\\newcommand{{\\numCellN}}{{{d['cells']['hung|cordon=True']['n']}}}")
         for delta, name in (("0.8", "Low"), ("0.95", "Mid"), ("0.995", "High")):
             xs = d["xs"]
             M(f"Line{name}Small", d["line"][f"{delta}|{xs[0]}"]["Pi"][2])
             M(f"Line{name}Large", d["line"][f"{delta}|{xs[-1]}"]["Pi"][2])
             M(f"Line{name}Kappa", d["line"][f"{delta}|{xs[0]}"]["Pi"][2] / xs[0], 0)
-        eps.append(d.get("max_eps", 0.0))
+        count(d)
+    d = load("opposition")
+    if d is not None:
+        for q, name in (("0.0", "Indep"), ("0.5", "Half"), ("1.0", "Opposed")):
+            for cordon, cn in ((True, "Cordon"), (False, "Open")):
+                r = d["rows"][f"{q}|cordon={cordon}"]
+                M(f"Opp{name}{cn}K", r["Pi"]["mean"][2])
+                M(f"Opp{name}{cn}A", (r["Pi"]["mean"][0] + r["Pi"]["mean"][1]) / 2)
+                M(f"Opp{name}{cn}NoK", 1.0 - r["in_gov"]["mean"][2])
+        count(d)
     d = load("voting")
     if d is not None:
         ally = d["scenarios"]["ally"]
@@ -381,7 +431,9 @@ def numbers():
     if d is not None:
         for ch, name in (("NZ 2017", "NZseventeen"), ("NZ 1996", "NZninetysix"),
                          ("46/44/10", "Whole"), ("46/44/5/5", "Split"), ("49/49/2", "Triad")):
-            for cordon, cn in ((True, ""), (False, "Open")):
+            for cordon, cn in ((True, ""), (False, "Open"), ("main", "Main")):
+                if f"{ch}|cordon={cordon}|beta=1.0" not in d:
+                    continue
                 c = d[f"{ch}|cordon={cordon}|beta=1.0"]
                 for i, lab in enumerate(c["labels"]):
                     key = name + cn + "".join(w for w in lab.replace("1", "one").replace("2", "two").split())
@@ -389,15 +441,18 @@ def numbers():
                     M(key + "Kappa", c["Pi"]["mean"][i] / c["votes"][i], 1)
                     M(key + "Gov", c["in_gov"]["mean"][i])
                     M(key + "Floor", c["Pi_floor"]["mean"][i])
+                    M(key + "Banz", c["banzhaf"][i])
+                    M(key + "BanzF", c["banzhaf_feasible"][i])
                 M(name + cn + "Total", sum(c["Pi"]["mean"]))
                 M(name + cn + "Regret", c["regret"]["mean"], 3)
                 M(name + cn + "RegretFloor", c["regret_floor"]["mean"], 3)
                 M(name + cn + "RegretRD", c["regret_rd"]["mean"], 3)
+                M(name + cn + "RegretMinorityShare",
+                  100 * c["regret_minority"]["mean"] / c["regret"]["mean"], 0)
+                M(name + cn + "MarginMinorityShare", 100 * c["margin_minority"]["mean"], 0)
         out.append(f"\\newcommand{{\\numChamberN}}{{{next(iter(d.values()))['n']}}}")
-        out.append(f"\\newcommand{{\\numChamberDeadlocks}}{{{sum(c['n_deadlock'] for c in d.values())}}}")
-        out.append(f"\\newcommand{{\\numChamberUnconverged}}{{{sum(c['n_unconverged'] for c in d.values())}}}")
-        out.append(f"\\newcommand{{\\numChamberSolves}}{{{sum(c['n'] for c in d.values())}}}")
-        eps += [c["max_eps"] for c in d.values()]
+        for c in d.values():
+            count(c)
     d = load("thresholds")
     if d is not None:
         for tau, name in (("0.0", "Zero"), ("0.05", "Five"), ("0.1", "Ten")):
@@ -408,10 +463,12 @@ def numbers():
             M(f"Thr{name}KappaMax", r["kappa_max"]["mean"], 1)
             M(f"Thr{name}PD", r["PD"]["mean"]); M(f"Thr{name}Regret", r["regret"]["mean"], 3)
             M(f"Thr{name}Total", r["total_power"]["mean"])
-        out.append(f"\\newcommand{{\\numThrN}}{{{d['n_solves'] // len(d['taus'])}}}")
-        out.append(f"\\newcommand{{\\numThrUnconverged}}{{{d['n_unconverged']}}}")
-        out.append(f"\\newcommand{{\\numThrSolves}}{{{d['n_solves']}}}")
-        eps.append(d.get("max_eps", 0.0))
+        out.append(f"\\newcommand{{\\numThrN}}{{{d['n_electorates']}}}")
+        count(d)
+    for k, name in (("n_units", "Units"), ("n_used", "UnitsUsed"), ("n_unconverged", "UnitsUnconverged"),
+                    ("n_deadlock", "UnitsDeadlock"), ("n_solves", "Solves"),
+                    ("n_cf_deadlock", "CfDeadlock")):
+        out.append(f"\\newcommand{{\\num{name}}}{{{tally[k]:,}}}".replace(",", "{,}"))
     mx = max(eps) if eps else 0.0
     mant, expo = f"{mx:.1e}".split("e")
     out.append(f"\\newcommand{{\\numMaxEps}}{{{mant}\\times10^{{{int(expo)}}}}}")
@@ -422,5 +479,6 @@ def numbers():
 
 
 if __name__ == "__main__":
-    for f in (canonical, phase, patience, simplex, chambers, thresholds, voting, numbers):
+    for f in (canonical, phase, patience, simplex, opposition, chambers, thresholds, voting,
+              numbers):
         f()

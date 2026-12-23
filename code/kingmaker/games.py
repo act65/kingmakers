@@ -121,6 +121,22 @@ def banzhaf(G: frozenset, m: int) -> np.ndarray:
     return _normalise(raw)
 
 
+def banzhaf_feasible(G: frozenset, m: int, cordon=()) -> np.ndarray:
+    """Banzhaf index counting swings only in coalitions that contain no cordoned pair.
+
+    A member is critical in a feasible winning coalition if the coalition loses without
+    it. With no cordon this is :func:`banzhaf`.
+    """
+    raw = np.zeros(m)
+    for S in G:
+        if any((S >> a) & 1 and (S >> b) & 1 for a, b in cordon):
+            continue
+        for p in members(S, m):
+            if (S & ~(1 << p)) not in G:
+                raw[p] += 1.0
+    return _normalise(raw)
+
+
 def shapley_shubik(G: frozenset, m: int) -> np.ndarray:
     """Shapley--Shubik index: probability of being pivotal in a uniform random order.
 

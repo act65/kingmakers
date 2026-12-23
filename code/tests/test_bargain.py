@@ -219,3 +219,30 @@ class TestPower:
         assert rep.Pi[K] > e + 0.1
         assert rep.Pi[K] == pytest.approx((1 + e) / 2, abs=0.03)
         assert rep.S[K] == pytest.approx((1 + e) / 2, abs=0.03)       # success, unconditional
+
+
+def test_banzhaf_with_cordons_separates_the_pivot():
+    """NZ 2017 seats: seats alone give National 1/2; among coalitions the cordons allow,
+    NZ First is critical in all four and the others in two each."""
+    from kingmaker.games import banzhaf, banzhaf_feasible, simple_game
+    s = np.array([56, 46, 9, 8, 1]) / 120
+    G = simple_game(s)
+    np.testing.assert_allclose(banzhaf(G, 5), [0.5, 1 / 6, 1 / 6, 1 / 6, 0], atol=1e-12)
+    np.testing.assert_allclose(banzhaf_feasible(G, 5, ((0, 1), (0, 3))),
+                               [0.2, 0.2, 0.4, 0.2, 0.0], atol=1e-12)
+    np.testing.assert_allclose(banzhaf_feasible(G, 5), banzhaf(G, 5), atol=1e-12)
+
+
+def test_power_is_invariant_to_relabelling_the_blocs():
+    """Swapping the two cordoned parties swaps their power and leaves the third's alone:
+    the solver has no preference between party indices."""
+    from kingmaker.power import power
+    rng = np.random.default_rng(3)
+    z = rng.integers(0, 2, size=(3, 6)).astype(float)
+    lam = rng.dirichlet(np.ones(6), size=3)
+    kw = dict(s=np.array([0.4, 0.35, 0.25]), b=0.3, beta=1.0, delta=0.95, cordon=((0, 1),))
+    a = power(Game(z=z, lam=lam, **kw))
+    perm = [1, 0, 2]
+    b = power(Game(z=z[perm], lam=lam[perm], **kw))
+    np.testing.assert_allclose(b.Pi, a.Pi[perm], atol=2e-3)
+    assert a.cf_n == 18 and a.cf_max_eps < 1e-3

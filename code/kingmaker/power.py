@@ -53,6 +53,9 @@ class PowerReport:
     S: np.ndarray            # (m,) success
     Luck: np.ndarray         # (m,)
     y: np.ndarray            # (J,) baseline expected policy
+    cf_n: int = 0            # counterfactual equilibrium computations (bargaining only)
+    cf_max_eps: float = 0.0  # largest exploitability among them
+    cf_deadlock: int = 0     # how many ended with no government
 
     def kappa(self, v: Optional[np.ndarray] = None, s: Optional[np.ndarray] = None) -> np.ndarray:
         """Power per vote. Random party dictatorship gives exactly 1 for everyone."""
@@ -70,9 +73,17 @@ def power(g: Game, mechanism: Optional[Mechanism] = None, base: Optional[Solutio
     if mechanism is None:
         base = solve(g, **solver_kw) if base is None else base
         y0 = base.y_mean
-        mech: Mechanism = lambda h: solve(h, V0=base.V, **solver_kw).y_mean
+        audit = {"n": 0, "eps": 0.0, "dead": 0}
+
+        def mech(h: Game) -> np.ndarray:
+            sol = solve(h, V0=base.V, **solver_kw)
+            audit["n"] += 1
+            audit["eps"] = max(audit["eps"], float(sol.eps))
+            audit["dead"] += int(sol.deadlock)
+            return sol.y_mean
     else:
         mech = mechanism
+        audit = {"n": 0, "eps": 0.0, "dead": 0}
         y0 = mech(g)
     m, J = g.m, g.J
     r = np.zeros((m, J))
@@ -85,7 +96,8 @@ def power(g: Game, mechanism: Optional[Mechanism] = None, base: Optional[Solutio
     luck = success - r
     Pi = (g.lam * r).sum(axis=1)
     S = (g.lam * success).sum(axis=1)
-    return PowerReport(r=r, success=success, luck=luck, Pi=Pi, S=S, Luck=S - Pi, y=y0)
+    return PowerReport(r=r, success=success, luck=luck, Pi=Pi, S=S, Luck=S - Pi, y=y0,
+                       cf_n=audit["n"], cf_max_eps=audit["eps"], cf_deadlock=audit["dead"])
 
 
 # --- mechanisms --------------------------------------------------------------
