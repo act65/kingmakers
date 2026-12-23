@@ -489,6 +489,98 @@ def opposition(workers: int = 1, n: int = 80, J: int = 8) -> None:
     _save("opposition", out)
 
 
+# --- E9: a pivot that leans towards one bloc ---------------------------------------------
+
+def _lean_unit(n_near: int, seed: int, cordon: bool, sal: str, J: int, b: float, beta: float,
+               delta: float) -> dict:
+    """Two blocs opposed on every issue and a third party that agrees with the first bloc on
+    ``n_near`` of the ``J`` issues (a random set) and with the second on the rest.
+    ``n_near = J/2`` is the symmetric triad; ``n_near = J`` is a clone of the first bloc.
+    ``sal`` is "random" (Dirichlet saliences, as elsewhere) or "even" (nearly uniform)."""
+    rng = np.random.default_rng(70_000 + seed)
+    zA = rng.integers(0, 2, size=J).astype(float)
+    near = np.zeros(J, bool)
+    near[rng.permutation(J)[:n_near]] = True
+    z = np.stack([zA, 1.0 - zA, np.where(near, zA, 1.0 - zA)])
+    if sal == "random":
+        lam = rng.dirichlet(np.ones(J), size=3)
+    else:
+        lam = np.exp(0.05 * rng.standard_normal((3, J)))
+        lam /= lam.sum(axis=1, keepdims=True)
+    g = Game(z=z, lam=lam, s=np.array([0.4, 0.35, 0.25]), b=b, beta=beta, delta=delta,
+             cordon=((0, 1),) if cordon else ())
+    sol = solve(g)
+    rep = power(g, base=sol)
+    return {"Pi": _lst(rep.Pi), "S": _lst(rep.S), "in_gov": _lst(sol.in_gov),
+            "regret": regret(g, sol.y_mean), **_audit(sol, rep)}
+
+
+def _rows(units, tag, fields):
+    rows = {}
+    for u in units:
+        if _ok(u):
+            rows.setdefault(tag(u["_key"]), []).append(u)
+    out = {}
+    for t, us in rows.items():
+        def stat(f):
+            a = np.array([u[f] for u in us], float)
+            return {"mean": _lst(a.mean(axis=0)), "se": _lst(a.std(axis=0) / np.sqrt(len(a)))}
+        out[t] = {"n": len(us), **{f: stat(f) for f in fields}}
+    return out
+
+
+def lean(workers: int = 1, n: int = 60, J: int = 12) -> None:
+    """Power of the third party as its platform moves from the middle to one bloc."""
+    ns = list(range(J // 2, J + 1))
+    variants = [("even", True, 0.95), ("even", True, 0.99), ("random", True, 0.95),
+                ("random", False, 0.95)]
+    keys = [dict(n_near=k, seed=sd, cordon=c, sal=sal, J=J, b=0.3, beta=1.0, delta=dl)
+            for sal, c, dl in variants for k in ns for sd in range(n)]
+    units = _map("lean", "_lean_unit", keys, workers)
+    tag = lambda k: f"{k['sal']}|cordon={k['cordon']}|delta={k['delta']}|{k['n_near']}"
+    _save("lean", {"J": J, "ns": ns, "b": 0.3, "beta": 1.0,
+                   "variants": [list(v) for v in variants], **_counts(units),
+                   "rows": _rows(units, tag, ("Pi", "S", "in_gov", "regret"))})
+
+
+# --- E10: a centre of several parties -----------------------------------------------------
+
+CENTRES = {"symmetric": (0.45, 0.45), "asymmetric": (0.46, 0.44)}
+
+
+def _centre_unit(design: str, n_centre: int, seed: int, J: int, b: float, beta: float,
+                 delta: float) -> dict:
+    """Two cordoned blocs opposed on every issue, and a centre holding the remaining tenth
+    of the seats split equally among ``n_centre`` parties with independent random platforms.
+    With equal blocs each needs a majority of the centre parties; with 46 and 44 seats the
+    larger bloc needs fewer of them than the smaller."""
+    sA, sB = CENTRES[design]
+    m = 2 + n_centre
+    z, lam = random_profile(m, J, 90_000 + seed)
+    z[1] = 1.0 - z[0]
+    s = np.array([sA, sB] + [(1.0 - sA - sB) / n_centre] * n_centre)
+    g = Game(z=z, lam=lam, s=s, b=b, beta=beta, delta=delta, cordon=((0, 1),))
+    sol = solve(g)
+    rep = power(g, base=sol)
+    G = simple_game(s)
+    return {"Pi": _lst(rep.Pi), "S": _lst(rep.S), "in_gov": _lst(sol.in_gov),
+            "regret": regret(g, sol.y_mean),
+            "banzhaf_feasible": _lst(banzhaf_feasible(G, m, ((0, 1),))), **_audit(sol, rep)}
+
+
+def centre(workers: int = 1, n: int = 48, J: int = 8) -> None:
+    """Does a pivot keep its power when it has to share the middle?"""
+    ncs = [1, 2, 3, 4, 5]
+    keys = [dict(design=d, n_centre=k, seed=sd, J=J, b=0.3, beta=1.0, delta=0.95)
+            for d in CENTRES for k in ncs for sd in range(n)]
+    units = _map("centre", "_centre_unit", keys, workers)
+    tag = lambda k: f"{k['design']}|{k['n_centre']}"
+    _save("centre", {"ncs": ncs, "designs": {d: list(v) for d, v in CENTRES.items()},
+                     **_counts(units),
+                     "rows": _rows(units, tag, ("Pi", "S", "in_gov", "regret",
+                                                "banzhaf_feasible"))})
+
+
 # --- E8: strategic voting --------------------------------------------------------------
 
 def _softmax_draws(vbar: np.ndarray, eps: np.ndarray, sigma: float) -> np.ndarray:
@@ -610,7 +702,7 @@ def timing(workers: int = 1) -> None:
 
 
 COMMANDS = {f.__name__: f for f in (canonical, phase, patience, chambers, simplex,
-                                    opposition, thresholds, voting, timing)}
+                                    opposition, lean, centre, thresholds, voting, timing)}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
