@@ -40,12 +40,19 @@ def _seats():
     return s
 
 
-def unit(seed: int) -> dict:
+OPEN = ((4, 1), (4, 2))                            # variant: National and the left may govern together
+
+
+def unit_open(seed: int) -> dict:
+    return unit(seed, OPEN)
+
+
+def unit(seed: int, cordon=CORDON) -> dict:
     rng = np.random.default_rng(seed)
     J = 8
     z = rng.integers(0, 2, size=(5, J)).astype(float)
     lam = rng.dirichlet(np.ones(J), size=5)
-    g = Game(z=z, lam=lam, s=_seats(), b=0.3, beta=1.0, delta=0.95, cordon=CORDON)
+    g = Game(z=z, lam=lam, s=_seats(), b=0.3, beta=1.0, delta=0.95, cordon=cordon)
     sol = solve(g)
     rep = power(g, base=sol)
     return {"seed": seed, "Pi": [float(x) for x in rep.Pi], "S": [float(x) for x in rep.S],
@@ -64,6 +71,13 @@ def compute(workers: int, n: int = 48) -> dict:
     out = {"players": PLAYERS, "n": n, "n_used": len(ok),
            "Pi": a.mean(axis=0).tolist(), "se": (a.std(axis=0) / np.sqrt(len(ok))).tolist(),
            "S": np.array([u["S"] for u in ok]).mean(axis=0).tolist()}
+    with ProcessPoolExecutor(workers) as ex:
+        us = list(ex.map(unit_open, range(n)))
+    ok = [u for u in us if not u["deadlock"] and max(u["eps"], u["cf_max_eps"]) <= 1e-3]
+    a = np.array([u["Pi"] for u in ok])
+    out["open"] = {"n_used": len(ok), "Pi": a.mean(axis=0).tolist(),
+                   "se": (a.std(axis=0) / np.sqrt(len(ok))).tolist(),
+                   "in_gov": np.array([u["in_gov"] for u in ok]).mean(axis=0).tolist()}
     OUT.write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
     return out
