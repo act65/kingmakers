@@ -140,7 +140,7 @@ def figures():
     ax.set_title("Step one: votes become seats (number of seats above each bar)")
     fig.savefig(F.FIG / "blog-step1.png", dpi=220); plt.close(fig)
     # 2. seats to possible governments
-    fig, ax = plt.subplots(figsize=(6.4, 1.7))
+    fig, ax = plt.subplots(figsize=(6.4, 1.9))
     strip = [("Labour", 36, F.ORANGE), ("Green", 17, F.ORANGE), ("TPM", 5, F.ORANGE),
              ("Opportunity", 7, F.AQUA), ("NZ First", 12, F.BLUE), ("ACT", 13, F.BLUE),
              ("National", 40, F.BLUE)]
@@ -150,13 +150,13 @@ def figures():
         ax.text(left + n / 2, 0, f"{name}\n{n}" if n > 8 else f"{n}", ha="center", va="center",
                 fontsize=7, color="white" if col != F.AQUA else F.INK)
         left += n
-    ax.text(58.6, 0.42, "Opportunity", ha="left", fontsize=7, color=F.INK)
-    ax.text(57.6, 0.42, "Te Pāti Māori", ha="right", fontsize=7, color=F.INK)
-    ax.axvline(65, color=F.INK, lw=1.2, ls=(0, (4, 3)))
-    ax.text(65, -0.52, "half of 130 seats: a government needs 66", ha="center", fontsize=7.5, color=F.INK)
+    ax.text(64.3, 0.56, "Opportunity", ha="right", fontsize=7, color=F.INK)
+    ax.text(57.6, 0.38, "Te Pāti Māori", ha="right", fontsize=7, color=F.INK)
+    ax.plot([65, 65], [-0.4, 0.72], color=F.INK, lw=1.2, ls=(0, (4, 3)))
+    ax.text(65, -0.58, "half of 130 seats: a government needs 66", ha="center", fontsize=7.5, color=F.INK)
     ax.text(18, -0.52, "the left: 58", ha="center", fontsize=7.5, color=F.INK2)
     ax.text(112, -0.52, "the right: 65", ha="center", fontsize=7.5, color=F.INK2)
-    ax.set_xlim(0, 130); ax.set_ylim(-0.7, 0.6); ax.axis("off")
+    ax.set_xlim(0, 130); ax.set_ylim(-0.75, 0.78); ax.axis("off")
     ax.set_title("Step two: seats become possible governments")
     fig.savefig(F.FIG / "blog-step2.png", dpi=220); plt.close(fig)
     # 3. votes against power
