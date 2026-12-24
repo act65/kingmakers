@@ -83,10 +83,47 @@ def compute(workers: int, n: int = 48) -> dict:
     return out
 
 
+def unit_corr(args) -> dict:
+    """Positions with a left-right structure. A reference platform is drawn at random. Each
+    party of the right takes its side of an issue with probability ``p``, the left takes the
+    other side with probability ``p``, and Opportunity is a coin flip. Saliences are random."""
+    seed, p, open_ = args
+    rng = np.random.default_rng(10_000 + seed)
+    J = 8
+    ref = rng.integers(0, 2, size=J).astype(float)
+    agree = np.array([p, p, p, 0.5, 1.0 - p])           # probability of siding with ref
+    z = np.where(rng.random((5, J)) < agree[:, None], ref, 1.0 - ref)
+    lam = rng.dirichlet(np.ones(J), size=5)
+    g = Game(z=z, lam=lam, s=_seats(), b=0.3, beta=1.0, delta=0.95,
+             cordon=OPEN if open_ else CORDON)
+    sol = solve(g)
+    rep = power(g, base=sol)
+    return {"Pi": [float(x) for x in rep.Pi], "in_gov": [float(x) for x in sol.in_gov],
+            "eps": float(sol.eps), "cf_max_eps": float(rep.cf_max_eps),
+            "deadlock": bool(sol.deadlock)}
+
+
+def compute_corr(workers: int, n: int = 64, ps=(0.8, 0.95)) -> None:
+    out = json.loads(OUT.read_text())
+    out["correlated"] = {}
+    for p in ps:
+        for open_ in (False, True):
+            with ProcessPoolExecutor(workers) as ex:
+                us = list(ex.map(unit_corr, [(sd, p, open_) for sd in range(n)]))
+            ok = [u for u in us if not u["deadlock"] and max(u["eps"], u["cf_max_eps"]) <= 1e-3]
+            a = np.array([u["Pi"] for u in ok])
+            r = {"n": n, "n_used": len(ok), "n_deadlock": sum(u["deadlock"] for u in us),
+                 "Pi": a.mean(axis=0).tolist(), "se": (a.std(axis=0) / np.sqrt(len(ok))).tolist(),
+                 "in_gov": np.array([u["in_gov"] for u in ok]).mean(axis=0).tolist()}
+            out["correlated"][f"p={p}|{'open' if open_ else 'cordon'}"] = r
+            print(p, "open" if open_ else "cordon", json.dumps(r), flush=True)
+            OUT.write_text(json.dumps(out, indent=1))
+
+
 def figures():
     import figures as F
     plt = F.plt
-    d = json.loads(OUT.read_text())
+    d = json.loads(OUT.read_text())["correlated"]["p=0.8|cordon"]   # left-right structured positions
     grey = "#b8b8b8"
     # 1. votes to seats
     order = np.argsort(VOTE)[::-1]
@@ -142,7 +179,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=7)
     ap.add_argument("--figures-only", action="store_true")
+    ap.add_argument("--correlated", action="store_true")
     a = ap.parse_args()
+    if a.correlated:
+        compute_corr(a.workers)
+        sys.exit(0)
     if not a.figures_only:
         compute(a.workers)
     figures()
