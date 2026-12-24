@@ -407,7 +407,9 @@ def centre():
 
 # --- the cells of a three-party parliament (a diagram; no results file) ---------------------
 
-def cells():
+def cells(name="cells", names=("$A$", "$B$", "$K$"),
+          points=(((.49, .49, .02), "49/49/2", 0.36), ((.46, .44, .10), "46/44/10", 0.64)),
+          png=False):
     h = np.sqrt(3) / 2
     xy = lambda a, b, k: (b + k / 2, k * h)             # shares of A, B, K
     A, B, K = xy(1, 0, 0), xy(0, 1, 0), xy(0, 0, 1)
@@ -419,22 +421,31 @@ def cells():
     for u, v in ((ab, ak), (ab, bk), (ak, bk)):
         ax.plot(*zip(u, v), color="white", lw=2)
     ax.add_patch(plt.Polygon((A, B, K), fill=False, edgecolor=INK2, lw=0.8))
-    for (x, y), t in ((xy(.72, .14, .14), "$A$ has\na majority"), (xy(.14, .72, .14), "$B$ has\na majority"),
-                      (xy(.14, .14, .72), "$K$ has\na majority")):
-        ax.text(x, y, t, ha="center", va="center", fontsize=7.5, color=INK)
-    ax.text(*xy(1 / 3, 1 / 3, 1 / 3), "hung:\nany two parties\nhave a majority", ha="center",
+    for (x, y), n in ((xy(.72, .14, .14), names[0]), (xy(.14, .72, .14), names[1]),
+                      (xy(.14, .14, .72), names[2])):
+        ax.text(x, y, f"{n} has\na majority", ha="center", va="center", fontsize=7.5, color=INK)
+    ax.text(*xy(1 / 3, 1 / 3, 1 / 3), "hung:\nany two\nhave a majority", ha="center",
             va="center", fontsize=7.5, color=INK)
-    for (a, b, k), lab, tx in (((.49, .49, .02), "49/49/2", 0.36), ((.46, .44, .10), "46/44/10", 0.64)):
+    for (a, b, k), lab, tx in points:
         x, y = xy(a, b, k)
         ax.plot([x], [y], "o", ms=4.5, color=INK, mec="white", mew=0.8)
         ax.annotate(lab, (x, y), (tx, -0.075), fontsize=7.5, color=INK, va="center", ha="center",
                     arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
-    for (x, y), t, ha, va in ((A, "all seats to $A$", "left", "top"), (B, "all seats to $B$", "right", "top"),
-                              (K, "all seats to $K$", "center", "bottom")):
-        ax.text(x, y + (-0.03 if va == "top" else 0.02), t, ha=ha, va=va, fontsize=7.5, color=INK2)
+    for (x, y), n, ha, va in ((A, names[0], "left", "top"), (B, names[1], "right", "top"),
+                              (K, names[2], "center", "bottom")):
+        ax.text(x, y + (-0.03 if va == "top" else 0.02), f"all seats to {n}", ha=ha, va=va,
+                fontsize=7.5, color=INK2)
     ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.1, h + 0.07)
     ax.set_aspect("equal"); ax.axis("off")
-    save(fig, "cells")
+    if png:
+        fig.savefig(FIG / f"{name}.png", dpi=220)
+    save(fig, name)
+
+
+def blog_cells():
+    """The 2026 New Zealand parliament as three groups, for the blog post (not in the paper)."""
+    cells(name="blog-cells-2026", names=("the right", "the left", "Opportunity"),
+          points=(((65 / 130, 58 / 130, 7 / 130), "2026: 65 / 58 / 7 seats", 0.5),), png=True)
 
 
 # --- the indifference condition (a diagram of the closed form; no results file) -------------
