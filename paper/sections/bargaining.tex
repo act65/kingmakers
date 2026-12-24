@@ -51,6 +51,8 @@ or $\lstar=c+t$ (the pivot obtains its whole platform) if the left side exceeds 
 
 \paragraph{An example.} Let there be no consensus issues, $b=0.3$ and $\beta=1$. A bloc in government that concedes $\ell$ receives $0.3-2\ell$. If its rival governs on the same terms, the bloc is in opposition to a programme that costs it $1-\ell$: it loses the half of the issues on which the pivot sides with the rival, and the part of the other half that the pivot has not won from the rival. The two are equal at $\lstar=1.3/3\approx0.43$, where both are worth $-0.57$ (\cref{fig:indiff}). The bloc's disagreement with the pivot is $\tfrac12$, so the pivot wins $87\%$ of everything it disputes with its partner. With $\beta=3$ the concession is $1.3/5=0.26$ and the pivot wins $52\%$. With no blame the governing bloc's payoff $0.3-\ell$ is above $-(1-\ell)$ at every concession, and the pivot takes its whole platform.
 
+Play in this example goes as follows. Each bloc's reservation value is $-0.57$ and the pivot's is $0.3-2\times0.07=0.17$, its payoff in either government. If the pivot is recognised it proposes a government with one of the blocs in which the bloc concedes $0.43$; the bloc receives exactly its reservation value and accepts. If a bloc is recognised it proposes the same government, and the pivot accepts. A bloc that asked for better terms would be refused, because the pivot can expect $0.17$ from the next round, as likely as not from the other bloc.
+
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.58\linewidth]{figures/indifference}
@@ -94,7 +96,9 @@ Power asks what would have happened had the pivot wanted the opposite on an issu
 Take the triad with no consensus issues, $0<b<\beta/2$ and a status quo that costs each bloc the same, and let the pivot agree with bloc $A$ on slightly more than half of the issues. Among stationary equilibria in which no offer is at a corner and the pivot's reservation value exceeds its status quo payoff, for $\delta$ close to $1$ there is exactly one. In it the pivot governs with $A$ with probability tending to $1$ as $\delta\to1$, and $A$ concedes just enough to match the best terms $B$ would accept, a concession that tends to $\lstar$ as the asymmetry vanishes.
 \end{proposition}
 
-The exact statement and proof are \cref{prop:tipping} in \cref{app:tipping}. Any asymmetry, however small, tips the choice of partner completely once parties are patient enough, while the terms hardly move: the nearer bloc wins as the higher bidder wins a second-price auction, paying what the other would have offered. The far bloc passes when recognised, so a government need not form in the first round, but the delay costs nothing in the limit. The second-price description holds while the far bloc's offer is the binding constraint; if the pivot proposes very often or the asymmetry is large, bilateral bargaining with the nearer bloc gives the pivot more.
+The exact statement and proof are \cref{prop:tipping} in \cref{app:tipping}. Any asymmetry, however small, tips the choice of partner completely once parties are patient enough, while the terms hardly move: the nearer bloc wins as the higher bidder wins a second-price auction, paying what the other would have offered. The far bloc passes when recognised, so a government need not form in the first round, but the delay costs nothing in the limit. For example, let $b=0.3$ and $\beta=1$, and let the pivot agree with $A$ on seven issues of twelve. It disagrees with $A$ on $0.42$ of its agenda and with $B$ on $0.58$. The most $B$ can concede before it would prefer opposition is $0.49$, which would leave the pivot a loss of $0.09$. Bloc $A$ leaves the pivot the same loss by conceding $0.32$, and the pivot governs with $A$. It wins $77\%$ of what it disputes with $A$, down from $87\%$ in the symmetric case, and the far bloc, which governed half the time, now governs $\numLeanEvenHighSevenGovFar$ of the time at $\delta=0.99$ (\cref{fig:lean}).
+
+The second-price description holds while the far bloc's offer is the binding constraint; if the pivot proposes very often or the asymmetry is large, bilateral bargaining with the nearer bloc gives the pivot more.
 
 \begin{corollary}[Power in the triad]\label{prop:triadpower}
 In the symmetric triad with no consensus issues, a large finite number of equally salient issues, $0<b<\beta/2$ and a status quo of $\tfrac12$ on every issue, select the equilibrium of \cref{thm:triad} in the actual game and that of \cref{prop:partner} when a position is reversed. Then as $\delta\to1$
@@ -107,6 +111,13 @@ The pivot gets its way on a contested issue with probability $\tfrac12(1+e)$: al
 
 For the blocs, and for a pivot with consensus issues, the corresponding formulas rest on a supposition we have not derived (\cref{cor:tippower,rem:tipgaps}): $\Pi_A=\Pi_B=\tfrac12(1-e)$. The numerical solver agrees with them (\cref{fig:patience}), and \cref{fig:phase} in the appendix maps extraction over office rents and blame.
 
-The half that comes from choosing a partner requires that the choice be open. A third party that clearly leans to one bloc governs with that bloc whatever its position on any one issue, its power equals its extraction, which falls as the lean grows; a party with a bloc's own positions is a partner in a majority with power one half (\cref{cor:lean,fig:lean}). 
+The half that comes from choosing a partner requires that the choice be open. A third party that clearly leans to one bloc governs with that bloc whatever its position on any one issue, its power equals its extraction, which falls as the lean grows; a party with a bloc's own positions is a partner in a majority with power one half (\cref{cor:lean,fig:lean}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/lean}
+\caption{A third party between two cordoned blocs that are opposed on every one of twelve issues, as the number of issues on which it agrees with one of them rises from six (the symmetric triad) to twelve (a copy of that bloc). Left: its power with nearly even saliences, against the patient limit of \cref{cor:lean}; its success barely moves. Right: all three parties with random saliences. Bands are two standard errors over $60$ profiles; $b=0.3$, $\beta=1$.}
+\label{fig:lean}
+\end{figure}
 
 The closed forms are for uniform salience within each kind of issue. The computed parliaments of \cref{sec:experiments} have random saliences, where one bloc is always the cheaper partner, and there we rely on the solver. In the computations the same structure appears: the pivot governs mostly with the bloc it can buy from more cheaply, on terms set by what the other bloc would offer, and its power does not depend on its size.

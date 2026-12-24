@@ -65,14 +65,7 @@ By \cref{prop:tipping} the government contains $A$ with probability tending to o
 
 The half of the pivot's power that comes from choosing a partner requires that the choice be open. Once one more position would not change which bloc is nearer, that half is gone and the pivot's power equals its extraction. Extraction falls too, because the far bloc's offer is worth less to a pivot that disagrees with it more, and the near bloc need only match it: $\ell^{\circ}$ decreases in $\eta$. The pivot keeps its success, which is now mostly luck in the sense of \cref{prop:barry}: its partner wants the same things.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/lean}
-\caption{A third party between two cordoned blocs that are opposed on every one of twelve issues, as the number of issues on which it agrees with one of them rises from six (the symmetric triad) to twelve (a copy of that bloc). Left: its power with nearly even saliences, against the patient limit of \cref{cor:lean}; its success barely moves. Right: all three parties with random saliences. Bands are two standard errors over $60$ profiles; $b=0.3$, $\beta=1$.}
-\label{fig:lean}
-\end{figure}
-
-\Cref{fig:lean} computes the whole range. With nearly even saliences and $\delta=0.99$ the third party's power is $\numLeanEvenHighSixK$ in the symmetric triad, $\numLeanEvenHighEightK$ when it agrees with one bloc on two thirds of the issues and $\numLeanEvenHighTenK$ at five sixths; the formula gives $\numLeanLimitSix$, $\numLeanLimitEight$ and $\numLeanLimitTen$. Its success stays between $\numLeanEvenHighNineKS$ and $\numLeanEvenHighTwelveKS$ throughout. At five sixths and beyond, $\ell^{\circ}$ is negative and the hypotheses of \cref{prop:tipping} fail, so the formula is used there outside what we have proved; it continues to fit, with the bilateral concession $\ell^{N}$ in place of the outside option. The end of the range is a party with exactly the bloc's positions. It has power $\numLeanEvenHighTwelveK$ and so does the bloc ($\numLeanEvenHighTwelveNear$): the two are partners in a majority, the far bloc has power $\numLeanEvenHighTwelveFar$, and a position reversed by either partner is a dispute within the government that recognition splits evenly. A kingmaker turns into a junior partner continuously, and it turns quickly. The far bloc governs $\numLeanEvenHighSixGovFar$ of the time in the symmetric triad and $\numLeanEvenHighSevenGovFar$ of the time when the pivot agrees with the near bloc on seven issues of twelve.
+\Cref{fig:lean} in \cref{sec:triadpower} computes the whole range. With nearly even saliences and $\delta=0.99$ the third party's power is $\numLeanEvenHighSixK$ in the symmetric triad, $\numLeanEvenHighEightK$ when it agrees with one bloc on two thirds of the issues and $\numLeanEvenHighTenK$ at five sixths; the formula gives $\numLeanLimitSix$, $\numLeanLimitEight$ and $\numLeanLimitTen$. Its success stays between $\numLeanEvenHighNineKS$ and $\numLeanEvenHighTwelveKS$ throughout. At five sixths and beyond, $\ell^{\circ}$ is negative and the hypotheses of \cref{prop:tipping} fail, so the formula is used there outside what we have proved; it continues to fit, with the bilateral concession $\ell^{N}$ in place of the outside option. The end of the range is a party with exactly the bloc's positions. It has power $\numLeanEvenHighTwelveK$ and so does the bloc ($\numLeanEvenHighTwelveNear$): the two are partners in a majority, the far bloc has power $\numLeanEvenHighTwelveFar$, and a position reversed by either partner is a dispute within the government that recognition splits evenly. A kingmaker turns into a junior partner continuously, and it turns quickly. The far bloc governs $\numLeanEvenHighSixGovFar$ of the time in the symmetric triad and $\numLeanEvenHighSevenGovFar$ of the time when the pivot agrees with the near bloc on seven issues of twelve.
 
 With random saliences the decline is much slower: $\numLeanRandSixK$ in the middle, $\numLeanRandTenK$ at five sixths and still $\numLeanRandTwelveK$ for a party with a bloc's positions on every issue. Parties that agree on positions and weigh the issues differently are not copies. The far bloc can still offer such a party the issues it cares about most and its partner cares about least, and governs $\numLeanRandTwelveGovFar$ of the time when it does. A pivot's leverage over the bloc it resembles comes from priorities as well as positions.
 
@@ -102,15 +95,6 @@ The Banzhaf index restricted to feasible coalitions follows the direction of the
 \caption{Left: the pivot's policy loss against impatience, for $b=0.3$, $\beta=2$ and $c=0$, when the pivot holds $2\%$ of the seats. Lines are the closed form of \cref{prop:finite}; dots are the general solver. Recognition in proportion to seats hurts the pivot only while parties are impatient. Right: the pivot's power against blame at $b=0.3$. Dashed lines are its extraction $E_K$ and solid lines its power with the partner chosen in equilibrium (\cref{prop:triadpower}). Dots are the general solver's mean over four preference profiles with saliences perturbed slightly from uniform.}
 \label{fig:patience}
 \end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.95\linewidth]{figures/power-per-vote}
-\caption{A third party of vote share $v_3$ between two equal parties that will not govern together, when the right to propose is recognised in proportion to seats. Left: its ex ante power for three levels of patience; the dashed line is its power under uniform recognition, which does not depend on $v_3$. Right: the same as power per vote, where $1$ is proportional.}
-\label{fig:ppv}
-\end{figure}
-
-\Cref{fig:ppv} gives the third party's power along a line through the hung cell when proposal rights are proportional to seats, the least seat-blind version of the game. With impatient parties ($\delta=0.8$) a third party with $1\%$ of the vote has power $\numLineLowSmall$, and with patient ones ($\delta=0.995$) it has $\numLineHighSmall$, against $\numCellCordonK$ under uniform recognition. Its power per vote is between $\numLineLowKappa$ and $\numLineHighKappa$ times the proportional benchmark. Proportional recognition bends the step function; it does not remove it.
 
 \begin{figure}[ht]
 \centering

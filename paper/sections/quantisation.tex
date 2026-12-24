@@ -20,3 +20,12 @@ Let $M$ be a seat-blind mechanism and fix a preference profile. Then:
 Many mechanisms are seat-blind. Every power index is one, being a function of the winning sets. So is the bargaining game of \cref{def:game} when the right to propose does not depend on seats, and \cref{cor:recognition} shows that between two symmetric blocs and a pivot it is seat-blind in the patient limit (discount factor close to one) however much of the right to propose the pivot has. With three parties, the hung cell contains profiles in which any one party is arbitrarily small, and in the cordoned chamber of \cref{tab:canonical} the small party's power there is close to $1$. Mechanisms that weigh a party's wishes by its seats, such as random dictatorship, are the exceptions. The theorem is stated for one preference profile and holds for ex ante power as well, since an average of functions that are constant on a cell is constant on it.
 
 \paragraph{An illustration.} A chamber of $46$, $44$ and $10$ seats and one of $49$, $49$ and $2$ lie in the same cell (\cref{fig:cells}). With the blocs cordoned, blame $\beta=1$ and the same random preference profiles, the third party's ex ante power is $\numWholeKPi$ in both (\cref{sec:chambers}). That is $\numWholeKKappa$ times its vote share in the first chamber and $\numTriadKKappa$ times in the second.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/power-per-vote}
+\caption{A third party of vote share $v_3$ between two equal parties that will not govern together, when the right to propose is recognised in proportion to seats. Left: its ex ante power for three levels of patience; the dashed line is its power under uniform recognition, which does not depend on $v_3$. Right: the same as power per vote, where $1$ is proportional.}
+\label{fig:ppv}
+\end{figure}
+
+\Cref{fig:ppv} gives the third party's power along a line through the hung cell when proposal rights are proportional to seats, the least seat-blind version of the game. With impatient parties ($\delta=0.8$) a third party with $1\%$ of the vote has power $\numLineLowSmall$, and with patient ones ($\delta=0.995$) it has $\numLineHighSmall$, against $\numCellCordonK$ under uniform recognition. Its power per vote is between $\numLineLowKappa$ and $\numLineHighKappa$ times the proportional benchmark. Proportional recognition tilts the step function and leaves the step in place.
