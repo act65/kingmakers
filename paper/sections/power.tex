@@ -1,6 +1,7 @@
 \section{Power}\label{sec:power}
 
 The sentence ``the small party has disproportionate power'' needs a meaning for \emph{power}. We want the party's ability to get the policies it wants implemented. Two familiar candidates fall short of that.
+% should mention 'kingmaker' here?
 
 A \emph{power index} (Shapley--Shubik, Banzhaf) counts how often a party is critical to a winning coalition. It is computed from the seats alone, so it cannot say what policy results, and it treats a pivot with one willing partner like a pivot with two.
 
@@ -22,13 +23,19 @@ The party's \emph{success} on $j$ is $\sigma_{pj}=1-\lvert\ybar_j-z_{pj}\rvert$,
   \Luck_p=\sum_j\lambda_{pj}\,\mathrm{luck}_{pj}.
 \]
 $\Pi_p$ is the party's \emph{power}: the share of its own agenda that follows its wishes.
+% this last sentence does make sense to me
 \end{definition}
 
+% maybe we need a worked example for the above?
+% luck, power, success, responsiveness!
+
 This is the definition of \citet{napel2004}, who take a player's power to be the sensitivity of the equilibrium outcome to that player's preferences and note that in a discrete policy space the derivative becomes a difference. What we add is the issue-bundle form, the weighting by own salience, and its use on government formation. Responsiveness $r_{pj}$ compares two hypothetical preferences of $p$ and is the same whichever one $p$ actually holds, so it measures what the rules and the other parties let $p$ do; only the weights $\lambda_{pj}$ are $p$'s own (\cref{sec:related} takes up the objection of \citet{braham2005} to preference-based measures).
+% this feels like related work? do we really need to say this here?
 
 When the mechanism is the equilibrium of a game with several equilibria, power is defined relative to a rule for selecting one, applied to the actual and to the counterfactual game alike. For the bargaining game of \cref{sec:bargaining} we select equilibria in which a government forms; \cref{app:details} gives the numerical rule.
 
 Responsiveness can be negative. Then wanting an outcome makes it less likely. This happens when a change of position costs a party its place in the government: a party that reverses itself on an issue its partner cares about may find the partner governing with someone else, who decides that issue the other way.
+% this is all a bit abstract (hard to follow)
 
 \begin{proposition}[Success is power plus luck]\label{prop:barry}
 For every party and issue, $\sigma_{pj}=r_{pj}+\mathrm{luck}_{pj}$, and so $S_p=\Pi_p+\Luck_p$.
@@ -64,7 +71,11 @@ Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issu
 
 \subsection{One parliament, three lessons}\label{sec:canonical}
 
-Take a chamber with seats $49/49/2$: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under the bargaining game of \cref{sec:bargaining}, for several assumptions about who will govern with whom. Two terms are defined there and needed here: \emph{blame} $\beta$ multiplies the policy loss of a party in government, standing for voters who hold it responsible for what it signs, and a \emph{niche} pivot is one whose main demands are opposed by both blocs. \Cref{tab:canonical} in the appendix sets these cases beside the Banzhaf index, floor voting and random dictatorship.
+Take a chamber with seats $49/49/2$: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under the bargaining game of \cref{sec:bargaining}, 
+% uhh, not sure about this organisation?!
+% feels strange to be referring forward to the bargining stuff.
+% and relying on defintions there
+for several assumptions about who will govern with whom. Two terms are defined there and needed here: \emph{blame} $\beta$ multiplies the policy loss of a party in government, standing for voters who hold it responsible for what it signs, and a \emph{niche} pivot is one whose main demands are opposed by both blocs. \Cref{tab:canonical} in the appendix sets these cases beside the Banzhaf index, floor voting and random dictatorship.
 
 \begin{figure}[t]
 \centering

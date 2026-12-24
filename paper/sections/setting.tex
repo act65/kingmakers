@@ -11,12 +11,17 @@ An election under proportional representation turns votes into policy in four st
   \underbrace{(C,y)}_{\text{government, policy}} .
 \]
 Proportionality is a property of the first map. This paper is about the other two.
+% "Proportionality is a property of the first map" (and not the other two)
+% maybe this is too obvious, but i feel this is a rather important statement?
+% that policies are not chosed based on proportion is and important result?
 
 \paragraph{Parties, votes and seats.} There are $m$ parties, $\Pcal=\{1,\dots,m\}$. A vote profile is $v\in\Simp{m-1}$ and an apportionment rule maps it to seat shares $s\in\Simp{m-1}$. The rule is \emph{proportional} if $s=v$, which is what mixed-member proportional (MMP) systems deliver among the parties that clear a legal threshold. In examples we take $s=v$; for real parliaments we use the actual seat shares. We ignore overhang seats.
 
 \paragraph{Feasible governments.} A coalition $C\subseteq\Pcal$ is \emph{winning} if $s(C):=\sum_{p\in C}s_p>\tfrac12$. Some pairs of parties will not serve together whatever the arithmetic; we call a set of such pairs a \emph{cordon}. A coalition is \emph{feasible} if it is winning and contains no cordoned pair, and $\Fcal(s)$ denotes the family of feasible coalitions. When a cordon splits the parties into two camps we call each camp a \emph{bloc}, whether it is one party or several, and a party that either bloc could govern with a \emph{pivot}.
 
-The map $s\mapsto\Fcal(s)$ is a step function. The hyperplanes $\{s(C)=\tfrac12\}$, one for each coalition, cut the simplex into finitely many open cells, and $\Fcal$ is constant on each cell. With three parties there are four cells: one for each party holding a majority, and the \emph{hung} cell in which no party does and every pair is winning.
+The map $s\mapsto\Fcal(s)$ is a step function. The hyperplanes $\{s(C)=\tfrac12\}$, one for each coalition, cut the simplex into finitely many open cells, and $\Fcal$ is constant on each cell. 
+% maybe it would be easier / better to show the above statement? is there a nice figure we could create/add?
+With three parties there are four cells: one for each party holding a majority, and the \emph{hung} cell in which no party does and every pair is winning.
 
 \paragraph{Policy.} Policy is a bundle of $J$ issues, $y\in[0,1]^J$. Party $p$ has a position $z_{pj}\in\{0,1\}$ on each issue and a salience vector $\lambda_p\in\Simp{J-1}$ saying how much each issue matters to it. Its policy loss is
 \[
@@ -25,6 +30,7 @@ The map $s\mapsto\Fcal(s)$ is a step function. The hyperplanes $\{s(C)=\tfrac12\
 An interior value of $y_j$ is a partial concession on issue $j$: a phased reform, a share of a budget, or a probability. We write $z=(z_p)_p$ and $\lambda=(\lambda_p)_p$, and call $(z,\lambda)$ the \emph{preference profile}.
 
 A bundle of issues is the right object because coalition agreements are log-rolls, not compromises along a line. Ra'am, with four of 120 seats in Israel's 2021 government, did not move policy a few percent of the way towards its ideal point on every question. It negotiated recognition of specific Bedouin villages and budget commitments \citep{toi2021raam}. A model in which the outcome is a weighted average of platforms cannot express that agreement: with two issues and platforms $(0,0)$ and $(1,1)$, the traded outcome $(0,1)$ is not on the segment between them.
+% i feel this argument for bundling being 'correct' lacks some clarity?
 
 \begin{definition}[Mechanism]\label{def:mechanism}
 A \emph{mechanism} $M$ maps a preference profile $(z,\lambda)$ and seat shares $s$ to a probability distribution over policies $y\in[0,1]^J$. We write $\ybar=\E[y]$ for the expected policy. A mechanism is \emph{seat-blind} if it depends on $s$ only through the family of winning coalitions, that is, if it is constant on each cell.
