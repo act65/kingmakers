@@ -1,6 +1,6 @@
 \subsection{Two blocs that will not govern together: the pivot's price}\label{sec:bargaining}\label{sec:triad}
 
-Majority rule makes the pivot's size irrelevant. What it can ask for depends on the bargaining, which we solve for the simplest parliament that has a kingmaker.
+We solve the bargaining for the simplest parliament that has a kingmaker.
 
 \begin{definition}[The triad]\label{def:triad}
 There are two blocs $A$ and $B$ and a pivot $K$. The blocs will not govern together and neither has a majority alone, so $\Fcal=\{\{A,K\},\{B,K\}\}$. Issues are of three kinds:
@@ -30,9 +30,9 @@ or $\lstar=c+t$ (the pivot obtains its whole platform) if the left side exceeds 
 \end{enumerate}
 \end{theorem}
 
-\Cref{eq:indiff} says that each bloc concedes until governing on those terms is exactly as good as watching its rival govern on the same terms. A bloc's alternative to signing is not the status quo. It is the other bloc's government.
+\Cref{eq:indiff} says that each bloc concedes until governing on those terms is exactly as good as watching its rival govern on the same terms. A bloc's alternative to signing is the other bloc's government.
 
-The finite-$\delta$ equilibrium is characterised exactly in \cref{app:proofs} (\cref{prop:finite}), and we verify it against a general-purpose numerical solver that knows nothing of the closed form (\cref{app:details}). Three consequences follow.
+The finite-$\delta$ equilibrium is characterised exactly in \cref{app:proofs} (\cref{prop:finite}), and we verify it against a general-purpose numerical solver that knows nothing of the closed form (\cref{app:details}).
 
 \begin{corollary}[Size and proposal rights do not matter]\label{cor:recognition}
 In the equilibria of \cref{thm:triad}, $\lstar$ does not depend on the seat shares, on the pivot's recognition probability, or on the status quo. The status quo matters only for whether a government forms. In particular, if the blocs have equal seats and recognition is proportional to seats, the pivot's terms in the patient limit are the same whether it holds a third of the seats or one seat.
@@ -44,13 +44,13 @@ Recognition in proportion to seats is the natural way to make bargaining read th
 With no consensus issues the pivot obtains its entire platform if and only if $b\ge\beta/2$. In particular it does so for every $b>0$ when there is no blame.
 \end{corollary}
 
-The $\tfrac12$ is the bloc's loss at the pivot's platform, and the sufficient half holds for arbitrary platforms and saliences: if $b>\beta\,L_X(z_K)$ for both blocs $X$, policy converges to the pivot's platform as $\delta\to1$ (\cref{prop:full} in the appendix). So the office rent, which one might expect to be what the pivot is paid in, is instead what makes the blocs pay: a larger $b$ makes each bloc more willing to sign rather than see its rival in office. And the only brake is blame.
+The $\tfrac12$ is the bloc's loss at the pivot's platform, and the sufficient half holds for arbitrary platforms and saliences: if $b>\beta\,L_X(z_K)$ for both blocs $X$, policy converges to the pivot's platform as $\delta\to1$ (\cref{prop:full} in the appendix). A larger office rent $b$ makes each bloc more willing to sign when the alternative is its rival in office, so office rents raise the pivot's price. Blame is the only brake.
 
 \begin{corollary}[Consensus concessions are deterred by blame alone]\label{cor:consensus}
 While a niche pivot is buying consensus issues the concession is $(b+1-c)/\beta$, and its demands on those issues are met in full whenever $\beta c\le b+1-c$. While a pivot is buying contested issues the concession has $2+\beta$ in the denominator.
 \end{corollary}
 
-The reason is in $o(\ell)$. When a bloc gives up a contested issue, its loss in government rises and its rival's deal looks relatively better, so there are two reasons to refuse: blame, and the fact that in opposition it might not have lost that issue. When it gives up a consensus issue, the rival would give it up too. Refusing saves nothing but blame. For a pivot whose consensus demands amount to a tenth of the blocs' agenda and $b=0.3$, those demands are met in full for every $\beta\le12$ at which a government forms at all.
+The reason is in $o(\ell)$. When a bloc gives up a contested issue, its loss in government rises and its rival's deal looks relatively better, so there are two reasons to refuse: blame, and the fact that in opposition it might not have lost that issue. When it gives up a consensus issue, the rival would give it up too, and refusing saves only the blame. For a pivot whose consensus demands amount to a tenth of the blocs' agenda and $b=0.3$, those demands are met in full for every $\beta\le12$ at which a government forms at all.
 
 A bloc may sign a programme it likes less than the status quo, because refusing does not keep the status quo. Where that is so a second equilibrium can exist in which nobody proposes (\cref{rem:deadlock} in the appendix); we report the government-forming one throughout.
 
@@ -62,7 +62,7 @@ The pivot has two ways of getting what it wants: it wins issues from its partner
 \]
 the pivot's \emph{extraction}; with no consensus issues it is $e:=2\lstar$, the share of its disagreement with its partner that the pivot wins. Each bloc's success is $\tfrac12$ whatever the bargaining outcome: it wins the issues on which the pivot agrees with it when it governs, and half of the others in expectation. The pivot's success with no consensus issues is $\tfrac12(1+e)$.
 
-Extraction is not yet power. Power asks what would have happened had the pivot wanted the opposite on an issue, and a pivot that reverses itself on a contested issue then agrees with one bloc on more than it does with the other. The symmetric triad is a knife-edge in exactly this respect.
+Power asks what would have happened had the pivot wanted the opposite on an issue. A pivot that reverses itself on a contested issue then agrees with one bloc on more than it does with the other, so we need the equilibrium of a slightly asymmetric triad.
 
 \begin{proposition}[The pivot chooses the nearer bloc]\label{prop:partner}
 Take the triad with no consensus issues, $0<b<\beta/2$ and a status quo that costs each bloc the same, and let the pivot agree with bloc $A$ on slightly more than half of the issues. Among stationary equilibria in which no offer is at a corner and the pivot's reservation value exceeds its status quo payoff, for $\delta$ close to $1$ there is exactly one. In it the pivot governs with $A$ with probability tending to $1$ as $\delta\to1$, and $A$ concedes just enough to match the best terms $B$ would accept, a concession that tends to $\lstar$ as the asymmetry vanishes.
@@ -77,10 +77,10 @@ In the symmetric triad with no consensus issues, a large finite number of equall
 \]
 \end{corollary}
 
-The pivot gets its way on a contested issue with probability $\tfrac12(1+e)$: always when it governs with the bloc that agrees with it, and with probability $e$ otherwise. Had it wanted the opposite, it would have governed with the bloc that then agreed with it and got its way for certain, so its luck is $0$ and all of its success is power. The pivot therefore has power of at least $\tfrac12$ even if it extracts nothing, and that half comes from choosing the government.
+The pivot gets its way on a contested issue with probability $\tfrac12(1+e)$: always when it governs with the bloc that agrees with it, and with probability $e$ otherwise. Had it wanted the opposite, it would have governed with the bloc that then agreed with it and got its way for certain, so its luck is $0$ and all of its success is power. The pivot therefore has power of at least $\tfrac12$ from choosing the government, whatever it extracts.
 
 For the blocs, and for a pivot with consensus issues, the corresponding formulas rest on a supposition we have not derived (\cref{cor:tippower,rem:tipgaps}): $\Pi_A=\Pi_B=\tfrac12(1-e)$. The numerical solver agrees with them (\cref{fig:patience}), and \cref{fig:phase} in the appendix maps extraction over office rents and blame.
 
-The half of the pivot's power that comes from choosing a partner belongs to a pivot whose choice is open. A third party that clearly leans to one bloc governs with that bloc whatever its position on any one issue, its power is what it extracts, and that falls as the lean grows; a party with a bloc's own positions is a partner in a majority with power one half (\cref{cor:lean,fig:lean}). 
+The half that comes from choosing a partner requires that the choice be open. A third party that clearly leans to one bloc governs with that bloc whatever its position on any one issue, its power equals its extraction, which falls as the lean grows; a party with a bloc's own positions is a partner in a majority with power one half (\cref{cor:lean,fig:lean}). 
 
-The closed forms are for uniform salience within each kind of issue. The computed parliaments of \cref{sec:experiments} have random saliences, where one bloc is always the cheaper partner, and there we rely on the solver. What carries over, as far as the computations show, is the structure: the pivot governs mostly with the bloc it can buy from more cheaply, on terms set by what the other bloc would offer, and its power does not depend on its size.
+The closed forms are for uniform salience within each kind of issue. The computed parliaments of \cref{sec:experiments} have random saliences, where one bloc is always the cheaper partner, and there we rely on the solver. In the computations the same structure appears: the pivot governs mostly with the bloc it can buy from more cheaply, on terms set by what the other bloc would offer, and its power does not depend on its size.

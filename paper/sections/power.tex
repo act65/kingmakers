@@ -1,6 +1,6 @@
 \section{Measuring power}\label{sec:power}
 
-To say that a kingmaker has disproportionate power we need to say what power is. We want a party's ability to get the policies it wants put into effect. A power index counts how often a party is critical to a winning coalition; it is computed from seats alone and says nothing about policy. Measures of how close the outcome is to a party's platform do refer to policy, but a party can find the outcome close to what it wants without having had any hand in it. We ask a counterfactual question instead: what would have happened had the party wanted something else?
+To say that a kingmaker has disproportionate power we need to say what power is. We want a party's ability to get the policies it wants put into effect. A power index counts how often a party is critical to a winning coalition; it is computed from seats alone and says nothing about policy. Measures of how close the outcome is to a party's platform refer to policy, but they credit a party whenever the outcome happens to suit it. We define power by a counterfactual: what would have happened had the party wanted something else.
 
 \begin{definition}[Responsiveness, power, success, luck]\label{def:power}
 Fix a mechanism $M$, seats $s$ and a preference profile $(z,\lambda)$. For party $p$ and issue $j$ let $\ybar_j^{\,1}$ and $\ybar_j^{\,0}$ be the expected outcome on issue $j$ when $z_{pj}$ is set to $1$ and to $0$, everything else unchanged. The \emph{responsiveness} of issue $j$ to party $p$ is
@@ -37,7 +37,7 @@ issue & $A$ & $B$ & $K$ & & wanted the opposite & what happened to $K$ & $(r,\si
 \label{tab:example}
 \end{table}
 
-On the first issue the blocs disagree and $K$'s two seats decide: the outcome follows $K$ whichever side it takes. On the second $K$ gets what it wants, but so do both blocs, and $K$ would have lost had it wanted otherwise; that is luck. On the third it is outvoted. If $K$ puts salience $0.2$, $0.3$ and $0.5$ on the three issues, its power is $\Pi_K=0.2$, its success is $S_K=0.5$ and its luck is $0.3$. Under floor voting the small party has power only where the blocs are split. The rest of the paper shows how much more it has when it bargains over a government.
+On the first issue the blocs disagree and $K$'s two seats decide: the outcome follows $K$ whichever side it takes. On the second $K$ gets what it wants, but so do both blocs, and $K$ would have lost had it wanted otherwise; that is luck. On the third it is outvoted. If $K$ puts salience $0.2$, $0.3$ and $0.5$ on the three issues, its power is $\Pi_K=0.2$, its success is $S_K=0.5$ and its luck is $0.3$. Under floor voting the small party has power only where the blocs are split.
 
 \begin{proposition}[Success is power plus luck]\label{prop:barry}
 For every party and issue, $\sigma_{pj}=r_{pj}+\mathrm{luck}_{pj}$, and so $S_p=\Pi_p+\Luck_p$.
@@ -69,8 +69,8 @@ Each part is immediate from \cref{def:power} (\cref{app:proofs}). Part (b) gives
 \]
 is $1$ for every party. A kingmaker is a party with $\kappa_p$ far above $1$: a party with $\kappa_p=10$ has ten times the power that its votes would give it under the proportional benchmark.
 
-Two further points about the measure. First, nothing forces the parties' powers to sum to one (\cref{rem:conservation}). If two partners care about different issues, each can be given everything it cares about and both have power $1$. Second, power as defined depends on the preference profile. To describe a seat distribution before anything is known about what the parties want we average over profiles, and call $\bar\Pi_p=\E_{(z,\lambda)}[\Pi_p]$ the party's \emph{ex ante} power, following \citet{napel2004}.
+The parties' powers need not sum to one (\cref{rem:conservation}): if two partners care about different issues, each can be given everything it cares about and both have power $1$. Power as defined depends on the preference profile. To describe a seat distribution before anything is known about what the parties want we average over profiles, and call $\bar\Pi_p=\E_{(z,\lambda)}[\Pi_p]$ the party's \emph{ex ante} power, following \citet{napel2004}.
 
 \begin{remark}[Power is not conserved]\label{rem:conservation}
-Trades create power, as above. In the other direction, when an issue is settled by a consensus of several parties, no one of them is decisive and total responsiveness on that issue is $0$. In models where coalition policy is a weighted average of platforms the weights sum to one by construction; here the sum is a result, and \cref{sec:experiments} reports it.
+Trades create power. Conversely, when an issue is settled by a consensus of several parties, no one of them is decisive and total responsiveness on that issue is $0$. In models where coalition policy is a weighted average of platforms the weights sum to one by construction; here the sum is a result, and \cref{sec:experiments} reports it.
 \end{remark}

@@ -4,7 +4,7 @@ The closed form covers one configuration. For others we solve the game numerical
 
 \subsection{One parliament in detail}\label{sec:canonical}
 
-We begin with single preference profiles of the $49/49/2$ parliament: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under several assumptions about who will govern with whom (\cref{tab:canonical} in the appendix adds the Banzhaf index, floor voting and random dictatorship).
+Consider single preference profiles of the $49/49/2$ parliament: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under several assumptions about who will govern with whom (\cref{tab:canonical} in the appendix adds the Banzhaf index, floor voting and random dictatorship).
 
 \begin{figure}[t]
 \centering
@@ -14,11 +14,11 @@ We begin with single preference profiles of the $49/49/2$ parliament: two blocs 
 \end{figure}
 
 
-\emph{The blocs are lucky.} With a cordon between the blocs and no blame (first panel), each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
+\emph{The blocs are lucky.} With a cordon between the blocs and no blame (first panel), each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way only on the issues where the pivot happens to agree with it. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
 
-\emph{The pivot's power is made of competition.} Take blame $\beta=2$ (second panel). If the pivot can then govern with only one of the blocs (fourth panel), its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case: its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference.
+\emph{The pivot's power is made of competition.} Take blame $\beta=2$ (second panel). If the pivot can then govern with only one of the blocs (fourth panel), its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case. The pivot's power rests on that bloc being available as a partner, whatever it wants.
 
-\emph{Bundling matters.} Under floor voting, a pivot whose main demands are opposed by both blocs has power $\numCanonPiKnicheFloor$. Bargaining over a government gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.
+\emph{Bundling matters.} Under floor voting, a pivot whose main demands are opposed by both blocs has power $\numCanonPiKnicheFloor$. Bargaining over a government gives it $\numCanonPiKniche$. The pivot gains the difference by pricing its support for the government as a whole.
 
 \subsection{The cells of a three-party parliament}\label{sec:cells}
 
@@ -27,11 +27,11 @@ With three parties there are four cells. In a majority cell the majority party h
   (\numCellCordonA,\ \numCellCordonB,\ \numCellCordonK)\ \text{ with a cordon between the first two parties,}\qquad
   (\numCellOpenA,\ \numCellOpenB,\ \numCellOpenK)\ \text{ without,}
 \]
-at every seat distribution in the cell; the third party's standard errors are $\numCellCordonKse$ and $\numCellOpenKse$. Without the cordon the three parties are in a symmetric position, whatever their sizes, and have the same ex ante power up to sampling error. With it the third party has most of what there is. Total power is about $\numCellCordonTotal$ and $\numCellOpenTotal$, not $1$: with random platforms and saliences there are trades to be made, and trades create power (\cref{rem:conservation}).
+at every seat distribution in the cell; the third party's standard errors are $\numCellCordonKse$ and $\numCellOpenKse$. Without the cordon the three parties are in a symmetric position, whatever their sizes, and have the same ex ante power up to sampling error. With it the third party has most of what there is. Total power is about $\numCellCordonTotal$ and $\numCellOpenTotal$, above $1$ because random platforms and saliences leave trades to be made (\cref{rem:conservation}).
 
 \subsection{The cordon and opposition}\label{sec:opposition}
 
-The comparison just made flatters the cordon. With independent random platforms the two large parties agree on half the issues, so they are natural partners, and a cordon forbids a government that would often form. Real cordons separate parties that are opposed. We therefore let the second party oppose the first on each issue with probability $q$ and take an independent position otherwise, so that $q=0$ is the case above and $q=1$ is two blocs that disagree on everything (\cref{fig:opposition}).
+The comparison above overstates the effect of a cordon. With independent random platforms the two large parties agree on half the issues, so they are natural partners, and a cordon forbids a government that would often form. Real cordons separate parties that are opposed. We therefore let the second party oppose the first on each issue with probability $q$ and take an independent position otherwise, so that $q=0$ is the case above and $q=1$ is two blocs that disagree on everything (\cref{fig:opposition}).
 
 \begin{figure}[t]
 \centering
@@ -40,8 +40,8 @@ The comparison just made flatters the cordon. With independent random platforms 
 \label{fig:opposition}
 \end{figure}
 
-With the cordon the third party's power is between $\numOppIndepCordonK$ and $\numOppOpposedCordonK$ whatever $q$ is. Without it, its power rises from $\numOppIndepOpenK$ when the large parties are unrelated to $\numOppOpposedOpenK$ when they are fully opposed, and the large parties then govern together only $\numOppOpposedOpenNoK$ of the time, down from $\numOppIndepOpenNoK$. So most of the kingmaker's position does not need a declared cordon. It needs two large parties that have little to offer each other, and opposition supplies that by itself; a cordon adds the remainder, by ruling out the trades that opposed parties with different priorities could still make. Where the blocs differ on everything and weigh the issues alike there are no such trades, and the cordon changes nothing (the ``no cordon'' row of \cref{tab:canonical}).
+With the cordon the third party's power is between $\numOppIndepCordonK$ and $\numOppOpposedCordonK$ whatever $q$ is. Without it, its power rises from $\numOppIndepOpenK$ when the large parties are unrelated to $\numOppOpposedOpenK$ when they are fully opposed, and the large parties then govern together only $\numOppOpposedOpenNoK$ of the time, down from $\numOppIndepOpenNoK$. Most of the kingmaker's position therefore comes from the large parties having little to offer each other, which opposition alone supplies; a cordon adds the remainder, by ruling out the trades that opposed parties with different priorities could still make. Where the blocs differ on everything and weigh the issues alike there are no such trades, and the cordon changes nothing (the ``no cordon'' row of \cref{tab:canonical}).
 
-\paragraph{What a refusal costs the party that makes it.} In this model a cordon is never in the interest of the parties it binds, taken one election at a time. The large parties' mean power is $\numOppIndepOpenA$ without the cordon and $\numOppIndepCordonA$ with it when they are unrelated, and still $\numOppOpposedOpenA$ against $\numOppOpposedCordonA$ when they are opposed on every issue: the refusal removes their own alternative to the pivot, and what they lose the pivot gains. The model has no account of why parties refuse. Three things outside it could make a refusal rational: voters who punish a party for governing with a particular partner, which would be a blame parameter that depends on the partner and not only on the programme; supporters who would not vote for the party at all without the commitment; and the value, over several elections, of being known to keep such commitments.
+\paragraph{What a refusal costs the party that makes it.} In this model a cordon is never in the interest of the parties it binds, taken one election at a time. The large parties' mean power is $\numOppIndepOpenA$ without the cordon and $\numOppIndepCordonA$ with it when they are unrelated, and still $\numOppOpposedOpenA$ against $\numOppOpposedCordonA$ when they are opposed on every issue: the refusal removes their own alternative to the pivot, and what they lose the pivot gains. The model does not explain why parties refuse. A refusal could be rational for reasons outside it: voters who punish a party for governing with a particular partner, which would make blame depend on the partner as well as the programme; supporters who would not vote for the party at all without the commitment; and the value, over several elections, of being known to keep such commitments.
 
 \input{sections/experiments-chambers}
