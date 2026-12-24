@@ -437,6 +437,26 @@ def cells():
     save(fig, "cells")
 
 
+# --- the indifference condition (a diagram of the closed form; no results file) -------------
+
+def indifference(b=0.3):
+    l = np.linspace(0, 0.5, 2)
+    fig, ax = plt.subplots(figsize=(4.2, 2.7))
+    ax.plot(l, -(1 - l), color=ORANGE, label="rival governs on the same terms")
+    for beta, ls in ((0, ":"), (1, "-"), (3, "--")):
+        ax.plot(l, b - (1 + beta) * l, color=BLUE, ls=ls, label=f"governs, blame $\\beta={beta}$")
+        x = min(0.5, (1 + b) / (2 + beta))
+        if x < 0.5:
+            ax.plot([x], [-(1 - x)], "o", ms=5, color=INK, mec="white", mew=0.8, zorder=5)
+            ax.annotate(f"$\\ell^*={x:.2f}$", (x, -(1 - x)), (x - 0.012, -(1 - x) - 0.15),
+                        fontsize=7.5, color=INK, ha="right")
+    ax.set_xlim(0, 0.5); ax.set_ylim(-1.75, 0.4)
+    ax.set_xlabel("concession $\\ell$ (the pivot's whole platform at $0.5$)")
+    ax.set_ylabel("a bloc's payoff")
+    ax.legend(fontsize=7, loc="lower left")
+    save(fig, "indifference")
+
+
 # --- thresholds ---------------------------------------------------------------------------
 
 def thresholds():
@@ -651,6 +671,6 @@ def numbers():
 
 
 if __name__ == "__main__":
-    for f in (cells, canonical, phase, patience, simplex, opposition, lean, centre, chambers, thresholds, voting,
+    for f in (cells, indifference, canonical, phase, patience, simplex, opposition, lean, centre, chambers, thresholds, voting,
               numbers):
         f()
