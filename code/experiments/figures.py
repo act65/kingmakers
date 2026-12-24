@@ -405,6 +405,38 @@ def centre():
     save(fig, "centre")
 
 
+# --- the cells of a three-party parliament (a diagram; no results file) ---------------------
+
+def cells():
+    h = np.sqrt(3) / 2
+    xy = lambda a, b, k: (b + k / 2, k * h)             # shares of A, B, K
+    A, B, K = xy(1, 0, 0), xy(0, 1, 0), xy(0, 0, 1)
+    ab, ak, bk = xy(.5, .5, 0), xy(.5, 0, .5), xy(0, .5, .5)
+    fig, ax = plt.subplots(figsize=(4.3, 3.6))
+    for pts, col in (((A, ab, ak), BLUE), ((B, ab, bk), ORANGE), ((K, ak, bk), AQUA)):
+        ax.add_patch(plt.Polygon(pts, facecolor=col, alpha=0.22, edgecolor="none"))
+    ax.add_patch(plt.Polygon((ab, ak, bk), facecolor=NULL, alpha=0.55, edgecolor="none"))
+    for u, v in ((ab, ak), (ab, bk), (ak, bk)):
+        ax.plot(*zip(u, v), color="white", lw=2)
+    ax.add_patch(plt.Polygon((A, B, K), fill=False, edgecolor=INK2, lw=0.8))
+    for (x, y), t in ((xy(.72, .14, .14), "$A$ has\na majority"), (xy(.14, .72, .14), "$B$ has\na majority"),
+                      (xy(.14, .14, .72), "$K$ has\na majority")):
+        ax.text(x, y, t, ha="center", va="center", fontsize=7.5, color=INK)
+    ax.text(*xy(1 / 3, 1 / 3, 1 / 3), "hung:\nany two parties\nhave a majority", ha="center",
+            va="center", fontsize=7.5, color=INK)
+    for (a, b, k), lab, tx in (((.49, .49, .02), "49/49/2", 0.36), ((.46, .44, .10), "46/44/10", 0.64)):
+        x, y = xy(a, b, k)
+        ax.plot([x], [y], "o", ms=4.5, color=INK, mec="white", mew=0.8)
+        ax.annotate(lab, (x, y), (tx, -0.075), fontsize=7.5, color=INK, va="center", ha="center",
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+    for (x, y), t, ha, va in ((A, "all seats to $A$", "left", "top"), (B, "all seats to $B$", "right", "top"),
+                              (K, "all seats to $K$", "center", "bottom")):
+        ax.text(x, y + (-0.03 if va == "top" else 0.02), t, ha=ha, va=va, fontsize=7.5, color=INK2)
+    ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.1, h + 0.07)
+    ax.set_aspect("equal"); ax.axis("off")
+    save(fig, "cells")
+
+
 # --- thresholds ---------------------------------------------------------------------------
 
 def thresholds():
@@ -619,6 +651,6 @@ def numbers():
 
 
 if __name__ == "__main__":
-    for f in (canonical, phase, patience, simplex, opposition, lean, centre, chambers, thresholds, voting,
+    for f in (cells, canonical, phase, patience, simplex, opposition, lean, centre, chambers, thresholds, voting,
               numbers):
         f()

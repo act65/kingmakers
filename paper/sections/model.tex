@@ -1,0 +1,80 @@
+\section{Model}\label{sec:setting}
+
+\subsection{From votes to policy}
+
+An election under proportional representation turns votes into policy in three steps:
+\[
+  \underbrace{v}_{\text{votes}}
+  \;\xrightarrow{\ \text{apportionment}\ }\;
+  \underbrace{s}_{\text{seats}}
+  \;\xrightarrow{\ \text{majority rule}\ }\;
+  \underbrace{\Fcal(s)}_{\text{feasible governments}}
+  \;\xrightarrow{\ \text{bargaining}\ }\;
+  \underbrace{(C,y)}_{\text{government, policy}} .
+\]
+\emph{Proportionality is a property of the first step only.} The second step asks which coalitions hold more than half the seats, and nothing else about the seats. The third asks who needs whom. Neither refers to proportions, so nothing makes the policy that comes out proportional to the votes that went in. A kingmaker lives in that gap, and the rest of the paper measures it.
+
+\paragraph{Parties, votes and seats.} There are $m$ parties, $\Pcal=\{1,\dots,m\}$. A vote profile is $v\in\Simp{m-1}$ and an apportionment rule maps it to seat shares $s\in\Simp{m-1}$. The rule is \emph{proportional} if $s=v$, which is what MMP delivers among the parties that clear a legal threshold. In examples we take $s=v$; for real parliaments we use the actual seat shares.
+
+\paragraph{Feasible governments.} A coalition $C\subseteq\Pcal$ is \emph{winning} if it holds more than half the seats, $s(C):=\sum_{p\in C}s_p>\tfrac12$. Some pairs of parties will not serve together whatever the arithmetic; we call a set of such pairs a \emph{cordon}. A coalition is \emph{feasible} if it is winning and contains no cordoned pair, and $\Fcal(s)$ is the family of feasible coalitions. When a cordon splits the parties into two camps we call each camp a \emph{bloc}, whether it is one party or several, and a party that either bloc could govern with a \emph{pivot}. A pivot is our model of a kingmaker.
+
+Which coalitions are winning changes only when some coalition's seat share crosses one half. The lines $s(C)=\tfrac12$ therefore cut the set of possible seat distributions into finitely many \emph{cells}, and $\Fcal$ is the same everywhere inside a cell (\cref{fig:cells}). With three parties there are four cells: one for each party holding a majority, and the \emph{hung} cell in which no party does and any two parties are winning.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/cells}
+\caption{Every seat distribution among three parties is a point of the triangle; a corner is a party with every seat. Majority rule divides the triangle into four cells. Inside a cell the winning coalitions are the same, so a parliament of $49/49/2$ and one of $46/44/10$ offer the same feasible governments.}
+\label{fig:cells}
+\end{figure}
+
+\subsection{Policy and preferences}
+
+Policy is a bundle of $J$ issues, $y\in[0,1]^J$. Party $p$ has a position $z_{pj}\in\{0,1\}$ on each issue and a \emph{salience} vector $\lambda_p\in\Simp{J-1}$ that says how much each issue matters to it. Its policy loss is
+\[
+  L_p(y) \;=\; \sum_{j=1}^{J}\lambda_{pj}\,\lvert y_j - z_{pj}\rvert \;\in[0,1].
+\]
+An interior value of $y_j$ is a partial concession on issue $j$: a phased reform, a share of a budget, or a probability. We call $(z,\lambda)$ the \emph{preference profile}.
+
+We use several issues with different weights, and not a single left--right line, because of what coalition agreements look like. Partners seldom meet in the middle on every question. They trade: each gets its way on what it cares about most and gives way on what it cares about least. Ra'am, with four of 120 seats in Israel's 2021 government, did not move policy slightly towards itself across the board. It obtained recognition of specific Bedouin villages and specific budget commitments \citep{toi2021raam}. A trade needs at least two issues and two parties that rank them differently. On a single line the only agreement available is a point between the partners, and a small party can pull policy a little way towards itself but cannot win anything outright.
+
+\paragraph{Voters and welfare.} When we need voters, each party's voters share the party's position and salience, so a party's loss is its voters' loss. Welfare loss is $W(y)=\sum_p v_pL_p(y)$. It is a sum over issues, so it is smallest when each issue is decided for the side with the larger vote- and salience-weighted support,
+\[
+  y^{\mathrm{opt}}_j \;=\; \mathbf 1\Big[\textstyle\sum_p v_p\lambda_{pj}(2z_{pj}-1)>0\Big].
+\]
+
+\subsection{Government formation}\label{sec:game}
+
+\begin{definition}[Government-formation game]\label{def:game}
+The primitives are a preference profile $(z,\lambda)$, a family $\Fcal$ of feasible coalitions, an office rent $b\ge0$, a blame parameter $\beta\ge0$, a discount factor $\delta\in(0,1)$, recognition probabilities $\rho\in\Simp{m-1}$ with every $\rho_p>0$, and a status quo policy $q\in[0,1]^J$.
+
+Play proceeds in rounds. In each round one party is recognised, $p$ with probability $\rho_p$. It either passes or proposes a government $(C,y)$ with $p\in C\in\Fcal$ and $y\in[0,1]^J$. If every other member of $C$ accepts, the government takes office for good. Otherwise the status quo stays in force for the round and play continues. Per-period payoffs are
+\[
+  u_p(C,y)=\begin{cases} b-(1+\beta)\,L_p(y), & p\in C,\\[2pt] -L_p(y), & p\notin C,\end{cases}
+  \qquad\text{and } -L_p(q) \text{ while there is no government,}
+\]
+discounted by $\delta$ per round and normalised by $(1-\delta)$.
+\end{definition}
+
+The office rent $b$ is what a party gains from holding office, in units of policy loss. The blame parameter says that a party in government is held to account for the government's programme: the same policy costs it $(1+\beta)$ times what it would cost in opposition. This is in the spirit of \citet{martin2020}, in whose model a party loses support when the visible terms of a coalition bargain fall short of what its supporters expect.
+
+We study stationary equilibria. Each party has a (possibly random) proposal that it makes whenever recognised, and a continuation value $V_p$ at the start of a round. A party that rejects an offer gets the status quo for one round and then $V_p$, so it accepts exactly the governments worth at least its \emph{reservation value}
+\[
+  w_p \;=\; -(1-\delta)\,L_p(q)+\delta V_p .
+\]
+A recognised party proposes the feasible government it likes best among those every partner will accept, and passes if that is worth less than its own reservation value. If the two are worth the same it may do either, or mix.
+
+Seat shares appear in \cref{def:game} in two places only: the family $\Fcal$, and $\rho$ if recognition depends on seats. The game can have several stationary equilibria. Where it does we select one in which a government forms (\cref{app:details} gives the numerical rule).
+
+\begin{lemma}[A two-party deal is a knapsack]\label{lem:knapsack}
+Let $p$ propose to a single partner $r$ whose reservation value allows it a loss of at most $a=(b-w_r)/(1+\beta)\ge0$. The proposal best for $p$ sets every issue on which they agree at the common position. Of the issues on which they disagree, $p$ takes those with the highest ratio $\lambda_{pj}/\lambda_{rj}$, in decreasing order, until the salience it has taken from $r$ reaches $a$; there is an optimum in which at most one issue is split.
+\end{lemma}
+
+What a party gets out of a deal is therefore governed by \emph{comparative} salience. A partner will give up an issue it cares little about for almost nothing, and what it cares little about is measured relative to what the proposer cares about.
+
+\subsection{Mechanisms}
+
+\begin{definition}[Mechanism]\label{def:mechanism}
+A \emph{mechanism} $M$ maps a preference profile $(z,\lambda)$ and seat shares $s$ to a probability distribution over policies $y\in[0,1]^J$. We write $\ybar=\E[y]$ for the expected policy. A mechanism is \emph{seat-blind} if it depends on $s$ only through the family of winning coalitions, that is, if it is constant on each cell.
+\end{definition}
+
+We compare three mechanisms. \emph{Bargaining} is the selected equilibrium of \cref{def:game}; with $\rho$ fixed it is seat-blind. \emph{Floor voting} decides each issue separately by a seat-weighted majority of the parties' positions, which is what a minority government that assembles a majority issue by issue would produce. \emph{Random dictatorship} draws party $p$ with probability $s_p$ and implements its platform $z_p$. Nobody proposes random dictatorship as an institution. It is the benchmark in which power is proportional by construction (\cref{prop:benchmarks}).

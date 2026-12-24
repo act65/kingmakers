@@ -1,15 +1,6 @@
-\section{Power}\label{sec:power}
+\section{Measuring power}\label{sec:power}
 
-The sentence ``the small party has disproportionate power'' needs a meaning for \emph{power}. We want the party's ability to get the policies it wants implemented. Two familiar candidates fall short of that.
-% should mention 'kingmaker' here?
-
-A \emph{power index} (Shapley--Shubik, Banzhaf) counts how often a party is critical to a winning coalition. It is computed from the seats alone, so it cannot say what policy results, and it treats a pivot with one willing partner like a pivot with two.
-
-A \emph{proximity} measure asks how close the outcome is to the party's platform, or what weight the platform receives when the outcome is written as an average of platforms. \citet{barry1980} named the problem with it: a party can find the outcome close to what it wants without having had any hand in bringing it about. That party is lucky, not powerful.
-
-\subsection{Power as counterfactual responsiveness}
-
-Power is the ability to make a difference. We therefore ask what would have happened had the party wanted something else.
+To say that a kingmaker has disproportionate power we need to say what power is. We want a party's ability to get the policies it wants put into effect. A power index counts how often a party is critical to a winning coalition; it is computed from seats alone and says nothing about policy. Measures of how close the outcome is to a party's platform do refer to policy, but a party can find the outcome close to what it wants without having had any hand in it. We ask a counterfactual question instead: what would have happened had the party wanted something else?
 
 \begin{definition}[Responsiveness, power, success, luck]\label{def:power}
 Fix a mechanism $M$, seats $s$ and a preference profile $(z,\lambda)$. For party $p$ and issue $j$ let $\ybar_j^{\,1}$ and $\ybar_j^{\,0}$ be the expected outcome on issue $j$ when $z_{pj}$ is set to $1$ and to $0$, everything else unchanged. The \emph{responsiveness} of issue $j$ to party $p$ is
@@ -22,20 +13,31 @@ The party's \emph{success} on $j$ is $\sigma_{pj}=1-\lvert\ybar_j-z_{pj}\rvert$,
   S_p=\sum_j\lambda_{pj}\,\sigma_{pj}=1-\E[L_p(y)],\qquad
   \Luck_p=\sum_j\lambda_{pj}\,\mathrm{luck}_{pj}.
 \]
-$\Pi_p$ is the party's \emph{power}: the share of its own agenda that follows its wishes.
-% this last sentence does make sense to me
+$\Pi_p$ is the party's \emph{power}.
 \end{definition}
 
-% maybe we need a worked example for the above?
-% luck, power, success, responsiveness!
+Power is $1$ when, on every issue the party cares about, the outcome is what it wants and would have been the opposite had it wanted the opposite. It is $0$ when the outcome would have been the same whatever the party wanted.
 
-This is the definition of \citet{napel2004}, who take a player's power to be the sensitivity of the equilibrium outcome to that player's preferences and note that in a discrete policy space the derivative becomes a difference. What we add is the issue-bundle form, the weighting by own salience, and its use on government formation. Responsiveness $r_{pj}$ compares two hypothetical preferences of $p$ and is the same whichever one $p$ actually holds, so it measures what the rules and the other parties let $p$ do; only the weights $\lambda_{pj}$ are $p$'s own (\cref{sec:related} takes up the objection of \citet{braham2005} to preference-based measures).
-% this feels like related work? do we really need to say this here?
+\paragraph{An example.} Three parties hold $49$, $49$ and $2$ seats and each issue is decided by a majority vote on the floor. \Cref{tab:example} takes the small party $K$ through three issues.
 
-When the mechanism is the equilibrium of a game with several equilibria, power is defined relative to a rule for selecting one, applied to the actual and to the counterfactual game alike. For the bargaining game of \cref{sec:bargaining} we select equilibria in which a government forms; \cref{app:details} gives the numerical rule.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{positions} & outcome & outcome if $K$ had & & \\
+\cmidrule(lr){2-4}
+issue & $A$ & $B$ & $K$ & & wanted the opposite & what happened to $K$ & $(r,\sigma,\text{luck})$\\
+\midrule
+1 & 1 & 0 & 1 & 1 & 0 & got its way, and decided it & $(1,1,0)$\\
+2 & 1 & 1 & 1 & 1 & 1 & got its way, and was not needed & $(0,1,1)$\\
+3 & 1 & 1 & 0 & 1 & 1 & lost, and could not have won & $(0,0,0)$\\
+\bottomrule
+\end{tabular}
+\caption{Responsiveness $r$, success $\sigma$ and luck for the small party under floor voting. On each issue success is responsiveness plus luck.}
+\label{tab:example}
+\end{table}
 
-Responsiveness can be negative. Then wanting an outcome makes it less likely. This happens when a change of position costs a party its place in the government: a party that reverses itself on an issue its partner cares about may find the partner governing with someone else, who decides that issue the other way.
-% this is all a bit abstract (hard to follow)
+On the first issue the blocs disagree and $K$'s two seats decide: the outcome follows $K$ whichever side it takes. On the second $K$ gets what it wants, but so do both blocs, and $K$ would have lost had it wanted otherwise; that is luck. On the third it is outvoted. If $K$ puts salience $0.2$, $0.3$ and $0.5$ on the three issues, its power is $\Pi_K=0.2$, its success is $S_K=0.5$ and its luck is $0.3$. Under floor voting the small party has power only where the blocs are split. The rest of the paper shows how much more it has when it bargains over a government.
 
 \begin{proposition}[Success is power plus luck]\label{prop:barry}
 For every party and issue, $\sigma_{pj}=r_{pj}+\mathrm{luck}_{pj}$, and so $S_p=\Pi_p+\Luck_p$.
@@ -45,9 +47,11 @@ For every party and issue, $\sigma_{pj}=r_{pj}+\mathrm{luck}_{pj}$, and so $S_p=
 If $z_{pj}=1$ then $\ybar_j=\ybar_j^{\,1}$, so $\sigma_{pj}=\ybar_j^{\,1}=(\ybar_j^{\,1}-\ybar_j^{\,0})+\ybar_j^{\,0}$. If $z_{pj}=0$ then $\ybar_j=\ybar_j^{\,0}$ and $\sigma_{pj}=1-\ybar_j^{\,0}=(\ybar_j^{\,1}-\ybar_j^{\,0})+(1-\ybar_j^{\,1})$.
 \end{proof}
 
-This is Barry's equation, \emph{success $=$ luck $+$ decisiveness}. In the voting-power literature it holds for a voter's ballot under a fixed rule \citep{laruelle2005,vandenbrink2012}. Here it holds for a party's preferences in the equilibrium of a bargaining game, and the three quantities are computed by solving the game again with one position changed.
+The equation \emph{success $=$ luck $+$ decisiveness} is due to \citet{barry1980}. Here the three quantities are computed by solving the mechanism again with one position changed.
 
-\subsection{Benchmarks}
+Responsiveness can be negative: wanting an outcome can make it less likely. In bargaining this happens when a change of position costs a party its place in government. A party that reverses itself on an issue its partner cares about may find the partner governing with someone else, who decides that issue the other way.
+
+\subsection{Benchmarks and power per vote}
 
 \begin{proposition}[Three benchmarks]\label{prop:benchmarks}
 \leavevmode
@@ -63,30 +67,10 @@ Each part is immediate from \cref{def:power} (\cref{app:proofs}). Part (b) gives
 \[
   \kappa_p \;=\; \Pi_p/v_p ,
 \]
-is $1$ for every party. A party with $\kappa_p=10$ controls ten times the share of its agenda that its votes would buy under the proportional benchmark.
+is $1$ for every party. A kingmaker is a party with $\kappa_p$ far above $1$: a party with $\kappa_p=10$ has ten times the power that its votes would give it under the proportional benchmark.
+
+Two further points about the measure. First, nothing forces the parties' powers to sum to one (\cref{rem:conservation}). If two partners care about different issues, each can be given everything it cares about and both have power $1$. Second, power as defined depends on the preference profile. To describe a seat distribution before anything is known about what the parties want we average over profiles, and call $\bar\Pi_p=\E_{(z,\lambda)}[\Pi_p]$ the party's \emph{ex ante} power, following \citet{napel2004}.
 
 \begin{remark}[Power is not conserved]\label{rem:conservation}
-Nothing forces $\sum_p\Pi_p=1$. If two partners care about disjoint sets of issues, each can be given everything it cares about and both have power $1$; log-rolling creates power. In the other direction, when an issue is settled by a consensus of several parties no one of them is decisive and total responsiveness on that issue is $0$. In models where coalition policy is a weighted average of platforms \citep{albarello2024} the weights sum to one by construction; with issues that can be traded the sum is a result, and \cref{sec:experiments} reports it.
+Trades create power, as above. In the other direction, when an issue is settled by a consensus of several parties, no one of them is decisive and total responsiveness on that issue is $0$. In models where coalition policy is a weighted average of platforms the weights sum to one by construction; here the sum is a result, and \cref{sec:experiments} reports it.
 \end{remark}
-
-\subsection{One parliament, three lessons}\label{sec:canonical}
-
-Take a chamber with seats $49/49/2$: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under the bargaining game of \cref{sec:bargaining}, 
-% uhh, not sure about this organisation?!
-% feels strange to be referring forward to the bargining stuff.
-% and relying on defintions there
-for several assumptions about who will govern with whom. Two terms are defined there and needed here: \emph{blame} $\beta$ multiplies the policy loss of a party in government, standing for voters who hold it responsible for what it signs, and a \emph{niche} pivot is one whose main demands are opposed by both blocs. \Cref{tab:canonical} in the appendix sets these cases beside the Banzhaf index, floor voting and random dictatorship.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/power-luck}
-\caption{Success split into power (solid) and luck (pale) for five of the cases in \cref{tab:canonical}. In the first panel the two blocs obtain almost half of what they want and control almost none of it. Each case is a single preference profile with twelve issues; saliences are perturbed from uniform, so the two blocs are not identical and the pivot favours the one it can buy from more cheaply.}
-\label{fig:powerluck}
-\end{figure}
-
-
-\emph{The blocs are lucky.} With a cordon between the blocs and no blame (first panel), each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
-
-\emph{The pivot's power is made of competition.} Take blame $\beta=2$ (second panel). If the pivot can then govern with only one of the blocs (fourth panel), its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case: its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference.
-
-\emph{Bundling matters.} Under floor voting, a pivot whose main demands are opposed by both blocs has power $\numCanonPiKnicheFloor$. Bargaining over a government gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.

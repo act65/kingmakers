@@ -1,6 +1,24 @@
-\section{Power in computed parliaments}\label{sec:experiments}
+\section{Experiments}\label{sec:experiments}
 
-The closed form covers one configuration. For others we solve the game numerically (\cref{app:details}) and compute power from \cref{def:power} by reversing each position in turn. To describe a seat distribution apart from any particular set of platforms we report \emph{ex ante} power, the mean of $\Pi_p$ over random preference profiles in which every position is a fair coin and saliences are drawn uniformly from the simplex. Throughout this section $b=0.3$, $\beta=1$, $\delta=0.95$, there are eight issues, recognition is uniform, and ``$\pm$'' is one standard error of the mean. The same profiles are used for every chamber and every variant, so differences between variants are less noisy than the standard errors of the levels suggest.
+The closed form covers one configuration. For others we solve the game numerically (\cref{app:details}) and compute power from \cref{def:power} by reversing each position in turn. Except in \cref{sec:canonical} we report ex ante power, the mean of $\Pi_p$ over random preference profiles in which every position is a fair coin and saliences are drawn uniformly from the simplex. Throughout this section $b=0.3$, $\beta=1$, $\delta=0.95$, there are eight issues, recognition is uniform, and ``$\pm$'' is one standard error of the mean. The same profiles are used for every chamber and every variant, so differences between variants are less noisy than the standard errors of the levels suggest.
+
+\subsection{One parliament in detail}\label{sec:canonical}
+
+We begin with single preference profiles of the $49/49/2$ parliament: two blocs $A$ and $B$ that disagree on every issue and a small party $K$ that sides with each on half of them. \Cref{fig:powerluck} splits each party's success into power and luck under several assumptions about who will govern with whom (\cref{tab:canonical} in the appendix adds the Banzhaf index, floor voting and random dictatorship).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/power-luck}
+\caption{Success split into power (solid) and luck (pale) for five of the cases in \cref{tab:canonical}. In the first panel the two blocs obtain almost half of what they want and control almost none of it. Each case is a single preference profile with twelve issues; saliences are perturbed from uniform, so the two blocs are not identical and the pivot favours the one it can buy from more cheaply.}
+\label{fig:powerluck}
+\end{figure}
+
+
+\emph{The blocs are lucky.} With a cordon between the blocs and no blame (first panel), each bloc's success is $\numCanonSA$ and its power is $\numCanonPiA$. A bloc gets its way on the issues where the pivot happens to agree with it, and on nothing else. A measure that reads power from where the outcome lies credits each bloc with nearly half of the result.
+
+\emph{The pivot's power is made of competition.} Take blame $\beta=2$ (second panel). If the pivot can then govern with only one of the blocs (fourth panel), its power falls from $\numCanonPiKblame$ to $\numCanonPiKsuitor$ and that bloc's rises from $\numCanonPiAblame$ to $\numCanonPiAsuitor$, with the seats unchanged. The excluded bloc has no power in either case: its presence as an alternative partner is what the pivot's power rests on, but what it wants makes no difference.
+
+\emph{Bundling matters.} Under floor voting, a pivot whose main demands are opposed by both blocs has power $\numCanonPiKnicheFloor$. Bargaining over a government gives it $\numCanonPiKniche$. The difference is what the pivot gains by pricing its support for the government as a whole.
 
 \subsection{The cells of a three-party parliament}\label{sec:cells}
 

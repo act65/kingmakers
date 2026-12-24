@@ -1,35 +1,6 @@
-\section{The bargaining game}\label{sec:bargaining}
+\subsection{Two blocs that will not govern together: the pivot's price}\label{sec:bargaining}\label{sec:triad}
 
-\subsection{The game}
-
-\begin{definition}[Government-formation game]\label{def:game}
-The primitives are a preference profile $(z,\lambda)$, a family $\Fcal$ of feasible coalitions, an office rent $b\ge0$, a blame parameter $\beta\ge0$, a discount factor $\delta\in(0,1)$, recognition probabilities $\rho\in\Simp{m-1}$ with every $\rho_p>0$, and a status quo policy $q\in[0,1]^J$.
-
-Play proceeds in rounds. In each round one party is recognised, $p$ with probability $\rho_p$. It either passes or proposes a government $(C,y)$ with $p\in C\in\Fcal$ and $y\in[0,1]^J$. If every other member of $C$ accepts, the government takes office for good. Otherwise the status quo stays in force for the round and play continues. Per-period payoffs are
-\[
-  u_p(C,y)=\begin{cases} b-(1+\beta)\,L_p(y), & p\in C,\\[2pt] -L_p(y), & p\notin C,\end{cases}
-  \qquad\text{and } -L_p(q) \text{ while there is no government,}
-\]
-discounted by $\delta$ per round and normalised by $(1-\delta)$.
-\end{definition}
-
-The office rent $b$ is what a party gains from holding office, in units of policy loss. The blame parameter says that a party in government is held to account for the government's programme: the same policy costs it $(1+\beta)$ times what it would cost in opposition. This is in the spirit of \citet{martin2020}, in whose model a party loses support when the visible terms of a coalition bargain fall short of what its supporters expect.
-
-We study stationary equilibria. Each party has a (possibly random) proposal that it makes whenever recognised, and a continuation value $V_p$ at the start of a round. A party that rejects an offer gets the status quo for one round and then $V_p$, so it accepts exactly the governments worth at least its \emph{reservation value}
-\[
-  w_p \;=\; -(1-\delta)\,L_p(q)+\delta V_p .
-\]
-A recognised party proposes the feasible government it likes best among those every partner will accept, and passes if that is worth less than its own reservation value. If the two are worth the same it may do either, or mix.
-
-Seat shares appear in \cref{def:game} in two places only: the family $\Fcal$, and $\rho$ if recognition depends on seats. With $\rho$ fixed the game is seat-blind.
-
-\begin{lemma}[A two-party deal is a knapsack]\label{lem:knapsack}
-Let $p$ propose to a single partner $r$ whose reservation value allows it a loss of at most $a=(b-w_r)/(1+\beta)\ge0$. The proposal best for $p$ sets every issue on which they agree at the common position. Of the issues on which they disagree, $p$ takes those with the highest ratio $\lambda_{pj}/\lambda_{rj}$, in decreasing order, until the salience it has taken from $r$ reaches $a$; there is an optimum in which at most one issue is split.
-\end{lemma}
-
-What a party gets out of a deal is therefore governed by \emph{comparative} salience. A partner will give up an issue it cares little about for almost nothing, and what it cares little about is measured relative to what the proposer cares about.
-
-\subsection{Two blocs and a pivot}\label{sec:triad}
+Majority rule makes the pivot's size irrelevant. What it can ask for depends on the bargaining, which we solve for the simplest parliament that has a kingmaker.
 
 \begin{definition}[The triad]\label{def:triad}
 There are two blocs $A$ and $B$ and a pivot $K$. The blocs will not govern together and neither has a majority alone, so $\Fcal=\{\{A,K\},\{B,K\}\}$. Issues are of three kinds:
@@ -83,7 +54,7 @@ The reason is in $o(\ell)$. When a bloc gives up a contested issue, its loss in 
 
 A bloc may sign a programme it likes less than the status quo, because refusing does not keep the status quo. Where that is so a second equilibrium can exist in which nobody proposes (\cref{rem:deadlock} in the appendix); we report the government-forming one throughout.
 
-\subsection{Power in the triad}
+\subsection{The pivot's power: extraction and the choice of partner}\label{sec:triadpower}
 
 The pivot has two ways of getting what it wants: it wins issues from its partner, and it chooses its partner. The concession $\lstar$ measures the first. Let $f_2$ be the fraction of the contested issues $T_2$ (equivalently $T_1$) that the pivot wins from the bloc that opposes it on them, and $f_3$ the fraction of consensus issues it wins, in the limit equilibrium of \cref{thm:triad}. We call
 \[
@@ -108,16 +79,7 @@ In the symmetric triad with no consensus issues, a large finite number of equall
 
 The pivot gets its way on a contested issue with probability $\tfrac12(1+e)$: always when it governs with the bloc that agrees with it, and with probability $e$ otherwise. Had it wanted the opposite, it would have governed with the bloc that then agreed with it and got its way for certain, so its luck is $0$ and all of its success is power. The pivot therefore has power of at least $\tfrac12$ even if it extracts nothing, and that half comes from choosing the government.
 
-For the blocs, and for a pivot with consensus issues, we have the corresponding formulas only on a supposition (\cref{cor:tippower,rem:tipgaps}): $\Pi_A=\Pi_B=\tfrac12(1-e)$, and $\Pi_K=k f_3+(1-k)\tfrac12(1+f_2)$ in general. The general solver, which knows nothing of these arguments, agrees with them (\cref{fig:patience}, right, in the appendix). On this account total power in the triad is $\tfrac12(3-e)$: it exceeds $1$, and falls to $1$ at full extraction, when the blocs have none.
-
-\Cref{fig:phase} maps the pivot's extraction over office rents and blame.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/phase}
-\caption{The pivot's extraction $E_K$ in the patient limit (\cref{thm:triad}), by office rent and blame. To the left of the contour marked $1$ the pivot obtains its whole platform. Grey: the pivot prefers the status quo and no government forms. A niche pivot (middle) keeps most of it until blame is so high that government is impossible.}
-\label{fig:phase}
-\end{figure}
+For the blocs, and for a pivot with consensus issues, the corresponding formulas rest on a supposition we have not derived (\cref{cor:tippower,rem:tipgaps}): $\Pi_A=\Pi_B=\tfrac12(1-e)$. The numerical solver agrees with them (\cref{fig:patience}), and \cref{fig:phase} in the appendix maps extraction over office rents and blame.
 
 The half of the pivot's power that comes from choosing a partner belongs to a pivot whose choice is open. A third party that clearly leans to one bloc governs with that bloc whatever its position on any one issue, its power is what it extracts, and that falls as the lean grows; a party with a bloc's own positions is a partner in a majority with power one half (\cref{cor:lean,fig:lean}). 
 

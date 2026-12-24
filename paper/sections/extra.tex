@@ -78,7 +78,9 @@ With random saliences the decline is much slower: $\numLeanRandSixK$ in the midd
 
 \subsection{A centre of several parties}\label{sec:centre}
 
-What happens to a pivot that has to share the middle? We keep two cordoned blocs opposed on every issue and divide the remaining ten seats equally among one to five centre parties with independent random platforms (\cref{fig:centre}). With blocs of $45$ seats each, a bloc needs a majority of the centre parties: one of one, both of two, two of three, three of four, three of five. With blocs of $46$ and $44$ the larger bloc needs fewer of them than the smaller whenever their number is even.
+In the $46/44/10$ chamber of \cref{sec:quantisation}, dividing the ten-seat pivot into two parties of five changes the cell. The larger bloc now needs only one of them and the smaller bloc needs both. The small parties have power $\numSplitKonePi$ and $\numSplitKtwoPi$, about half of the single pivot's $\numWholeKPi$; the larger bloc's power rises from $\numWholeAPi$ to $\numSplitAPi$ and the smaller bloc's falls from $\numWholeBPi$ to $\numSplitBPi$. Two seats' difference between the blocs, which was worth nothing with one pivot, decides which of them governs more often once the pivots compete. Dividing the centre further takes power from each centre party and gives none of it back to the blocs (\cref{sec:centre}).
+
+More generally, what happens to a pivot that has to share the middle? We keep two cordoned blocs opposed on every issue and divide the remaining ten seats equally among one to five centre parties with independent random platforms (\cref{fig:centre}). With blocs of $45$ seats each, a bloc needs a majority of the centre parties: one of one, both of two, two of three, three of four, three of five. With blocs of $46$ and $44$ the larger bloc needs fewer of them than the smaller whenever their number is even.
 
 \begin{figure}[t]
 \centering
@@ -109,6 +111,15 @@ The Banzhaf index restricted to feasible coalitions follows the direction of the
 \end{figure}
 
 \Cref{fig:ppv} gives the third party's power along a line through the hung cell when proposal rights are proportional to seats, the least seat-blind version of the game. With impatient parties ($\delta=0.8$) a third party with $1\%$ of the vote has power $\numLineLowSmall$, and with patient ones ($\delta=0.995$) it has $\numLineHighSmall$, against $\numCellCordonK$ under uniform recognition. Its power per vote is between $\numLineLowKappa$ and $\numLineHighKappa$ times the proportional benchmark. Proportional recognition bends the step function; it does not remove it.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/phase}
+\caption{The pivot's extraction $E_K$ in the patient limit (\cref{thm:triad}), by office rent and blame. To the left of the contour marked $1$ the pivot obtains its whole platform. Grey: the pivot prefers the status quo and no government forms. A niche pivot (middle) keeps most of it until blame is so high that government is impossible.}
+\label{fig:phase}
+\end{figure}
+
+\Cref{fig:phase} maps the pivot's extraction over office rents and blame.
 
 \subsection{The legal threshold}\label{sec:thresholds}
 
